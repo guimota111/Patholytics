@@ -50,10 +50,10 @@ export function PecaCard({ peca, index, total, onChange, onRemove, onMove, onMas
         />
         {total > 1 && (
           <div className="flex items-center gap-1">
-            <Button type="button" size="sm" variant="ghost" disabled={index === 0} onClick={() => onMove(-1)} aria-label={t('frozen.peca.moveUp')}>
+            <Button type="button" size="sm" variant="ghost" disabled={index === 0} onClick={() => onMove(-1)} aria-label={t('frozen.peca.moveUp')} title={t('frozen.peca.moveUp')}>
               <ArrowUp className="size-4" aria-hidden />
             </Button>
-            <Button type="button" size="sm" variant="ghost" disabled={index === total - 1} onClick={() => onMove(1)} aria-label={t('frozen.peca.moveDown')}>
+            <Button type="button" size="sm" variant="ghost" disabled={index === total - 1} onClick={() => onMove(1)} aria-label={t('frozen.peca.moveDown')} title={t('frozen.peca.moveDown')}>
               <ArrowDown className="size-4" aria-hidden />
             </Button>
             {confirmRemove ? (
@@ -66,7 +66,7 @@ export function PecaCard({ peca, index, total, onChange, onRemove, onMove, onMas
                 </Button>
               </>
             ) : (
-              <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmRemove(true)} aria-label={t('frozen.peca.remove')}>
+              <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmRemove(true)} aria-label={t('frozen.peca.remove')} title={t('frozen.peca.remove')}>
                 <Trash2 className="size-4" aria-hidden />
               </Button>
             )}

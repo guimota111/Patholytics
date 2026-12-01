@@ -35,6 +35,9 @@ export default function MarkerHelperDemo() {
   const { top, next } = useMemo(() => {
     const choice: Choice = {
       site: 'pulmao',
+      siteUnknown: false,
+      metastasis: false,
+      cellFamilies: new Set(['fam-epitelioide']),
       cells: new Set(['glandular']),
       architecture: new Set<string>(),
       features: new Set(['desmoplasia']),

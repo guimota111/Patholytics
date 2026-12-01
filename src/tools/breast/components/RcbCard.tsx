@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, Check, Copy, ImageDown, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { MoreSection } from '@/components/ui/didactic'
 import { NumField } from '@/components/ui/fields'
 import { cn } from '@/lib/cn'
 import type { MicroAnalysis } from '../analysis'
 import { fmtN } from '../format'
 import { RCB_CLASS_HEX } from '../heat'
 import type { RcbOverrides } from '../types'
+import { recordAction } from '@/lib/usage'
 
 interface RcbCardProps {
   analysis: MicroAnalysis
@@ -32,6 +34,7 @@ export function RcbCard({ analysis: a, overrides, setOverrides, summary, onExpor
     if (!summary) return
     try {
       await navigator.clipboard.writeText(summary)
+      recordAction('copy')
     } catch {
       return
     }
@@ -85,6 +88,33 @@ export function RcbCard({ analysis: a, overrides, setOverrides, summary, onExpor
         </ul>
       )}
 
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-sm font-semibold tracking-tight text-ink">{t('breast.rcb.summaryTitle')}</h3>
+          <div className="flex flex-wrap gap-2">
+            {onExport && (
+              <Button type="button" size="sm" variant="secondary" onClick={onExport} loading={exporting} disabled={!summary}>
+                <ImageDown className="size-4" aria-hidden />
+                {t(exporting ? 'breast.export.exporting' : 'breast.export.button')}
+              </Button>
+            )}
+            <Button type="button" size="sm" onClick={() => void copy()} disabled={!summary}>
+              {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+              {copied ? t('breast.text.copied') : t('breast.text.copy')}
+            </Button>
+          </div>
+        </div>
+        <textarea
+          readOnly
+          value={summary}
+          placeholder={t('breast.rcb.empty')}
+          rows={16}
+          className="tabular mt-2 w-full resize-y rounded-md border border-line bg-surface px-3 py-2 text-xs leading-relaxed text-ink placeholder:text-ink-faint"
+        />
+      </div>
+
+      {/* Ajustes e fórmula são raros no dia a dia: recolhidos, mas já abertos quando há ajuste manual. */}
+      <MoreSection label={t('breast.rcb.advancedToggle')} defaultOpen={anyOverride}>
       <div className="rounded-md border border-line bg-surface px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm font-medium text-ink">{t('breast.rcb.overrideTitle')}</p>
@@ -146,31 +176,7 @@ export function RcbCard({ analysis: a, overrides, setOverrides, summary, onExpor
           })}
         </p>
       )}
-
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-sm font-semibold tracking-tight text-ink">{t('breast.rcb.summaryTitle')}</h3>
-          <div className="flex flex-wrap gap-2">
-            {onExport && (
-              <Button type="button" size="sm" variant="secondary" onClick={onExport} loading={exporting} disabled={!summary}>
-                <ImageDown className="size-4" aria-hidden />
-                {t(exporting ? 'breast.export.exporting' : 'breast.export.button')}
-              </Button>
-            )}
-            <Button type="button" size="sm" onClick={() => void copy()} disabled={!summary}>
-              {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
-              {copied ? t('breast.text.copied') : t('breast.text.copy')}
-            </Button>
-          </div>
-        </div>
-        <textarea
-          readOnly
-          value={summary}
-          placeholder={t('breast.rcb.empty')}
-          rows={16}
-          className="tabular mt-2 w-full resize-y rounded-md border border-line bg-surface px-3 py-2 text-xs leading-relaxed text-ink placeholder:text-ink-faint"
-        />
-      </div>
+      </MoreSection>
     </div>
   )
 }

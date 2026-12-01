@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -39,6 +40,8 @@ export function LesionEditor({ map, setMap, selected, onSelect, compact = false 
   const { t, i18n } = useTranslation()
   const { specimen, units } = map
   const dims = specimen.dims
+  // Excluir uma lesão leva junto o plano de cassetes: o primeiro clique pede confirmação.
+  const [confirmRemove, setConfirmRemove] = useState<string | null>(null)
   const selectedId = map.lesions.some((l) => l.id === selected) ? (selected as string) : (map.lesions[0]?.id ?? '')
 
   const update = (id: string, patch: Partial<Lesion> | ((l: Lesion) => Lesion)) =>
@@ -104,12 +107,21 @@ export function LesionEditor({ map, setMap, selected, onSelect, compact = false 
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation()
+                  if (confirmRemove !== l.id) {
+                    setConfirmRemove(l.id)
+                    return
+                  }
+                  setConfirmRemove(null)
                   remove(l.id)
                 }}
-                className="ml-auto rounded p-1.5 text-ink-faint hover:bg-danger-soft hover:text-danger"
-                aria-label={t('breast.lesion.remove')}
+                onBlur={() => setConfirmRemove(null)}
+                className={cn(
+                  'ml-auto inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-xs transition-colors',
+                  confirmRemove === l.id ? 'bg-danger text-white' : 'text-ink-faint hover:bg-danger-soft hover:text-danger',
+                )}
               >
                 <Trash2 className="size-4" aria-hidden />
+                {t(confirmRemove === l.id ? 'breast.lesion.removeConfirm' : 'breast.lesion.remove')}
               </button>
             </header>
 

@@ -141,6 +141,76 @@ export const CELLS: Morph[] = [
   { id: 'estreladas', label: 'Estreladas em matriz frouxa', group: 'cell' },
 ]
 
+/**
+ * Famílias de tipo celular: o nível 1 da morfologia. O que um patologista
+ * chama de epitelioide outro já vê fusiforme, então a escolha principal é a
+ * família — larga, segura — e os tipos exatos (CELLS) viram refino opcional
+ * que só aparece depois dela. Uma célula pode pertencer a mais de uma
+ * família (o basaloide é poligonal coeso E azul redondo): a família bate
+ * quando o tumor tem qualquer um dos seus membros.
+ */
+export interface CellFamily {
+  id: string
+  label: string
+  /** O que olhar na lâmina para reconhecer esta família. */
+  hint: string
+  /** Tipos celulares (ids de CELLS) que esta família cobre. */
+  members: string[]
+}
+
+export const CELL_FAMILIES: CellFamily[] = [
+  {
+    id: 'fam-epitelioide',
+    label: 'Epitelioide (poligonais, coesas)',
+    hint: 'Células poligonais coesas, em ninhos, lençóis ou glândulas: carcinomas e os que se parecem com eles.',
+    members: ['epitelioide', 'glandular', 'escamoso', 'urotelial', 'basaloide', 'oncocitico', 'hepatocitoide', 'neuroendocrino', 'trofoblastico', 'sincicial', 'anel-sinete', 'plasmocitoide', 'rabdoide'],
+  },
+  {
+    id: 'fam-fusocelular',
+    label: 'Fusocelular (alongadas)',
+    hint: 'Células alongadas em fascículos ou redemoinhos: sarcomas, mas também carcinoma sarcomatoide e melanoma.',
+    members: ['fusocelular', 'mioide', 'estreladas', 'bifasico'],
+  },
+  {
+    id: 'fam-redondas-azuis',
+    label: 'Pequenas redondas e azuis',
+    hint: 'Núcleo escuro e quase nenhum citoplasma: linfoma, pequenas células, sarcomas de células redondas, blastemas.',
+    members: ['pequenas-redondas', 'linfoide-pequenas', 'blastematoso', 'basaloide', 'neuroendocrino'],
+  },
+  {
+    id: 'fam-claras',
+    label: 'Células claras',
+    hint: 'Citoplasma claro, por glicogênio ou lipídio: renal, adrenal, claras müllerianas, PEComa.',
+    members: ['claras'],
+  },
+  {
+    id: 'fam-pleomorfico',
+    label: 'Pleomórfico e células gigantes',
+    hint: 'Núcleos bizarros, gigantes multinucleadas, anaplasia: carcinomas de alto grau e sarcomas pleomórficos.',
+    members: ['pleomorfico', 'gigantes', 'rabdoide'],
+  },
+  {
+    id: 'fam-discoesas',
+    label: 'Discoesas (tipo hematolinfoide)',
+    hint: 'Células soltas, uma a uma, sem formar estruturas: linfomas, plasmocitoma, histiocitoses — e o melanoma imita.',
+    members: ['linfoide-grandes', 'linfoide-pequenas', 'plasmocitoide', 'histiocitoide'],
+  },
+  {
+    id: 'fam-matriz',
+    label: 'Com matriz ou diferenciação (gordura, cartilagem, osso, vasos)',
+    hint: 'O tumor produz o tecido: lipoblastos, lacunas condroides, osteoide, canais vasculares.',
+    members: ['adipocitico', 'cartilaginoso', 'osteoblastico', 'vasoformativo', 'mioide'],
+  },
+  {
+    id: 'fam-bifasico',
+    label: 'Bifásico (dois componentes)',
+    hint: 'Dois padrões distintos no mesmo tumor, em geral epitelial e fusocelular.',
+    members: ['bifasico'],
+  },
+]
+
+export const findCellFamily = (id: string) => CELL_FAMILIES.find((f) => f.id === id)
+
 export const ARCHITECTURES: Morph[] = [
   { id: 'ninhos', label: 'Ninhos e cordões sólidos', group: 'architecture' },
   { id: 'lencois', label: 'Lençóis difusos', group: 'architecture' },
@@ -601,12 +671,127 @@ export interface Tumor {
 
 /* ---- Utilidades ----------------------------------------------------------------- */
 
+/* ---- Vizinhança de sítios -------------------------------------------------------
+
+   "Massa renal" nem sempre é do rim: às vezes é da adrenal, do retroperitônio
+   ou do peritônio ao lado. Quando o sítio informado não bate, o motor olha
+   também os vizinhos anatômicos abaixo e deixa esses tumores concorrerem na
+   lista principal, com o prior de "raro aqui" e um chip "sítio vizinho". A
+   relação é simétrica: basta declarar cada par uma vez. */
+
+const NEIGHBOR_PAIRS: [string, string][] = [
+  ['encefalo', 'meninges'],
+  ['encefalo', 'sela'],
+  ['encefalo', 'medula-espinhal'],
+  ['meninges', 'medula-espinhal'],
+  ['meninges', 'osso'],
+  ['sela', 'nariz-seios'],
+  ['olho-orbita', 'nariz-seios'],
+  ['olho-orbita', 'meninges'],
+  ['nariz-seios', 'maxilares'],
+  ['nariz-seios', 'boca'],
+  ['orelha', 'salivares'],
+  ['boca', 'maxilares'],
+  ['boca', 'salivares'],
+  ['boca', 'laringe'],
+  ['salivares', 'pescoco'],
+  ['salivares', 'linfonodo'],
+  ['laringe', 'tireoide'],
+  ['laringe', 'esofago'],
+  ['tireoide', 'paratireoide'],
+  ['tireoide', 'pescoco'],
+  ['pescoco', 'linfonodo'],
+  ['pescoco', 'partes-moles'],
+  ['pulmao', 'pleura'],
+  ['pulmao', 'mediastino'],
+  ['pleura', 'mediastino'],
+  ['pleura', 'peritoneo'],
+  ['pleura', 'partes-moles'],
+  ['mediastino', 'coracao'],
+  ['mediastino', 'esofago'],
+  ['mediastino', 'linfonodo'],
+  ['mediastino', 'tireoide'],
+  ['mama', 'pele'],
+  ['mama', 'partes-moles'],
+  ['mama', 'linfonodo'],
+  ['esofago', 'estomago'],
+  ['estomago', 'intestino-delgado'],
+  ['estomago', 'pancreas'],
+  ['estomago', 'peritoneo'],
+  ['intestino-delgado', 'colon-reto'],
+  ['intestino-delgado', 'apendice'],
+  ['intestino-delgado', 'peritoneo'],
+  ['colon-reto', 'apendice'],
+  ['colon-reto', 'anus'],
+  ['colon-reto', 'peritoneo'],
+  ['apendice', 'peritoneo'],
+  ['apendice', 'ovario'],
+  ['figado', 'vias-biliares'],
+  ['figado', 'adrenal'],
+  ['figado', 'peritoneo'],
+  ['vias-biliares', 'pancreas'],
+  ['vias-biliares', 'intestino-delgado'],
+  ['pancreas', 'retroperitoneo'],
+  ['pancreas', 'intestino-delgado'],
+  ['peritoneo', 'retroperitoneo'],
+  ['peritoneo', 'ovario'],
+  ['peritoneo', 'tuba'],
+  ['retroperitoneo', 'rim'],
+  ['retroperitoneo', 'adrenal'],
+  ['retroperitoneo', 'partes-moles'],
+  ['retroperitoneo', 'linfonodo'],
+  ['rim', 'adrenal'],
+  ['rim', 'bexiga'],
+  ['rim', 'peritoneo'],
+  ['ovario', 'tuba'],
+  ['ovario', 'utero'],
+  ['tuba', 'utero'],
+  ['utero', 'colo'],
+  ['utero', 'bexiga'],
+  ['utero', 'colon-reto'],
+  ['colo', 'vulva-vagina'],
+  ['colo', 'bexiga'],
+  ['vulva-vagina', 'pele'],
+  ['vulva-vagina', 'anus'],
+  ['vulva-vagina', 'bexiga'],
+  ['prostata', 'bexiga'],
+  ['prostata', 'colon-reto'],
+  ['bexiga', 'anus'],
+  ['testiculo', 'retroperitoneo'],
+  ['testiculo', 'penis'],
+  ['penis', 'pele'],
+  ['penis', 'bexiga'],
+  ['pele', 'partes-moles'],
+  ['osso', 'partes-moles'],
+  ['osso', 'articulacao'],
+  ['osso', 'medula-ossea'],
+  ['partes-moles', 'articulacao'],
+  ['linfonodo', 'baco'],
+  ['linfonodo', 'medula-ossea'],
+  ['medula-ossea', 'baco'],
+]
+
+const NEIGHBORS: Record<string, string[]> = {}
+for (const [a, b] of NEIGHBOR_PAIRS) {
+  ;(NEIGHBORS[a] ??= []).push(b)
+  ;(NEIGHBORS[b] ??= []).push(a)
+}
+
+/** Sítios anatomicamente vizinhos do sítio dado (sem ele mesmo). */
+export const neighborsOf = (site: string): string[] => NEIGHBORS[site] ?? []
+
 export const REGION_ORDER: RegionId[] = REGIONS.map((r) => r.id)
 
 export const sitesOf = (region: RegionId) => SITES.filter((s) => s.region === region)
 export const findSite = (id: string | null | undefined) => SITES.find((s) => s.id === id) ?? null
 export const findMarker = (id: string) => MARKERS.find((m) => m.id === id)
-export const findMorph = (id: string) => MORPHS.find((m) => m.id === id)
+/** Resolve também as famílias de tipo celular, para rótulos de tags e cartões. */
+export const findMorph = (id: string): Morph | undefined => {
+  const m = MORPHS.find((x) => x.id === id)
+  if (m) return m
+  const f = findCellFamily(id)
+  return f ? { id: f.id, label: f.label, group: 'cell' } : undefined
+}
 
 /** Ponto médio de uma faixa, ou o próprio número. */
 export const pctMid = (p: number | [number, number]) => (Array.isArray(p) ? (p[0] + p[1]) / 2 : p)

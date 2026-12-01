@@ -62,10 +62,10 @@ export function PieceCard({
           <button
             type="button"
             onClick={onRemove}
-            aria-label={t('billing.removePiece')}
-            className="rounded-md p-1.5 text-ink-faint transition-colors hover:bg-danger-soft hover:text-danger"
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-ink-faint transition-colors hover:bg-danger-soft hover:text-danger"
           >
             <Trash2 className="size-4" aria-hidden />
+            {t('billing.removePiece')}
           </button>
         </div>
       </header>
@@ -73,15 +73,11 @@ export function PieceCard({
       <div className="space-y-4 px-4 py-4 sm:px-5">
         {GROUPS.map(({ kind, titleKey }) => {
           const rows = piece.structures.filter((st) => st.kind === kind)
-          const marked = rows.filter((st) => st.on).length
           if (kind === 'margin' && base.marginCap === 0 && rows.length === 0) return null
           return (
             <div key={kind}>
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-                <h4 className="text-xs font-semibold tracking-wider text-ink-faint uppercase">
-                  {t(titleKey)}
-                  {rows.length > 0 && <span className="tabular ml-2 text-ink-muted">{marked}/{rows.length}</span>}
-                </h4>
+                <h4 className="text-xs font-semibold tracking-wider text-ink-faint uppercase">{t(titleKey)}</h4>
                 <span className="text-xs text-ink-faint">
                   {kind === 'nodes'
                     ? t('billing.nodesHint', { code: shortCode('pecaAdicional') })

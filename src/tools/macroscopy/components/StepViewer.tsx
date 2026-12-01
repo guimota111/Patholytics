@@ -10,7 +10,7 @@ import type { MacroProtocol } from '../types'
  * O roteiro como ele é usado na bancada: um passo por vez, foto em cima,
  * texto embaixo, e o dedo no botão de avançar.
  */
-export function StepViewer({ protocol, systemName }: { protocol: MacroProtocol; systemName: string }) {
+export function StepViewer({ protocol }: { protocol: MacroProtocol }) {
   const { t } = useTranslation()
   const [current, setCurrent] = useState(0)
   const { steps } = protocol
@@ -72,13 +72,9 @@ export function StepViewer({ protocol, systemName }: { protocol: MacroProtocol; 
           {t('macroscopy.stepOf', { current: index + 1, total })}
         </p>
 
-        <p className="mt-1 text-center text-xs text-ink-faint">
-          {systemName} · {protocol.name}
-        </p>
-
         <RichText source={step.text} className="mx-auto mt-5 max-w-2xl" />
 
-        <div className="mt-6 flex justify-center gap-2">
+        <div className="mt-6 flex flex-wrap justify-center gap-1.5">
           {steps.map((_, i) => (
             <button
               key={i}
@@ -87,10 +83,12 @@ export function StepViewer({ protocol, systemName }: { protocol: MacroProtocol; 
               aria-label={t('macroscopy.goToStep', { n: i + 1 })}
               aria-current={i === index ? 'true' : undefined}
               className={cn(
-                'size-2.5 rounded-full transition-colors',
-                i === index ? 'bg-accent' : 'bg-line-strong hover:bg-accent/50',
+                'tabular flex size-8 items-center justify-center rounded-full text-xs font-medium transition-colors',
+                i === index ? 'bg-accent text-white' : 'bg-surface text-ink-muted hover:bg-accent/15 hover:text-ink',
               )}
-            />
+            >
+              {i + 1}
+            </button>
           ))}
         </div>
       </div>

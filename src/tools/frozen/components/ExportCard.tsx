@@ -7,6 +7,7 @@ import type { CongDoc, MohsDoc } from '../types'
 import type { Frozen } from '../useFrozen'
 import { EmailModal } from './EmailModal'
 import { ExportModal } from './ExportModal'
+import { recordAction } from '@/lib/usage'
 
 export type ExportKind = 'cong' | 'mohs'
 
@@ -46,6 +47,7 @@ export function ExportCard({ kind, text, doc, fileBase, onBeforeExport, onSaveMo
     onBeforeExport()
     try {
       await navigator.clipboard.writeText(text)
+      recordAction('copy')
       flash(() => setCopied(true), () => setCopied(false))
     } catch {
       // Contextos sem clipboard: o texto continua na prévia para seleção manual.
@@ -73,14 +75,26 @@ export function ExportCard({ kind, text, doc, fileBase, onBeforeExport, onSaveMo
     }
   }
 
+  // A barra fixa com "Copiar" aparece quando este cartão sai da tela, porque
+  // a página da congelação é longa e a ação final mora aqui no fim.
+  const sectionRef = useRef<HTMLElement>(null)
+  const [outOfView, setOutOfView] = useState(false)
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(([entry]) => setOutOfView(!entry.isIntersecting))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="rounded-lg border border-line bg-elevated shadow-card">
+    <section ref={sectionRef} className="rounded-lg border border-line bg-elevated shadow-card">
       <header className="border-b border-line px-5 py-3">
         <h2 className="text-sm font-semibold tracking-tight text-ink">{t('frozen.export.title')}</h2>
       </header>
       <div className="space-y-4 px-5 py-4">
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" size="sm" onClick={() => void copy()}>
+          <Button type="button" onClick={() => void copy()}>
             {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
             {copied ? t('frozen.export.copied') : t('frozen.export.copy')}
           </Button>
@@ -138,7 +152,7 @@ export function ExportCard({ kind, text, doc, fileBase, onBeforeExport, onSaveMo
                 </Button>
               </>
             ) : (
-              <Button type="button" size="sm" variant="danger" onClick={() => setConfirmClear(true)}>
+              <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmClear(true)}>
                 <Eraser className="size-4" aria-hidden />
                 {t('frozen.export.clear')}
               </Button>
@@ -154,6 +168,15 @@ export function ExportCard({ kind, text, doc, fileBase, onBeforeExport, onSaveMo
 
       {exportOpen && <ExportModal kind={kind} doc={doc} now={frozen.now} fileBase={fileBase} onClose={() => setExportOpen(false)} />}
       {emailOpen && <EmailModal kind={kind} doc={doc} text={text} frozen={frozen} onClose={() => setEmailOpen(false)} />}
+
+      {outOfView && (
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-end gap-3 border-t border-line bg-elevated px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+          <Button type="button" onClick={() => void copy()}>
+            {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+            {copied ? t('frozen.export.copied') : t('frozen.export.copy')}
+          </Button>
+        </div>
+      )}
     </section>
   )
 }

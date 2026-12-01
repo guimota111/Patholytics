@@ -1,6 +1,8 @@
 import { useId } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { Field, FieldValue } from '../types'
 import { cn } from '@/lib/cn'
+import { OptionSelect } from './OptionSelect'
 
 interface FieldControlProps {
   field: Field
@@ -10,6 +12,7 @@ interface FieldControlProps {
 
 /** Renderiza um campo do contrato da calculadora com os tokens do app. */
 export function FieldControl({ field, value, onChange }: FieldControlProps) {
+  const { t } = useTranslation()
   const id = useId()
   const hintId = field.hint ? `${id}-hint` : undefined
 
@@ -61,21 +64,16 @@ export function FieldControl({ field, value, onChange }: FieldControlProps) {
   if (field.type === 'select') {
     return (
       <div className="space-y-1.5">
-        <label htmlFor={id}>{label}</label>
+        <label id={`${id}-label`} htmlFor={id}>{label}</label>
         {hint}
-        <select
+        <OptionSelect
           id={id}
           value={value == null ? '' : String(value)}
-          aria-describedby={hintId}
-          onChange={(event) => onChange(event.target.value)}
-          className="h-10 w-full rounded-md border border-line bg-surface px-3 text-sm text-ink transition-colors hover:border-line-strong"
-        >
-          {field.options?.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+          options={field.options ?? []}
+          onChange={onChange}
+          describedBy={hintId}
+          labelledBy={`${id}-label`}
+        />
       </div>
     )
   }
@@ -93,7 +91,7 @@ export function FieldControl({ field, value, onChange }: FieldControlProps) {
           max={field.max}
           value={value == null ? '' : String(value)}
           aria-describedby={hintId}
-          placeholder="—"
+          placeholder={t('stager.numberPlaceholder')}
           onChange={(event) => onChange(event.target.value === '' ? null : Number(event.target.value))}
           className="tabular h-10 w-full rounded-md border border-line bg-surface px-3 text-sm text-ink transition-colors hover:border-line-strong sm:max-w-40"
         />

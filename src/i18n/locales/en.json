@@ -17,7 +17,8 @@
     "optional": "optional",
     "errorTitle": "Something went wrong in this tool",
     "errorBody": "The page hit an unexpected error. Your saved data is not lost. Reload the page; if it happens again, tell us what you were doing.",
-    "reload": "Reload the page"
+    "reload": "Reload the page",
+    "close": "Close"
   },
   "nav": {
     "tools": "Tools",
@@ -31,7 +32,8 @@
     "sidebar": "Sidebar",
     "collapseMenu": "Hide menu",
     "expandMenu": "Show menu",
-    "backToSite": "Back to site"
+    "menu": "Menu",
+    "backToSite": "About page"
   },
   "landing": {
     "hero": {
@@ -47,8 +49,8 @@
     "nav": {
       "label": "Page sections",
       "inicio": "Start",
-      "peles": "Inflammatory skin",
-      "marcadores": "Marker Helper",
+      "peles": "Dermatoses",
+      "marcadores": "IHC panel",
       "bichos": "Bug catalogue",
       "corpos-estranhos": "Foreign bodies",
       "mohs": "Mohs frozen section",
@@ -63,7 +65,7 @@
     },
     "snaps": {
       "skin": {
-        "eyebrow": "Inflammatory skin",
+        "eyebrow": "Dermatoses",
         "title": "From the reaction pattern to the differential, with what to look for",
         "body": "Mark the low-power pattern and the findings you can see: the hypotheses reorder themselves, and each one names the key finding still missing."
       },
@@ -100,7 +102,7 @@
       "stager": {
         "eyebrow": "Staging",
         "title": "pTNM with the criterion next to the choice",
-        "body": "More than fifty sites from the CAP / AJCC 8th edition protocols. Pick the answers and the report line assembles itself while you read the criterion."
+        "body": "More than fifty sites from the CAP / AJCC protocols, 8th or 9th version depending on the site. Pick the answers and the report line assembles itself while you read the criterion."
       },
       "fields": {
         "eyebrow": "Fields and counts",
@@ -296,7 +298,12 @@
     "planPlaceholder": "Billing isn't live yet. While Patholytics is in beta every tool is included at no cost, and you'll be told well before that changes.",
     "planCta": "Plans and billing — coming soon",
     "signOut": "Log out",
-    "updated": "Profile updated."
+    "updated": "Profile updated.",
+    "tabsLabel": "Profile sections",
+    "tabs": {
+      "account": "Account",
+      "stats": "Stats"
+    }
   },
   "tools": {
     "categories": {
@@ -322,23 +329,23 @@
       }
     },
     "gleason": {
-      "name": "Prostate map & Gleason",
+      "name": "Prostate",
       "description": "Map the prostatectomy cassettes: weighted Gleason (ISUP), volume, margins, EPE and the specimen in 2D/3D."
     },
     "breast": {
-      "name": "Breast map & RCB",
+      "name": "Breast",
       "description": "Breast grossing in 3D (inked margins, lesions, slices and cassettes) and post-neoadjuvant reporting with per-cassette cellularity and the Residual Cancer Burden."
     },
     "stager": {
       "name": "Stager",
-      "description": "Site-specific pTNM staging from the CAP / AJCC 8th edition protocols, with the report line ready to copy."
+      "description": "Site-specific pTNM staging from the CAP / AJCC protocols (8th or 9th version, depending on the site), with the report line ready to copy."
     },
     "nameThatCyst": {
-      "name": "Name that cyst",
+      "name": "Cysts",
       "description": "Say where the cyst is and what lines it: the tool suggests the possible names and what tells them apart."
     },
     "markerHelper": {
-      "name": "Marker Helper",
+      "name": "IHC panel",
       "description": "Turn a morphology into a ranked differential and a focused IHC panel."
     },
     "algorithms": {
@@ -354,7 +361,7 @@
       "description": "Cellularity estimation from a trephine biopsy image, compared against age-expected ranges."
     },
     "ackerman": {
-      "name": "Inflammatory skin",
+      "name": "Dermatoses",
       "description": "Correlates clinical data and reaction patterns to organise dermatopathology differentials."
     },
     "tma": {
@@ -396,25 +403,44 @@
     "grading": {
       "name": "Other grading systems",
       "description": "Nottingham, FNCLCC, WHO/ISUP renal, tumour regression, OLGA/OLGIM, Marsh, METAVIR/Ishak, MASLD, Banff and lupus nephritis on a single page."
+    },
+    "reportCalculators": {
+      "name": "Report calculators",
+      "description": "pTNM staging, IHC scores and histological grading, with the report line ready to copy."
+    },
+    "catalogs": {
+      "name": "Catalogues",
+      "description": "Bugs and foreign bodies on the slide: search by name or filter by morphology, site and clinical setting, and send your photos.",
+      "bugs": "Bugs",
+      "foreign": "Foreign bodies"
     }
   },
   "stager": {
-    "subtitle": "TNM staging calculators by tumour site. Fill in the fields and copy the staging line straight into your report.",
+    "subtitle": "Pick the tumour, fill in the fields and copy the staging line into your report.",
     "calculators": "calculators",
-    "searchPlaceholder": "Search by tumour, site or system",
+    "searchPlaceholder": "Search by tumour — e.g. breast, colon, lung",
     "noResults": "No calculator matches this search.",
+    "noResultsHint": "Try the organ's name — e.g. colon, breast, lung.",
+    "clearSearch": "Clear search",
+    "jumpTo": "Jump to:",
     "result": "Result",
     "stageGroup": "Prognostic group",
-    "reportLabel": "Report text",
+    "reportLabel": "Report text — click Copy report",
     "reportPlaceholder": "Fill in the fields to generate the staging line.",
+    "reportPlaceholderShort": "Fill in the fields above",
     "copy": "Copy report",
     "copied": "Copied",
-    "reset": "Clear",
+    "reset": "Clear all",
+    "selectPlaceholder": "Choose…",
+    "numberPlaceholder": "Type the number",
     "notFound": "Calculator not found",
     "notFoundBody": "The identifier in the address does not match any calculator.",
     "backToList": "Back to the calculators",
     "computeError": "Could not calculate: {{message}}",
-    "disclaimer": "Support tool for the reporting pathologist. Final staging and report review remain the professional’s responsibility — check against the current CAP / AJCC protocols. Calculator content is in Brazilian Portuguese."
+    "disclaimer": "Support tool for the reporting pathologist. Final staging and report review remain the professional’s responsibility — check against the current CAP / AJCC protocols. Calculator content is in Brazilian Portuguese.",
+    "restored": "These are the values from the last case you filled in here.",
+    "restoredReset": "Start a new case",
+    "copyShortcut": "Copy report ({{keys}})"
   },
   "tma": {
     "subtitle": "Read a tissue microarray core by core, answering the fields you define yourself, and take the table to a spreadsheet, an image or a PDF.",
@@ -444,7 +470,7 @@
     "copy": "Copy table",
     "copied": "Copied",
     "newMap": "New map",
-    "newMapConfirm": "Confirm — discard",
+    "newMapConfirm": "Discard without exporting?",
     "privacy": "The map is saved only in this browser, tied to your account — nothing is sent to the server. Copy the results before starting a new map, or they are lost.",
     "defaultField": "Result",
     "fieldsTitle": "What you record for each core",
@@ -472,7 +498,8 @@
       "posneg": "Positive, Negative",
       "missing": "Yes, Missing, Inadequate"
     },
-    "editFields": "Fields",
+    "editFields": "Edit what I record",
+    "exportResults": "Export results",
     "editFieldsTitle": "Edit core fields",
     "editFieldsWarning": "Removing a field deletes its answers in every core.",
     "saveFields": "Save fields",
@@ -495,7 +522,7 @@
     "optHeader": "Header row with the field names",
     "optCoordinate": "Column with the core coordinate (A1, A2…)",
     "optHint": "Apply to the clipboard and the CSV. Without both, only the answer column comes out, one per line.",
-    "exportClipboard": "Copy to clipboard",
+    "exportClipboard": "Copy to paste into Excel",
     "exportClipboardHint": "Pastes straight into the spreadsheet, already split into columns.",
     "exportCsv": "Download spreadsheet (CSV)",
     "exportCsvHint": "Opens in Excel, Google Sheets or LibreOffice.",
@@ -509,7 +536,7 @@
     "paperFooter": "Generated in Patholytics. The map lives only in the browser of whoever read it; this paper is the only copy outside it."
   },
   "fov": {
-    "subtitle": "Say where you are reporting and what your field is; the tool answers what you want to know: the field size, your count in mm² (or in fields), and how many fields — or how many mm² — each tumour asks for.",
+    "subtitle": "Answer three questions and copy the conversion ready for the report.",
     "step1Title": "I am reporting at…",
     "step1Hint": "At the microscope the field is your eyepiece and objective. On a digital slide the viewer measures mm² while the template asks for \"fields\": we need a reference field.",
     "settingLabel": "Where you are reporting",
@@ -568,7 +595,7 @@
     "fieldNumber": "Field number (FN)",
     "fieldNumberHint": "The second number engraved on the eyepiece (e.g. 10x/21 → 21).",
     "measuredSummary": "Field measured with a micrometer: Ø {{diameter}} mm at the {{objective}}× objective. The other objectives are derived from it.",
-    "advancedLabel": "My microscope has an intermediate lens, or I measured the field with a micrometer",
+    "advancedLabel": "Advanced settings (optional): intermediate lens or measured field",
     "modeFieldNumber": "Use the eyepiece number",
     "modeMeasured": "Use a measured diameter",
     "measuredObjective": "Objective used for the measurement",
@@ -576,7 +603,7 @@
     "measuredHint": "Measure the field diameter on a 1 mm stage micrometer. The other objectives are derived from it.",
     "tubeFactor": "Tube factor / intermediate lens",
     "tubeFactorHint": "Leave at 1× unless the stand has a magnification changer or intermediate lens.",
-    "reset": "Back to defaults",
+    "reset": "Restore default microscope",
     "invalid": "Enter positive values to compute the fields.",
     "objectiveAsk": "Objective you are using:",
     "objectiveUsed": "Objective",
@@ -598,7 +625,8 @@
     "colPer2Mm2": "Fields per 2 mm²",
     "colTen": "10 fields",
     "formula": "Diameter = field number ÷ (objective × tube factor); area = π·(d/2)². Field counts are rounded to the nearest integer, as in the CAP and WHO tables; the exact value is in parentheses.",
-    "compareTitle": "Your {{objective}}× field compared with the fields protocols assume:",
+    "compareTitle": "Compare my field ({{objective}}×) with the protocols' fields",
+    "howWeCalc": "How we calculate",
     "compareChip": "{{ratio}}× the Ø {{diameter}} mm field ({{label}})",
     "compareHint": "Above 1× your field is larger than the reference and you count more figures per field; below 1×, fewer. That is why \"per 10 HPF\" criteria without a diameter are unsafe.",
     "sentencePre": "I counted",
@@ -614,10 +642,10 @@
     "summary": "{{count}} mitoses in {{fields}} fields at {{objective}}× (field Ø {{diameter}} mm, {{fieldArea}} mm²; total area {{area}} mm²) = {{perMm2}} mitoses/mm² ({{per2}} per 2 mm²).",
     "copy": "Copy sentence for the report",
     "copied": "Copied",
-    "refToggle": "And in legacy criteria, \"per 10 HPF\"?",
+    "refToggle": "Convert to \"per 10 HPF\" (legacy criteria)",
     "refHint": "Older criteria are written as \"per 10 HPF\" of a specific diameter. This converts your density to each of those conventions.",
     "revRefChip": "{{value}} per 10 fields of Ø {{diameter}} mm",
-    "reverseToggle": "I have a threshold (e.g. ≥ 4/mm²) — how many mitoses is that in my fields?",
+    "reverseToggle": "I have a threshold (e.g. ≥ 4/mm²)",
     "reverseHint": "Given a criterion per mm² (or per 2, 5, 10 mm²), how many figures that means in the fields you filled in above.",
     "valuePer": "Criterion value",
     "unitArea": "Criterion denominator",
@@ -677,10 +705,10 @@
     "disclaimer": "A support tool for the pathologist. Check the current protocol before grading; field counts are rounded as in the CAP/WHO tables. Reference: Cree IA et al., Counting mitoses: SI(ze) matters! Mod Pathol 2021;34:1651–1657."
   },
   "prostate": {
-    "subtitle": "Describe how the specimen was split into cassettes, type what you saw in each, and get volume, weighted Gleason (ISUP), margins, extraprostatic extension and a suggested stage — with the specimen drawn in 3D.",
+    "subtitle": "Describe the cassettes, type what you saw in each and copy the finished report — with the specimen drawn in 3D.",
     "disclaimer": "Decision-support tool. Grading follows the ISUP 2014/2019 rules for prostatectomy (a lower-grade minor pattern ≤ 5% is ignored; a higher-grade pattern ≤ 5% is reported as tertiary). Volume is the mean tumour % per prostatic cassette and assumes cassettes of similar size. Staging is a suggestion: check the current AJCC/CAP criteria before signing out.",
     "step1Title": "How was the specimen divided?",
-    "step1Hint": "Say how many cassettes there are and group them the way you grossed: each group has a name, a cassette range and where it comes from (side, anterior/posterior, tissue). The direction says where the group starts — a whole lobe runs apex to base (or the reverse), a cone sits only at the apex or only at the base. Save it as a template to reuse.",
+    "step1Hint": "Pick a ready-made template or adjust the cassette groups the way you grossed.",
     "step2Title": "What did you see in each cassette?",
     "step2Hint": "For each cassette: tumour %, pattern 4 and 5 %, and tick positive margin or extraprostatic extension. Enter jumps to the next field.",
     "step3Title": "Result",
@@ -770,7 +798,7 @@
       "span": "Direction"
     },
     "globals": {
-      "toggle": "Other case findings (weight, seminal vesicles, bladder neck, lymph nodes, invasions) and how you recorded the percentages",
+      "toggle": "Other case findings",
       "g45Mode": "G4 and G5 entered as",
       "g45OfTumor": "% of the tumour in each cassette",
       "g45OfCassette": "% of each cassette's area",
@@ -782,10 +810,10 @@
       "modePerCassette": "Enter per cassette",
       "cribriform": "% cribriform within pattern 4",
       "cribriformHint": "Leave blank if not assessed.",
-      "cribPerCassetteHint": "Turn on 'more columns' in the table: 'Crib.' column = % of that cassette's pattern 4 that is cribriform.",
+      "cribPerCassetteHint": "The 'Crib.' column appeared in the table: it is the % of that cassette's pattern 4 that is cribriform.",
       "idcMode": "Intraductal carcinoma",
       "intraductal": "Intraductal carcinoma",
-      "idcPerCassetteHint": "Turn on 'more columns' in the table and tick 'IDC' in the cassettes with intraductal carcinoma.",
+      "idcPerCassetteHint": "The 'IDC' column appeared in the table: tick the cassettes with intraductal carcinoma.",
       "seminalVesicles": "Seminal vesicles",
       "bladderNeck": "Bladder neck",
       "perineural": "Perineural invasion",
@@ -798,7 +826,8 @@
     "table": {
       "hintOfTumor": "Tumour = % of the cassette area. G4 and G5 = % of that cassette's tumour (the rest is pattern 3).",
       "hintOfCassette": "Tumour, G4 and G5 = % of the cassette area (the rest of the tumour is pattern 3).",
-      "moreColumns": "More columns (mm and Gleason at margin, EPE type…)",
+      "moreColumns": "Show margin, EPE and nodule details",
+      "clearConfirm": "Confirm — erase the table?",
       "clear": "Clear findings",
       "cassette": "Cassette",
       "tumor": "Tumour %",
@@ -958,6 +987,8 @@
       "delete": "Delete",
       "deleteConfirm": "Confirm deletion",
       "resetDefault": "Restore default",
+      "resetConfirm": "Confirm — overwrite the template?",
+      "editTemplate": "Edit report template",
       "defaultName": "Default",
       "defaultTemplate": "Radical prostatectomy specimen:\n- Prostatic acinar adenocarcinoma.\n. Histologic grade: Gleason [gleason].\n. Grade group: [grupo].\n. Percentage of Gleason pattern 4: [g4]%.\n. Cribriform pattern: [cribriforme].\n. Approximate tumour volume: [volume]% of the gland.\n. Dominant nodule size: [nodulo] mm.\n. Tumour nodules: [nodulos].\n. Lymphovascular invasion: [ivl].\n. Perineural invasion: [perineural].\n. Seminal vesicle invasion: [vesiculas].\n. Vas deferens invasion: [ductos].\n\n- Extraprostatic extension: [eep].\n\n- Surgical margins:\n. Circumferential margin: [margem_circunferencial].\n. Apical margin: [margem_apical].\n. Bladder neck margin: [margem_vesical].\n\n- Other findings:\n. High-grade prostatic intraepithelial neoplasia: [nip].\n\n- Pathologic stage (pTNM, AJCC 8th edition): pT[pT] pN[pN]",
       "editor": "Template text",
@@ -1189,11 +1220,11 @@
     },
     "macro": {
       "step1Title": "What specimen is this?",
-      "step1Hint": "Type, side, the three measurements (mm, medial–lateral × superior–inferior × anterior–posterior), weight, skin and deep plane. The unit applies to the text only — the tool's ruler is always mm.",
+      "step1Hint": "Type, side and the three measurements in mm (medial–lateral × superior–inferior × anterior–posterior).",
       "step2Title": "Which colour did you ink each margin?",
       "step2Hint": "One ink per margin. The same colours paint the 3D model and the position sketches. Save your lab's scheme so you never pick it again.",
       "step3Title": "Where are the lesions?",
-      "step3Hint": "For each lesion: kind, shape, the three measurements and the position — drag the ellipse on the sketches or type the distances to the margins (the two on each axis adjust each other). The tool returns the closest margin, the slices the lesion appears in and the distance between lesions.",
+      "step3Hint": "Add each lesion and drag it on the sketch to place it, or type the distances to the margins.",
       "step4Title": "How did you slice, and what did you submit?",
       "step4Hint": "Axis, numbering direction and number of slices. Each lesion's cassette grid comes from the previous step; here go the additional cassettes (margins, nipple, skin, lymph nodes) for the key.",
       "step5Title": "Gross description",
@@ -1243,6 +1274,7 @@
       "slicesShort": "slices {{slices}} · mapped in {{central}}",
       "closestShort": "closest: {{margin}}, {{mm}}",
       "remove": "Delete lesion",
+      "removeConfirm": "Confirm — delete?",
       "kind": "Kind",
       "shape": "Shape",
       "size": "Measurements (mm)",
@@ -1261,8 +1293,8 @@
       "padFrontal": "Front view (drag the lesion)",
       "padAxial": "View from above: depth",
       "padHint": "Sketch of the specimen with inked margins; drag the selected lesion.",
-      "distancesHint": "The numbers come from the model until you measure. Whatever you type stays: moving or resizing the lesion no longer changes it, and typing here no longer moves the lesion. Clear a field to go back to the model value.",
-      "fillFromModel": "fill from the model",
+      "distancesHint": "Whatever you type stays as typed; clear a field to go back to the calculated value.",
+      "fillFromModel": "use the calculated distances",
       "clearMeasured": "back to the model",
       "measuredHint": "Your measurement. The model would give {{mm}} mm.",
       "modelHint": "Model value. Type the bench measurement to pin it."
@@ -1317,7 +1349,7 @@
     "map": {
       "title3d": "3D model",
       "title2d": "Slice map",
-      "hint3dMacro": "Drag to rotate, scroll to zoom. The specimen is translucent to show the lesions, the cut lines and the distances to the margins (in the ink colour; the closest in red). Click a lesion to select it.",
+      "hint3dMacro": "Drag to rotate · scroll to zoom · click a lesion to select it.",
       "hint2dMacro": "One box per slice in numbering order; the colour is the lesion crossing it and the dot marks the mapped slice.",
       "hint3dMicro": "The cassettes of the mapped slice appear as tiles on the slice plane, coloured by cellularity. Click a tile to fill it in.",
       "hint2dMicro": "One box per slice; under each, that slice's cassettes coloured by cellularity. Click a cassette to fill it in.",
@@ -1337,7 +1369,7 @@
       "copy": "Copy",
       "copied": "Copied",
       "codeToggle": "Map code for sign-out",
-      "codeHint": "Paste this code into the LIS with the gross description (or send it to the pathologist). In the sign-out module it rebuilds the specimen, the lesions and the cassettes in one click.",
+      "codeHint": "Send this code to whoever signs out: in the sign-out module it rebuilds the specimen in one click.",
       "copyCode": "Copy code",
       "codeCopied": "Code copied"
     },
@@ -1361,15 +1393,15 @@
     },
     "micro": {
       "step1Title": "Rebuild the grossing map",
-      "step1Hint": "Paste the code that came with the gross description, import the specimen grossed in this browser, or describe the specimen, slices and lesions by hand — enough for the tool to know which cassettes exist and where they sit.",
+      "step1Hint": "Import the gross description made in this browser, paste the received code, or describe the specimen by hand.",
       "step2Title": "How much carcinoma is in each cassette?",
-      "step2Hint": "For each cassette of the mapped slice, the average cancer cellularity (%CA, invasive + in situ, as a fraction of the bed area) and the share of it that is in situ (%CIS). Estimate the average across the whole bed, not only in the most cellular foci. Open the visual guide to compare.",
+      "step2Hint": "Click each cassette and mark the cellularity (%CA and %CIS). Open the visual guide to compare.",
       "step3Title": "Lymph nodes and other findings",
       "step3Hint": "The number of positive nodes and the largest metastasis enter the RCB; the rest feeds ypT/ypN and the text.",
       "step4Title": "RCB and parameters",
       "step4Hint": "The six variables, the index, the class and the text for the report. Adjust d1/d2, %CA or %CIS when microscopy differs from the gross.",
       "paste": "Map code",
-      "pastePlaceholder": "Paste the PMAP1… code generated at grossing",
+      "pastePlaceholder": "Paste the code from the gross description here",
       "pasteHint": "Importing discards the cassettes filled in so far.",
       "pasteError": "Code not recognised. Check that you copied the whole text, starting with PMAP1.",
       "pasteOk": "Map imported.",
@@ -1379,6 +1411,7 @@
       "editMap": "Edit the map by hand (specimen, inks, slices and lesions)",
       "gridHint": "Click a cassette and pick the cellularity on the chips. ← → and Enter move to the next cassette.",
       "clear": "Clear findings",
+      "clearConfirm": "Confirm — erase cellularity, nodes and overrides?",
       "gridMeta": "slice {{slice}} · {{rows}} × {{cols}} · {{u}} × {{v}} mm",
       "rcbLesion": "use for RCB",
       "meanShort": "mean %CA {{ca}}% · %CIS {{cis}}%",
@@ -1416,7 +1449,7 @@
       "itcOnly": "Isolated tumour cells only (≤ 0.2 mm) — counts as ypN0(i+) and LN = 0 in the RCB"
     },
     "globals": {
-      "toggle": "Other findings (type, grade, largest invasive focus, margins, invasion) and situations that change the RCB",
+      "toggle": "Other findings and situations that change the RCB",
       "histType": "Histologic type",
       "grade": "Histologic grade (Nottingham)",
       "largestInvasive": "Largest contiguous focus of invasive carcinoma",
@@ -1458,6 +1491,7 @@
       "stagingLabel": "ypT ypN",
       "pcrYes": "complete response (pCR)",
       "pcrNo": "residual disease",
+      "advancedToggle": "Adjust d1, d2, %CA and %CIS, and see the formula",
       "overrideTitle": "Adjust the tumour-bed variables",
       "overrideHint": "Blank = use the computed value (shown as a suggestion). Revise d1 and d2 when the microscopic extent clearly differs from the gross bed.",
       "useComputed": "Back to computed",
@@ -1601,8 +1635,8 @@
     "envFile": ".env"
   },
   "archive": {
-    "subtitle": "A catalogue of report templates the community feeds, and a library of your own to keep and adapt what matters. Search by title, text or tag, with a copy button.",
-    "privacy": "Your library is private: only your account reads and writes it. The catalogue is shared — whatever you publish there appears to every user, signed with your name. Use Export to keep a JSON copy.",
+    "subtitle": "Find a report template, click Copy and paste it into your report.",
+    "privacy": "Your library is private; the catalogue is shared and signed with the publisher's name.",
     "loadError": "The archive could not be loaded. Check your connection and reload the page.",
     "roots": {
       "reports": "Reports",
@@ -1615,10 +1649,10 @@
       "clearSearch": "Clear search",
       "addIn": "Add to:",
       "backToTop": "back to the top of the archive",
-      "addCategory": "Category",
-      "addSubcategory": "Subcategory",
-      "addReport": "Report",
-      "addNote": "Note",
+      "addCategory": "New folder",
+      "addSubcategory": "New subfolder",
+      "addReport": "New report",
+      "addNote": "New note",
       "move": "Move items",
       "moveDone": "Done",
       "moveBanner": "Move mode: drag reports, notes or categories into another category (or onto Reports/Notes to bring them to the top). Click Done when finished.",
@@ -1647,7 +1681,8 @@
       "close": "Close",
       "noContentReport": "This report has no content yet.",
       "noContentNote": "This note has no content yet.",
-      "tagSearch": "Search this tag"
+      "tagSearch": "Search this tag",
+      "reportError": "Report an error in this template"
     },
     "results": {
       "none": "No results for this search.",
@@ -1689,15 +1724,15 @@
       "saveIntro": "“{{label}}”, by {{name}}, becomes a template of your own — adapt it to your service without touching the original.",
       "alreadySaved": "You already have a copy of this template in {{path}}. Saving again creates a second one.",
       "chooseFolder": "Which folder?",
-      "banner": "Community catalogue: anyone can publish a template, and it appears signed. Folders are kept by the curators. Spotted a mistake? Use the flag on the template.",
+      "banner": "Templates sent by the community, always signed. Spotted a mistake? Open the template and click \"Report an error in this template\".",
       "bannerCurator": "You are the curator: you can create and reorganise folders, edit or delete any template, and import a whole archive.",
       "pickFolderFirst": "Pick the catalogue folder the template goes into first."
     },
     "contributors": {
       "link": "Top contributors",
-      "back": "back to the archive",
+      "back": "Back to the report archive",
       "title": "Top contributors",
-      "subtitle": "Who feeds the shared catalogue. Ranked by templates published; total copies breaks the tie.",
+      "subtitle": "Who has published the most in the catalogue.",
       "reports_one": "{{count}} template",
       "reports_other": "{{count}} templates",
       "copies_one": "{{count}} copy",
@@ -1708,7 +1743,7 @@
     }
   },
   "billing": {
-    "subtitle": "Name the specimen you reported and tick what you examined. The correct bill appears beside it — and you compare it with what the front desk already charged.",
+    "subtitle": "Name the specimen you reported and tick what you examined: the correct bill appears beside it.",
     "step1Title": "The specimen you reported",
     "step1Hint": "Type the name or browse by system. What is usually examined comes ticked already.",
     "step2Hint": "Tick the margins, extra pieces and lymph node groups you examined. Every tick is one charge.",
@@ -1738,14 +1773,15 @@
     },
     "addConfirm": "Add",
     "cancel": "Cancel",
-    "saveTemplate": "Save as my template",
-    "resetTemplate": "Back to default",
+    "saveTemplate": "Remember these ticks for this specimen",
+    "resetTemplate": "Forget the saved ticks",
     "suggested": "Usually goes with it",
     "shouldTitle": "What should be charged",
     "emptyBill": "Pick a specimen and the bill shows up here.",
     "copy": "Copy codes",
     "copied": "Copied",
     "newCase": "New case",
+    "newCaseConfirm": "Erase this case and start another?",
     "warnings": "Watch out",
     "checkTitle": "How it is billed",
     "checkHint": "Say how much the front desk already booked for each code. I show what is missing and what is over.",
@@ -1753,6 +1789,7 @@
     "missingN": "{{n}} missing",
     "extraN": "{{n}} over",
     "matches": "matches",
+    "checkSame": "The form matches the bill",
     "checkStart": "Nothing booked yet — use the + buttons to say what is on the form.",
     "checkOk": "Matches what is billed.",
     "checkMissing": "{{n}} charges missing on the form.",
@@ -1763,7 +1800,9 @@
   "macroscopy": {
     "wipTitle": "Under construction.",
     "wipBody": "This manual is still being written: only the digestive system has routines so far, and they have not been reviewed. Do not use it as a bench reference until this notice goes away.",
-    "subtitle": "Every specimen's grossing routine, step by step, organised by system. Pick the system, then the specimen on the bench.",
+    "subtitle": "Every specimen's grossing routine, step by step. Pick the system, then the specimen.",
+    "wipShort": "Under review — do not use as a reference",
+    "backToSystem": "Back to {{name}}",
     "systems": "systems",
     "protocolCount_one": "{{count}} routine",
     "protocolCount_other": "{{count}} routines",
@@ -1785,11 +1824,14 @@
     "missingTitle": "This manual page does not exist",
     "missingBody": "The system or specimen you looked for is not in the manual.",
     "backToManual": "Back to the manual",
-    "footer": "The manual's content is being prepared and is the same for every account."
+    "footer": "The manual's content is being prepared and is the same for every account.",
+    "upcoming": "In preparation: {{systems}}.",
+    "systemCount_one": "{{count}} system",
+    "systemCount_other": "{{count}} systems"
   },
   "frozen": {
-    "subtitle": "Fill in the specimen while it is on the bench and copy the finished report. Masks write the gross description; Mohs draws the quadrants; the timer counts cold ischemia.",
-    "privacy": "The document in progress stays in this browser only, under your account — it survives a refresh but never leaves the device. Saved templates live in your account and sync across devices. The report itself is generated in Portuguese.",
+    "subtitle": "Fill in the specimen while it is on the bench and copy the finished report.",
+    "privacy": "The draft is saved in this browser. Templates live in your account.",
     "tabs": {
       "label": "Sections",
       "cong": "New frozen section",
@@ -1827,7 +1869,7 @@
       "nome": "Specimen name",
       "nomePlaceholder": "Specimen / material name",
       "macro": "Gross description",
-      "masks": "Masks",
+      "masks": "Fill in with a mask",
       "frase": "Receipt sentence",
       "macroPlaceholderFrase": "Complete the sentence: a fragment of tissue…",
       "macroPlaceholder": "Describe the specimen…",
@@ -1944,14 +1986,14 @@
   "catalog": {
     "bugs": {
       "title": "Bug catalogue",
-      "subtitle": "Search by name or tick what you see on the slide — spores, hyphae, budding — and where the patient is ill. Every bug has its own page, with photos from whoever sent them.",
+      "subtitle": "Search by name or tick what you see on the slide and where the patient is ill.",
       "searchPlaceholder": "Name or genus: candida, histoplasma, leishmania…",
       "back": "Back to the bug catalogue",
       "emptyBody": "The first bugs are being prepared. Send your photos: each one joins the catalogue with your credit."
     },
     "foreign": {
       "title": "Foreign body catalogue",
-      "subtitle": "Material that should not be there — filler, thread, talc, pollen. Filter by site and clinical setting: PMMA turns up in skin, hardly ever in the stomach.",
+      "subtitle": "Material that should not be there — filler, thread, talc, pollen. Filter by site and clinical setting.",
       "searchPlaceholder": "Material: PMMA, silicone, talc, suture…",
       "back": "Back to the foreign body catalogue",
       "emptyBody": "The first entries are being prepared. Send your photos: each one joins the catalogue with your credit."
@@ -1971,14 +2013,14 @@
     "noMatchBody": "Drop a filter or try another name.",
     "noPhoto": "no photo",
     "submitButton": "Send a photo",
-    "submitForEntry": "Send a photo of this one",
+    "submitForEntry": "Have a photo of this? Send it",
     "photos": "Photos",
     "noPhotosYet": "No photos yet — send yours.",
     "credit": "Photo: {{name}}",
     "noFacets": "No features recorded.",
     "missingTitle": "This entry does not exist",
     "missingBody": "The item you looked for is not in the catalogue.",
-    "footer": "The catalogue is curated by hand: submitted photos are reviewed before they go in, always credited to the sender. The content is the same for every account.",
+    "footer": "Submitted photos are reviewed before publication, always credited to the sender.",
     "submit": {
       "title": "Send a photo to the catalogue",
       "hint": {
@@ -1987,7 +2029,7 @@
       },
       "photo": "Photo",
       "photoPick": "Click to choose the photo",
-      "photoHint": "JPG or PNG. The photo is shrunk in your browser before it leaves.",
+      "photoHint": "JPG or PNG.",
       "subject": {
         "bugs": "What bug it is (or what you think it is)",
         "foreign": "What material it is (or what you think it is)"
@@ -1996,11 +2038,11 @@
         "bugs": "e.g. Candida, Histoplasma, \"budding yeast\"…",
         "foreign": "e.g. PMMA, silicone, suture thread…"
       },
-      "site": "Where it was found",
+      "site": "Where it was found (optional)",
       "sitePlaceholder": "Organ or site, stain: \"skin, H&E 40×\"",
-      "notes": "Notes",
+      "notes": "Notes (optional)",
       "notesPlaceholder": "Clinical context, doubts, what caught your eye…",
-      "credit": "Credit",
+      "credit": "Credit (optional)",
       "creditHint": "How your name should appear beside the photo.",
       "consent": "I allow this photo to be published in the catalogue, with the credit above.",
       "send": "Send photo",
@@ -2009,22 +2051,27 @@
       "sentBody": "It joins the curation queue and, once published, appears in the catalogue with your credit.",
       "close": "Close",
       "failed": "Could not send. Check the connection and try again.",
-      "tooBig": "The photo is still too large after shrinking. Crop to the region of interest and try again."
+      "tooBig": "The photo is still too large after shrinking. Crop to the region of interest and try again.",
+      "needLogin": "Sign in to send the photo.",
+      "needPhoto": "Choose a photo to send.",
+      "needSubject": "Say what the photo shows (a guess is fine).",
+      "needConsent": "Tick the permission to publish the photo."
     }
   },
   "inflammatorySkin": {
-    "subtitle": "Pick the reaction pattern, tick what the clinic tells you and what the slide shows; the tool ranks the hypotheses, says what fitted, what weighs against, and what is still worth looking for on the slide.",
+    "subtitle": "Tick pattern, clinic and findings: the tool ranks the hypotheses and says what to still look for on the slide.",
     "search": "Search by name",
     "searchPlaceholder": "Already have a hypothesis? Type: lichen planus, Sweet, lupus…",
     "clearSearch": "Clear search",
     "step1Title": "What is the reaction pattern?",
-    "step1Hint": "At scanning power, where is the disease? Tick more than one when the biopsy is mixed; each entry's main pattern weighs more than its secondary ones.",
+    "step1Hint": "At scanning power, where is the disease? Tick more than one if the biopsy is mixed.",
     "step2Title": "What does the clinic tell you?",
     "step2Hint": "Tick only what is present. The absence of a finding excludes nothing.",
     "step3Title": "What does the slide show?",
-    "step3Hint": "Walk the compartments from top to bottom. Each ticked finding raises the entries that predict it and lowers those that list it as contrary.",
+    "step3Hint": "Walk the compartments from top to bottom.",
     "step4Title": "Hypotheses",
-    "step4Hint": "Most to least compatible. Open each one for what to look for on the slide, the clues and what not to confuse it with. The order supports reasoning; it is not a conclusion.",
+    "step4Hint": "Most to least compatible. Click a hypothesis to see the details.",
+    "seeResults": "See {{n}} hypotheses",
     "patternGroup": {
       "epidermal": "Epidermis and junction",
       "dermal": "Dermis",
@@ -2051,11 +2098,11 @@
     },
     "empty": "Tick a pattern, a clinical item or a finding, or type a name, to see hypotheses.",
     "noResults": "Nothing fits well enough. Remove a finding, rethink the dominant pattern or search by name.",
-    "clearAll": "clear case",
+    "clearAll": "clear all",
     "showMore": "Show {{n}} more hypotheses",
     "showLess": "Show fewer",
     "alsoConsider": "Also consider",
-    "alsoConsiderHint": "Entries from another reaction pattern that still explain several of the ticked items, so mixed biopsies are not forgotten.",
+    "alsoConsiderHint": "From another reaction pattern, but they explain several of the ticked items.",
     "compare": "Compare the top {{n}}",
     "compareHide": "Close comparison",
     "compareHint": "Finding",
@@ -2063,6 +2110,12 @@
     "legendHallmark": "key finding",
     "legendYes": "compatible",
     "legendAgainst": "weighs against",
+    "cell": {
+      "hallmark": "key finding",
+      "yes": "compatible",
+      "against": "weighs against",
+      "no": "not predicted"
+    },
     "matchPrimary": "main pattern",
     "matchSecondary": "secondary pattern",
     "matchHallmark": "{{n}} key finding(s)",
@@ -2115,7 +2168,7 @@
     "reportItem": "Report an error in this entry"
   },
   "cysts": {
-    "subtitle": "Say where the cyst is and what lines it; the tool lists the possible names and what tells them apart. Covers true cysts and pseudocysts across the body.",
+    "subtitle": "Say where the cyst is and what lines it: the tool lists the possible names and what tells them apart.",
     "search": "Search by name",
     "searchPlaceholder": "Know the name already? Type: thyroglossal, Gartner, nasopalatine…",
     "clearSearch": "Clear search",
@@ -2124,7 +2177,8 @@
     "pickRegion": "Pick a region to see its sites.",
     "siteLabel": "Exact site",
     "step2Title": "What lines the cyst?",
-    "step2Hint": "Tick the epithelium you see (more than one if in doubt) and the findings in the wall and contents.",
+    "step2Hint": "Start with the epithelium family; more than one if in doubt. The details appear next and are optional.",
+    "refineGroup": "Refine the lining (optional): {{group}}",
     "liningGroup": {
       "squamous": "Squamous",
       "glandular": "Glandular",
@@ -2140,7 +2194,8 @@
       "contents": "In the contents"
     },
     "step3Title": "Suggestions",
-    "step3Hint": "Most to least likely; among ties, common cysts come before rare ones. Open each one for the clues and the look-alikes.",
+    "step3Hint": "Most to least likely. Click a suggestion to see the details.",
+    "seeResults": "See {{n}} suggestions",
     "empty": "Pick a site, a lining, or type a name to see suggestions.",
     "noResults": "Nothing matches that combination. Try removing a finding or ticking another lining.",
     "clearAll": "clear all",
@@ -2149,6 +2204,8 @@
     "pseudocyst": "pseudocyst",
     "matchSite": "site",
     "matchLining": "lining",
+    "matchLiningExact": "exact lining",
+    "missLinings": "{{n}} lining detail(s) missing",
     "matchFeatures": "{{n}} finding(s)",
     "missFeatures": "lacks {{n}} finding(s)",
     "rowWhere": "Where and in whom",
@@ -2165,7 +2222,7 @@
     }
   },
   "markers": {
-    "subtitle": "Give the site, the morphology and the stains you have; the tool ranks the diagnoses and, for each one, shows what fits, what does not, and what fits only as an exception. It also suggests the next marker to order.",
+    "subtitle": "Give the site, the morphology and the stains: the list shows the most likely diagnoses and the next marker to order.",
     "search": "Search by name",
     "searchPlaceholder": "Know the diagnosis? Type: Merkel, basal cell, Kaposi...",
     "clearSearch": "Clear search",
@@ -2180,13 +2237,14 @@
       "m": "male"
     },
     "step2Title": "What does it look like?",
-    "step2Hint": "Mark the cell type, the architecture and the findings you see. Each one lifts the tumours that have it and lowers those that do not.",
+    "step2Hint": "Start with the cell type — you can mark more than one at once. The details are optional and appear after you choose.",
+    "refineFamily": "Refine the type (optional): {{family}}",
     "cells": "Cell type",
     "architecture": "Architecture",
     "features": "Other findings",
     "featuresHint": "Mitotic count and necrosis come first: they move the list the most.",
     "step3Title": "What did the stains show?",
-    "step3Hint": "Search a marker by name or use the quick panel, then mark positive or negative. The staining pattern is optional and only counts when it differs from the expected one.",
+    "step3Hint": "Mark positive (+) or negative (−) for each marker that has come back.",
     "searchMarker": "Search marker",
     "searchMarkerPlaceholder": "Search marker: CK7, TTF-1, S100, INI1...",
     "quickPanel": "Quick panel",
@@ -2197,7 +2255,8 @@
     "patternAny": "any pattern",
     "remove": "Remove",
     "step4Title": "Diagnoses",
-    "step4Hint": "Most to least likely. Open one to see, marker by marker, what fits, what does not and what fits only as an exception, plus the criteria and the mimics.",
+    "step4Hint": "Most to least likely. Click a diagnosis to see the details.",
+    "seeResults": "See {{n}} results",
     "empty": "Pick a site, a morphology or enter a marker to see diagnoses.",
     "noResults": "Nothing matches this combination. Try removing a finding or revisiting a marker.",
     "clearAll": "clear all",
@@ -2207,6 +2266,16 @@
     "compareTitle": "Side-by-side comparison",
     "marker": "Marker",
     "metastasis": "metastasis",
+    "neighborSite": "neighbouring site",
+    "neighborSiteHint": "Does not occur at the chosen site, but at an anatomically adjacent one — worth asking whether the topography is really that.",
+    "offSite": "outside the chosen site",
+    "offSiteHint": "Does not occur at the chosen site, but explains the immunostains better than any tumour that does.",
+    "siteUnknown": "Uncertain site / unknown primary",
+    "siteUnknownHint": "With no site, the list is whole-body and the order comes from morphology, age and immunostains alone.",
+    "maybeMetastasis": "Could be a metastasis",
+    "maybeMetastasisHint": "Includes metastases and tumours from other sites in the list.",
+    "unexplained": "No tumour of the {{site}} explains: {{markers}}. See the ones from other sites below.",
+    "unexplainedAction": "Tick \"could be a metastasis\".",
     "common": "common here",
     "rare": "rare here",
     "behavior": {
@@ -2248,9 +2317,10 @@
     "showProfile": "see the {{n}} markers of this tumour",
     "hideProfile": "hide the profile",
     "nextTitle": "What to order next",
-    "nextHint": "Markers that best separate the top candidates. The number is the expected percentage in each.",
+    "nextHint": "The number is the expected percentage in each candidate.",
     "disclaimer": "A reasoning aid: percentages come from the literature cited in each entry and vary with clone, fixation and antigen retrieval. The list does not replace correlation with the clinical picture, the whole slide and your own laboratory controls.",
-    "plausibilityHint": "Plausibility relative to the top candidate"
+    "plausibilityHint": "Plausibility relative to the top candidate",
+    "vsTop": "vs. top"
   },
   "lightbox": {
     "open": "View larger",
@@ -2264,24 +2334,25 @@
     "hint": "Click the photo to zoom in · scroll to change magnification · arrow keys to change photo · Esc to close"
   },
   "suites": {
-    "searchPlaceholder": "Search by name, system or organ",
+    "searchPlaceholder": "Search by name — e.g. HER2, Ki-67, PD-L1",
     "scores": {
-      "subtitle": "Immunohistochemistry scores that depend on a count or a pattern. Fill in, read the notes and copy the sentence into the report.",
+      "subtitle": "Pick the score (HER2, Ki-67, PD-L1…), fill it in and copy the sentence into the report.",
       "disclaimer": "Support tool. Cut-offs follow the guidelines and labels cited in each calculator; the final result, the clone used and the report check are the pathologist's responsibility. Calculator content is in Portuguese."
     },
     "grading": {
-      "subtitle": "Grading systems and histological scores that do not belong in the Stager. Each calculator carries its reference and a ready report line.",
+      "subtitle": "Pick the grading system (Nottingham, FNCLCC, ISUP…), fill it in and copy the sentence into the report.",
       "disclaimer": "Support tool. Criteria follow the references cited in each calculator; the final grade and the report check are the pathologist's responsibility. Calculator content is in Portuguese."
     }
   },
   "algorithms": {
-    "subtitle": "Smaller, sharper tools than the Marker Helper: each algorithm covers one situation only, with the questions that matter there. Answer what the slide and the stains show, in any order; the candidate list reorders with every answer and the tool points to the next question that best separates what is left.",
+    "subtitle": "Answer what you have, in any order: the candidate list reorders and the tool points to the next question.",
     "count_one": "algorithm",
     "count_other": "algorithms",
     "nEntities": "{{n}} entities",
     "nQuestions": "{{n}} questions",
     "scopeLabel": "When to use:",
     "revised": "Revised {{date}}",
+    "seeCandidates": "See {{n}} candidates",
     "remove": "Remove",
     "clearAll": "clear all",
     "clearQuestion": "clear",
@@ -2353,5 +2424,95 @@
     "backToList": "Back to the algorithms",
     "disclaimer": "Support tool for reasoning: the frequencies come from the literature cited in each algorithm and summarise small series for several new entities. The list does not replace correlation with the clinical picture, the whole slide, your laboratory's controls and, where the entity demands it, molecular confirmation.",
     "nextStart": "Start wherever you like (dominant architecture and CK7 with CD117 usually pay off most). From the first answer on, the question that best separates the candidates shows up here."
+  },
+  "search": {
+    "open": "Search Patholytics",
+    "title": "Search",
+    "placeholder": "Search calculators, protocols, tumours, cysts, dermatoses…",
+    "placeholderShort": "Search tool, tumour, protocol…",
+    "results": "Results",
+    "suggestionsTitle": "Main tools",
+    "kindTool": "Tool",
+    "empty": "Nothing found for \"{{query}}\".",
+    "hint": "Type to search every tool. Screens you pin or open show up here.",
+    "keyMove": "move",
+    "keyOpen": "open",
+    "keyClose": "close"
+  },
+  "pins": {
+    "pin": "Pin to home page",
+    "unpin": "Unpin from home page",
+    "pinned": "Pinned"
+  },
+  "home": {
+    "subtitle": "What you need, one search away.",
+    "pinnedTitle": "Pinned",
+    "pinnedEmpty": "Tap the ★ at the top of any tool, calculator or entry to pin it here.",
+    "recentTitle": "Pick up where you left off",
+    "recentEmpty": "Screens you open show up here, with a direct link.",
+    "newsTitle": "What's new",
+    "statsLink": "Your stats",
+    "allToolsTitle": "All tools",
+    "allToolsHint": "The full catalogue, by category."
+  },
+  "stats": {
+    "subtitle": "How much you use Patholytics, and on what.",
+    "loadError": "Could not load your stats. Check your connection and reload the page.",
+    "emptyTitle": "No usage recorded yet",
+    "emptyBody": "Counting starts now: every tool you open, report you copy and image you export shows up here.",
+    "periodLabel": "Period",
+    "period": {
+      "month": "This month",
+      "year": "12 months",
+      "all": "All time"
+    },
+    "countingSince": "Counting since {{date}}",
+    "activeDays": "Active days",
+    "opens": "Opens",
+    "copies": "Texts copied",
+    "exports": "Images exported",
+    "activityTitle": "Activity over the last year",
+    "streak_one": "Current streak: {{count}} day",
+    "streak_other": "Current streak: {{count}} days",
+    "longest_one": "longest: {{count}} day",
+    "longest_other": "longest: {{count}} days",
+    "topTools": "Most used tools",
+    "topItems": "Most opened screens",
+    "nothingInPeriod": "Nothing recorded in this period.",
+    "uses_one": "{{count}} use",
+    "uses_other": "{{count}} uses",
+    "heatmapLabel_one": "Activity calendar: {{count}} active day in the last year",
+    "heatmapLabel_other": "Activity calendar: {{count}} active days in the last year",
+    "heatmapHint": "Hover over a day to see the numbers.",
+    "less": "Less",
+    "more": "More",
+    "tableToggle": "Show as a table, month by month",
+    "tableMonth": "Month",
+    "footnote": "An open is each tool screen you open (reopening the same screen within 30 minutes does not count again). Texts copied include reports, summaries and tables. We keep only the screen name and the count — nothing from your cases. Only your account can read these numbers.",
+    "year": {
+      "title": "Your {{year}} on Patholytics",
+      "days_one": "{{count}} active day",
+      "days_other": "{{count}} active days",
+      "opens_one": "{{count}} screen opened",
+      "opens_other": "{{count}} screens opened",
+      "copies_one": "{{count}} text copied into a report",
+      "copies_other": "{{count}} texts copied into reports",
+      "exports_one": "{{count}} image exported",
+      "exports_other": "{{count}} images exported",
+      "favTool": "Favourite tool: {{name}} ({{count}}×)",
+      "favItem": "Most opened screen: {{name}}",
+      "streak_one": "Longest streak: {{count}} day in a row",
+      "streak_other": "Longest streak: {{count}} days in a row",
+      "copy": "Copy summary",
+      "copied": "Copied"
+    }
+  },
+  "tips": {
+    "title": "How to use",
+    "dismiss": "Dismiss tips",
+    "search": "The Search box at the top finds anything: calculators, protocols, tumours, entries.",
+    "pin": "Click the ★ at the top of a tool to pin it here on the home page.",
+    "copy": "In the calculators, the Copy button takes the finished sentence to your report.",
+    "report": "Found a mistake? Click \"Report an error\" at the top of any screen."
   }
 }
