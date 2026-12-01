@@ -64,7 +64,7 @@ export function BillPanel({
         )}
 
         <div className="flex flex-wrap gap-2 border-t border-accent/20 px-4 py-3 sm:px-5">
-          <Button type="button" size="sm" onClick={() => void copy()} disabled={empty}>
+          <Button type="button" size="lg" onClick={() => void copy()} disabled={empty}>
             {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
             {copied ? t('billing.copied') : t('billing.copy')}
           </Button>
@@ -90,6 +90,13 @@ export function BillPanel({
           <div className="border-b border-line px-4 py-3.5 sm:px-5">
             <h2 className="text-xs font-semibold tracking-wider text-ink-faint uppercase">{t('billing.checkTitle')}</h2>
             <p className="mt-1 text-xs leading-relaxed text-ink-muted">{t('billing.checkHint')}</p>
+            <button
+              type="button"
+              onClick={() => diff.rows.forEach((row) => onBilled(row.code, row.should))}
+              className="mt-2 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent-ink"
+            >
+              {t('billing.checkSame')}
+            </button>
           </div>
 
           <ul className="divide-y divide-line">

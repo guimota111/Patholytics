@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Eraser } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -29,6 +29,8 @@ interface CassetteGridProps {
  */
 export function CassetteGrid({ analysis, cells, theme, selected, onSelect, setCell, rcbLesionId, onRcbLesion, onClear }: CassetteGridProps) {
   const { t, i18n } = useTranslation()
+  // "Limpar achados" apaga celularidades, linfonodos e ajustes: pede confirmação.
+  const [confirmClear, setConfirmClear] = useState(false)
   const all = analysis.flatMap((l) => l.cells.map((c) => c.def))
   const current = all.find((d) => d.id === selected) ?? null
   const cell = current ? (cells[current.id] ?? null) : null
@@ -49,9 +51,22 @@ export function CassetteGrid({ analysis, cells, theme, selected, onSelect, setCe
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-ink-muted">{t('breast.micro.gridHint')}</p>
-        <Button type="button" size="sm" variant="ghost" onClick={onClear}>
+        <Button
+          type="button"
+          size="sm"
+          variant={confirmClear ? 'danger' : 'ghost'}
+          onClick={() => {
+            if (!confirmClear) {
+              setConfirmClear(true)
+              return
+            }
+            setConfirmClear(false)
+            onClear()
+          }}
+          onBlur={() => setConfirmClear(false)}
+        >
           <Eraser className="size-4" aria-hidden />
-          {t('breast.micro.clear')}
+          {t(confirmClear ? 'breast.micro.clearConfirm' : 'breast.micro.clear')}
         </Button>
       </div>
 
@@ -188,7 +203,6 @@ export function CassetteGrid({ analysis, cells, theme, selected, onSelect, setCe
                     {t('breast.micro.next')}
                   </Button>
                 </div>
-                <p className="text-xs text-ink-faint">{t('breast.micro.keysHint')}</p>
               </div>
             </>
           ) : (

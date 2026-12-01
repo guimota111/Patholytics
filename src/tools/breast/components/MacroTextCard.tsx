@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Check, Copy, ImageDown, QrCode } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { MoreSection } from '@/components/ui/didactic'
+import { recordAction } from '@/lib/usage'
 
 interface MacroTextCardProps {
   text: string
@@ -23,6 +24,7 @@ export function MacroTextCard({ text, code, onExport, exporting = false }: Macro
   const copy = async (what: 'text' | 'code') => {
     try {
       await navigator.clipboard.writeText(what === 'text' ? text : code)
+      recordAction('copy')
     } catch {
       return
     }

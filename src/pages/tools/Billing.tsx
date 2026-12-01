@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Info, Plus, Sparkles, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -12,11 +12,28 @@ import { MaterialPicker } from '@/tools/billing/components/MaterialPicker'
 import { PieceCard } from '@/tools/billing/components/PieceCard'
 import { SPECIMEN_BY_ID } from '@/tools/billing/specimens'
 import { useBillingCase } from '@/tools/billing/useBillingCase'
+import { recordAction } from '@/lib/usage'
 
 export default function BillingPage() {
   const { t } = useTranslation()
   const c = useBillingCase()
   const [picking, setPicking] = useState(false)
+  // "Novo caso" apaga tudo: o primeiro clique pede confirmação, que expira sozinha.
+  const [confirmNew, setConfirmNew] = useState(false)
+  const confirmTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => {
+    if (confirmTimer.current) clearTimeout(confirmTimer.current)
+  }, [])
+
+  // Esc fecha o seletor de peça, como em qualquer janela.
+  useEffect(() => {
+    if (!picking) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPicking(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [picking])
 
   const suggestions = useMemo(() => {
     const seen = new Set(c.state.blocks.map((b) => b.blockId))
@@ -33,6 +50,7 @@ export default function BillingPage() {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(billText(c.state, c.bill))
+      recordAction('copy')
       return true
     } catch {
       return false
@@ -41,6 +59,13 @@ export default function BillingPage() {
 
   /** Zera o caso e volta para a escolha da peça, no alto da página. */
   const newCase = () => {
+    if (!confirmNew) {
+      setConfirmNew(true)
+      if (confirmTimer.current) clearTimeout(confirmTimer.current)
+      confirmTimer.current = setTimeout(() => setConfirmNew(false), 4000)
+      return
+    }
+    setConfirmNew(false)
     c.clearCase()
     setPicking(false)
     window.scrollTo({ top: 0 })
@@ -58,9 +83,9 @@ export default function BillingPage() {
           <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-muted">{t('billing.subtitle')}</p>
         </div>
         {!empty && (
-          <Button type="button" size="lg" onClick={newCase}>
+          <Button type="button" variant={confirmNew ? 'danger' : 'secondary'} onClick={newCase}>
             <Plus className="size-4" aria-hidden />
-            {t('billing.newCase')}
+            {confirmNew ? t('billing.newCaseConfirm') : t('billing.newCase')}
           </Button>
         )}
       </header>
@@ -165,10 +190,10 @@ export default function BillingPage() {
             <button
               type="button"
               onClick={() => setPicking(false)}
-              aria-label={t('billing.close')}
-              className="rounded-md p-2 text-ink-muted transition-colors hover:bg-raised hover:text-ink"
+              className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-raised hover:text-ink"
             >
-              <X className="size-5" aria-hidden />
+              <X className="size-4" aria-hidden />
+              {t('billing.close')}
             </button>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8">

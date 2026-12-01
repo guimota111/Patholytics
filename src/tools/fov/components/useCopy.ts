@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { recordAction } from '@/lib/usage'
 
 /** Copia um texto e acende "copiado" por um instante. */
 export function useCopy(text: string) {
@@ -13,6 +14,7 @@ export function useCopy(text: string) {
     if (!text) return
     try {
       await navigator.clipboard.writeText(text)
+      recordAction('copy')
     } catch {
       return
     }

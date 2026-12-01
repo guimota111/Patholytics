@@ -17,7 +17,8 @@
     "optional": "opcional",
     "errorTitle": "Algo deu errado nesta ferramenta",
     "errorBody": "A página encontrou um erro inesperado. Seus dados salvos não foram perdidos. Recarregue a página; se o problema voltar, nos avise dizendo o que estava fazendo.",
-    "reload": "Recarregar a página"
+    "reload": "Recarregar a página",
+    "close": "Fechar"
   },
   "nav": {
     "tools": "Ferramentas",
@@ -31,7 +32,8 @@
     "sidebar": "Barra lateral",
     "collapseMenu": "Ocultar menu",
     "expandMenu": "Mostrar menu",
-    "backToSite": "Voltar ao site"
+    "menu": "Menu",
+    "backToSite": "Página de apresentação"
   },
   "landing": {
     "hero": {
@@ -47,8 +49,8 @@
     "nav": {
       "label": "Seções da página",
       "inicio": "Início",
-      "peles": "Peles inflamatórias",
-      "marcadores": "Marker Helper",
+      "peles": "Dermatoses",
+      "marcadores": "Painel de imuno",
       "bichos": "Catálogo de bichos",
       "corpos-estranhos": "Corpos estranhos",
       "mohs": "Mohs na congelação",
@@ -63,7 +65,7 @@
     },
     "snaps": {
       "skin": {
-        "eyebrow": "Peles inflamatórias",
+        "eyebrow": "Dermatoses",
         "title": "Do padrão de reação ao diferencial, com o que procurar na lâmina",
         "body": "Marque o padrão em pequeno aumento e os achados que você está vendo: as hipóteses se reordenam, e cada uma diz o achado-chave que ainda falta procurar."
       },
@@ -100,7 +102,7 @@
       "stager": {
         "eyebrow": "Estadiamento",
         "title": "pTNM com o critério ao lado da escolha",
-        "body": "Mais de cinquenta sítios a partir dos protocolos CAP / AJCC 8ª edição. Escolha as respostas e a linha do laudo se monta enquanto você lê o critério."
+        "body": "Mais de cinquenta sítios a partir dos protocolos CAP / AJCC, na 8ª ou 9ª versão conforme o sítio. Escolha as respostas e a linha do laudo se monta enquanto você lê o critério."
       },
       "fields": {
         "eyebrow": "Campos e contagens",
@@ -296,7 +298,12 @@
     "planPlaceholder": "A cobrança ainda não está ativa. Enquanto o Patholytics está em beta, todas as ferramentas estão inclusas sem custo, e você será avisado com antecedência antes que isso mude.",
     "planCta": "Planos e cobrança — em breve",
     "signOut": "Sair",
-    "updated": "Perfil atualizado."
+    "updated": "Perfil atualizado.",
+    "tabsLabel": "Seções do perfil",
+    "tabs": {
+      "account": "Conta",
+      "stats": "Estatísticas"
+    }
   },
   "tools": {
     "categories": {
@@ -322,23 +329,23 @@
       }
     },
     "gleason": {
-      "name": "Próstata — Gleason e mapa",
+      "name": "Próstata",
       "description": "Mapeie os cassetes da prostatectomia: Gleason ponderado (ISUP), volume, margens, EEP e a peça em 2D/3D."
     },
     "breast": {
-      "name": "Mama — mapa e RCB",
+      "name": "Mama",
       "description": "Macroscopia da mama em 3D (margens pintadas, lesões, fatias e cassetes) e laudagem pós-neoadjuvância com celularidade por cassete e o Residual Cancer Burden."
     },
     "stager": {
       "name": "Estadiador",
-      "description": "Estadiamento pTNM por sítio, a partir dos protocolos CAP / AJCC 8ª edição, com a linha do laudo pronta para copiar."
+      "description": "Estadiamento pTNM por sítio, a partir dos protocolos CAP / AJCC (8ª ou 9ª versão, conforme o sítio), com a linha do laudo pronta para copiar."
     },
     "nameThatCyst": {
-      "name": "Nomeador de cistos",
+      "name": "Cistos",
       "description": "Diga onde o cisto está e o que o reveste: a ferramenta sugere os nomes possíveis e o que separa um do outro."
     },
     "markerHelper": {
-      "name": "Marker Helper",
+      "name": "Painel de imuno",
       "description": "Transforma uma morfologia em diferencial ranqueado e painel de imuno-histoquímica direcionado."
     },
     "algorithms": {
@@ -354,7 +361,7 @@
       "description": "Estimativa de celularidade a partir de imagem de biópsia de medula óssea, comparada à faixa esperada para a idade."
     },
     "ackerman": {
-      "name": "Peles inflamatórias",
+      "name": "Dermatoses",
       "description": "Correlaciona dados clínicos e padrões de reação para organizar diferenciais dermatopatológicos."
     },
     "tma": {
@@ -396,25 +403,44 @@
     "grading": {
       "name": "Outras graduações",
       "description": "Nottingham, FNCLCC, WHO/ISUP renal, regressão tumoral, OLGA/OLGIM, Marsh, METAVIR/Ishak, MASLD, Banff e nefrite lúpica numa página só."
+    },
+    "reportCalculators": {
+      "name": "Calculadoras do laudo",
+      "description": "Estadiamento pTNM, escores de imuno-histoquímica e graduações histológicas, com a linha do laudo pronta para copiar."
+    },
+    "catalogs": {
+      "name": "Catálogos",
+      "description": "Bichos e corpos estranhos na lâmina: busque pelo nome ou filtre por morfologia, sítio e clínica, e mande as suas fotos.",
+      "bugs": "Bichos",
+      "foreign": "Corpos estranhos"
     }
   },
   "stager": {
-    "subtitle": "Calculadoras de estadiamento TNM por sítio tumoral. Preencha os campos e copie a linha de estadiamento direto para o laudo.",
+    "subtitle": "Escolha o tumor, preencha os campos e copie a linha do estadiamento para o laudo.",
     "calculators": "calculadoras",
-    "searchPlaceholder": "Buscar por tumor, sítio ou sistema",
+    "searchPlaceholder": "Busque pelo tumor — ex.: mama, cólon, pulmão",
     "noResults": "Nenhuma calculadora corresponde a esta busca.",
+    "noResultsHint": "Tente o nome do órgão — ex.: cólon, mama, pulmão.",
+    "clearSearch": "Limpar busca",
+    "jumpTo": "Ir direto para:",
     "result": "Resultado",
     "stageGroup": "Grupo prognóstico",
-    "reportLabel": "Texto para o laudo",
+    "reportLabel": "Texto para o laudo — clique em Copiar laudo",
     "reportPlaceholder": "Preencha os campos para gerar a linha de estadiamento.",
+    "reportPlaceholderShort": "Preencha os campos acima",
     "copy": "Copiar laudo",
     "copied": "Copiado",
-    "reset": "Limpar",
+    "reset": "Limpar tudo",
+    "selectPlaceholder": "Escolha…",
+    "numberPlaceholder": "Digite o número",
     "notFound": "Calculadora não encontrada",
     "notFoundBody": "O identificador do endereço não corresponde a nenhuma calculadora.",
     "backToList": "Voltar às calculadoras",
     "computeError": "Erro ao calcular: {{message}}",
-    "disclaimer": "Ferramenta de apoio ao patologista. O estadiamento final e a conferência do laudo são sempre responsabilidade do profissional — confira com a versão vigente dos protocolos CAP / AJCC."
+    "disclaimer": "Ferramenta de apoio ao patologista. O estadiamento final e a conferência do laudo são sempre responsabilidade do profissional — confira com a versão vigente dos protocolos CAP / AJCC.",
+    "restored": "Estes são os valores do último caso que você preencheu aqui.",
+    "restoredReset": "Começar caso novo",
+    "copyShortcut": "Copiar laudo ({{keys}})"
   },
   "tma": {
     "subtitle": "Leia um tissue microarray core a core, respondendo os campos que você mesmo define, e leve a tabela para a planilha, para uma imagem ou para um PDF.",
@@ -444,7 +470,7 @@
     "copy": "Copiar tabela",
     "copied": "Copiado",
     "newMap": "Novo mapa",
-    "newMapConfirm": "Confirmar — descartar",
+    "newMapConfirm": "Descartar sem exportar?",
     "privacy": "O mapa fica salvo apenas neste navegador, vinculado à sua conta — nada vai para o servidor. Copie os resultados antes de começar um mapa novo, ou eles se perdem.",
     "defaultField": "Resultado",
     "fieldsTitle": "O que você anota em cada core",
@@ -472,7 +498,8 @@
       "posneg": "Positivo, Negativo",
       "missing": "Sim, Ausente, Inadequado"
     },
-    "editFields": "Campos",
+    "editFields": "Editar o que anoto",
+    "exportResults": "Exportar resultados",
     "editFieldsTitle": "Editar campos do core",
     "editFieldsWarning": "Remover um campo apaga as respostas dele em todos os cores.",
     "saveFields": "Salvar campos",
@@ -495,7 +522,7 @@
     "optHeader": "Linha de cabeçalho com o nome dos campos",
     "optCoordinate": "Coluna com a coordenada do core (A1, A2…)",
     "optHint": "Valem para a área de transferência e para o CSV. Sem as duas, sai só a coluna de respostas, uma por linha.",
-    "exportClipboard": "Copiar para a área de transferência",
+    "exportClipboard": "Copiar para colar no Excel",
     "exportClipboardHint": "Cola direto na planilha, já separado em colunas.",
     "exportCsv": "Baixar planilha (CSV)",
     "exportCsvHint": "Abre no Excel, no Google Planilhas ou no LibreOffice.",
@@ -509,7 +536,7 @@
     "paperFooter": "Gerado no Patholytics. O mapa fica só no navegador de quem o leu; este papel é a única cópia fora dele."
   },
   "fov": {
-    "subtitle": "Diga onde você está laudando e qual é o seu campo; a ferramenta responde o que você quer saber: o tamanho do campo, a sua contagem em mm² (ou em campos), e quantos campos — ou quantos mm² — cada tumor pede.",
+    "subtitle": "Responda três perguntas e copie a conversão pronta para o laudo.",
     "step1Title": "Estou laudando em…",
     "step1Hint": "No microscópio, o campo é o da sua ocular e objetiva. Na tele (lâmina digital), o visualizador mede em mm² e a máscara pede \"campos\": precisamos de um campo de referência.",
     "settingLabel": "Onde você está laudando",
@@ -568,7 +595,7 @@
     "fieldNumber": "Número de campo (FN)",
     "fieldNumberHint": "O segundo número gravado na ocular (ex.: 10x/21 → 21).",
     "measuredSummary": "Campo medido com micrômetro: Ø {{diameter}} mm na objetiva {{objective}}×. As outras objetivas são derivadas dessa medida.",
-    "advancedLabel": "Meu microscópio tem lente intermediária, ou medi o campo com micrômetro",
+    "advancedLabel": "Ajustes avançados (opcional): lente intermediária ou campo medido",
     "modeFieldNumber": "Usar o número da ocular",
     "modeMeasured": "Usar um diâmetro medido",
     "measuredObjective": "Objetiva usada na medição",
@@ -576,7 +603,7 @@
     "measuredHint": "Meça o diâmetro do campo numa escala de micrômetro de 1 mm. As outras objetivas são derivadas dela.",
     "tubeFactor": "Fator de tubo / lente intermediária",
     "tubeFactorHint": "Deixe em 1× a menos que o estativo tenha trocador de aumento ou lente intermediária.",
-    "reset": "Voltar ao padrão",
+    "reset": "Restaurar microscópio padrão",
     "invalid": "Informe valores positivos para calcular os campos.",
     "objectiveAsk": "Objetiva que você está usando:",
     "objectiveUsed": "Objetiva",
@@ -598,7 +625,8 @@
     "colPer2Mm2": "Campos por 2 mm²",
     "colTen": "10 campos",
     "formula": "Diâmetro = número de campo ÷ (objetiva × fator de tubo); área = π·(d/2)². O nº de campos é arredondado para o inteiro mais próximo, como nas tabelas da CAP e da OMS; o valor exato está entre parênteses.",
-    "compareTitle": "Seu campo no {{objective}}× comparado aos campos que os protocolos assumem:",
+    "compareTitle": "Comparar o meu campo ({{objective}}×) com os dos protocolos",
+    "howWeCalc": "Como calculamos",
     "compareChip": "{{ratio}}× o campo de Ø {{diameter}} mm ({{label}})",
     "compareHint": "Acima de 1×, o seu campo é maior que o de referência e você conta mais figuras por campo; abaixo de 1×, menos. É por isso que critérios \"por 10 HPF\" sem o diâmetro não são seguros.",
     "sentencePre": "Contei",
@@ -614,10 +642,10 @@
     "summary": "{{count}} mitoses em {{fields}} campos a {{objective}}× (campo Ø {{diameter}} mm, {{fieldArea}} mm²; área total {{area}} mm²) = {{perMm2}} mitoses/mm² ({{per2}} por 2 mm²).",
     "copy": "Copiar frase para o laudo",
     "copied": "Copiado",
-    "refToggle": "E em critérios antigos, \"por 10 HPF\"?",
+    "refToggle": "Converter para \"por 10 HPF\" (critérios antigos)",
     "refHint": "Critérios antigos são escritos como \"por 10 HPF\" de um diâmetro específico. Isto converte a sua densidade para cada uma dessas convenções.",
     "revRefChip": "{{value}} por 10 campos de Ø {{diameter}} mm",
-    "reverseToggle": "Tenho um limiar (ex.: ≥ 4/mm²) — quantas mitoses são nos meus campos?",
+    "reverseToggle": "Tenho um limiar (ex.: ≥ 4/mm²)",
     "reverseHint": "Dado um critério por mm² (ou por 2, 5, 10 mm²), quantas figuras isso significa nos campos que você preencheu acima.",
     "valuePer": "Valor do critério",
     "unitArea": "Denominador do critério",
@@ -677,10 +705,10 @@
     "disclaimer": "Ferramenta de apoio ao patologista. Confira o protocolo vigente antes de graduar; o nº de campos é arredondado como nas tabelas CAP/OMS. Referência: Cree IA et al., Counting mitoses: SI(ze) matters! Mod Pathol 2021;34:1651–1657."
   },
   "prostate": {
-    "subtitle": "Descreva como a peça foi dividida em cassetes, digite o que viu em cada um e receba volume, Gleason ponderado (ISUP), margens, extensão extraprostática e estadiamento sugerido — com a peça desenhada em 3D.",
+    "subtitle": "Descreva os cassetes, digite o que viu em cada um e copie o laudo pronto — com a peça desenhada em 3D.",
     "disclaimer": "Ferramenta de apoio. A gradação segue as regras ISUP 2014/2019 para prostatectomia (padrão menor de grau mais baixo ≤ 5 % ignorado; padrão de grau mais alto como terciário quando ≤ 5 %). O volume é a média do % de tumor por cassete prostático, assumindo cassetes de tamanho semelhante. O estadiamento é uma sugestão: confira os critérios AJCC/CAP vigentes antes de assinar.",
     "step1Title": "Como a peça foi dividida?",
-    "step1Hint": "Diga quantos cassetes há e agrupe-os como você clivou: cada grupo tem um nome, a faixa de cassetes e de onde vem (lado, anterior/posterior, tecido). O sentido diz por onde o grupo começa — um lobo inteiro vai do ápice para a base (ou o contrário), um cone fica só no ápice ou só na base. Salve como modelo para reutilizar.",
+    "step1Hint": "Escolha um modelo pronto ou ajuste os grupos de cassetes como você clivou.",
     "step2Title": "O que você viu em cada cassete?",
     "step2Hint": "Para cada cassete: % de tumor, % de padrão 4 e 5, e marque se há margem comprometida ou extensão extraprostática. Enter pula para o próximo campo.",
     "step3Title": "Resultado",
@@ -770,7 +798,7 @@
       "span": "Sentido"
     },
     "globals": {
-      "toggle": "Outros achados do caso (peso, vesículas, colo, linfonodos, invasões) e como você anotou os percentuais",
+      "toggle": "Outros achados do caso",
       "g45Mode": "G4 e G5 informados como",
       "g45OfTumor": "% do tumor de cada cassete",
       "g45OfCassette": "% da área de cada cassete",
@@ -782,10 +810,10 @@
       "modePerCassette": "Informar por cassete",
       "cribriform": "% cribriforme no padrão 4",
       "cribriformHint": "Deixe em branco se não avaliado.",
-      "cribPerCassetteHint": "Ligue 'mais colunas' na tabela: coluna 'crib.' = % do padrão 4 daquele cassete que é cribriforme.",
+      "cribPerCassetteHint": "A coluna 'crib.' apareceu na tabela: é o % do padrão 4 daquele cassete que é cribriforme.",
       "idcMode": "Carcinoma intraductal",
       "intraductal": "Carcinoma intraductal",
-      "idcPerCassetteHint": "Ligue 'mais colunas' na tabela e marque 'IDC' nos cassetes com carcinoma intraductal.",
+      "idcPerCassetteHint": "A coluna 'IDC' apareceu na tabela: marque os cassetes com carcinoma intraductal.",
       "seminalVesicles": "Vesículas seminais",
       "bladderNeck": "Colo vesical",
       "perineural": "Invasão perineural",
@@ -798,7 +826,8 @@
     "table": {
       "hintOfTumor": "Tumor = % da área do cassete. G4 e G5 = % do tumor daquele cassete (o restante é padrão 3).",
       "hintOfCassette": "Tumor, G4 e G5 = % da área do cassete (o restante do tumor é padrão 3).",
-      "moreColumns": "Mais colunas (mm e Gleason na margem, tipo de EEP…)",
+      "moreColumns": "Mostrar detalhes de margem, EEP e nódulo",
+      "clearConfirm": "Confirmar — apagar a tabela?",
       "clear": "Limpar achados",
       "cassette": "Cassete",
       "tumor": "Tumor %",
@@ -958,6 +987,8 @@
       "delete": "Excluir",
       "deleteConfirm": "Confirmar exclusão",
       "resetDefault": "Restaurar padrão",
+      "resetConfirm": "Confirmar — sobrescrever o modelo?",
+      "editTemplate": "Editar modelo de laudo",
       "defaultName": "Padrão",
       "defaultTemplate": "Produto de prostatectomia radical:\n- Adenocarcinoma acinar prostático.\n. Graduação histológica: Gleason [gleason].\n. Grupo prognóstico: [grupo].\n. Porcentagem de Gleason 4 na amostra: [g4]%.\n. Padrão cribriforme: [cribriforme].\n. Volume aproximado da neoplasia: [volume]% do órgão acometido.\n. Tamanho do nódulo dominante: [nodulo] mm.\n. Nódulos tumorais: [nodulos].\n. Invasão angiolinfática: [ivl].\n. Invasão perineural: [perineural].\n. Invasão de vesículas seminais: [vesiculas].\n. Invasão de ductos deferentes: [ductos].\n\n- Extensão extraprostática: [eep].\n\n- Margens cirúrgicas:\n. Margem circunferencial: [margem_circunferencial].\n. Margem apical: [margem_apical].\n. Margem vesical: [margem_vesical].\n\n- Outros achados:\n. Neoplasia intraepitelial prostática de alto grau: [nip].\n\n- Estadiamento patológico (pTNM, AJCC 8ª edição): pT[pT] pN[pN]",
       "editor": "Texto do modelo",
@@ -1189,11 +1220,11 @@
     },
     "macro": {
       "step1Title": "Que peça é esta?",
-      "step1Hint": "Tipo, lado, as três medidas (em mm, na ordem médio-lateral × súpero-inferior × ântero-posterior), peso, pele e plano profundo. A unidade escolhida vale só para o texto — a régua da ferramenta é sempre em mm.",
+      "step1Hint": "Tipo, lado e as três medidas em mm (médio-lateral × súpero-inferior × ântero-posterior).",
       "step2Title": "Com que cor você pintou cada margem?",
       "step2Hint": "Uma tinta por margem. As mesmas cores aparecem no modelo 3D e nos desenhos de posição. Salve o esquema do seu laboratório para não escolher de novo a cada peça.",
       "step3Title": "Onde estão as lesões?",
-      "step3Hint": "Para cada lesão: tipo, forma, as três medidas e a posição — arraste a elipse nos desenhos ou digite as distâncias às margens (as duas de cada eixo se ajustam entre si). A ferramenta devolve a margem mais próxima, as fatias em que a lesão aparece e a distância entre as lesões.",
+      "step3Hint": "Adicione cada lesão e arraste-a no desenho para posicioná-la, ou digite as distâncias às margens.",
       "step4Title": "Como você fatiou e o que submeteu?",
       "step4Hint": "Eixo, sentido da numeração e número de fatias. A grade de cassetes de cada lesão vem do passo anterior; aqui entram os cassetes adicionais (margens, mamilo, pele, linfonodos) para a chave.",
       "step5Title": "Texto da macroscopia",
@@ -1243,6 +1274,7 @@
       "slicesShort": "fatias {{slices}} · mapeada na {{central}}",
       "closestShort": "mais próxima: {{margin}}, {{mm}}",
       "remove": "Excluir lesão",
+      "removeConfirm": "Confirmar — excluir?",
       "kind": "Tipo",
       "shape": "Forma",
       "size": "Medidas (mm)",
@@ -1261,8 +1293,8 @@
       "padFrontal": "Vista de frente (arraste a lesão)",
       "padAxial": "Vista de cima: profundidade",
       "padHint": "Desenho da peça com as margens pintadas; arraste a lesão selecionada.",
-      "distancesHint": "Os números saem do modelo enquanto você não mede. O que você digitar fica como está: mover ou redimensionar a lesão não altera mais o valor, e digitar aqui não move a lesão. Apague o campo para voltar ao valor do modelo.",
-      "fillFromModel": "preencher com o modelo",
+      "distancesHint": "O que você digitar fica como está; apague o campo para voltar ao valor calculado.",
+      "fillFromModel": "usar as distâncias calculadas",
       "clearMeasured": "voltar tudo ao modelo",
       "measuredHint": "Medida sua. O modelo daria {{mm}} mm.",
       "modelHint": "Valor do modelo. Digite a medida da bancada para fixá-la."
@@ -1317,7 +1349,7 @@
     "map": {
       "title3d": "Modelo 3D",
       "title2d": "Mapa das fatias",
-      "hint3dMacro": "Arraste para girar, role para aproximar. A peça é translúcida para mostrar as lesões, as linhas de corte e as distâncias até as margens (na cor da tinta; a mais próxima em vermelho). Clique numa lesão para selecioná-la.",
+      "hint3dMacro": "Arraste para girar · role para aproximar · clique numa lesão para selecioná-la.",
       "hint2dMacro": "Uma casa por fatia, na ordem de numeração; a cor é da lesão que a atravessa e o ponto marca a fatia mapeada.",
       "hint3dMicro": "Os cassetes da fatia mapeada aparecem como ladrilhos no plano da fatia, coloridos pela celularidade. Clique num ladrilho para preenchê-lo.",
       "hint2dMicro": "Uma casa por fatia; abaixo de cada uma, os cassetes daquela fatia coloridos pela celularidade. Clique num cassete para preenchê-lo.",
@@ -1337,7 +1369,7 @@
       "copy": "Copiar",
       "copied": "Copiado",
       "codeToggle": "Código do mapa para a laudagem",
-      "codeHint": "Cole este código no sistema junto com a macroscopia (ou envie ao patologista). No módulo de laudagem, ele reconstrói a peça, as lesões e os cassetes num clique.",
+      "codeHint": "Envie este código a quem vai laudar: na Laudagem ele reconstrói a peça num clique.",
       "copyCode": "Copiar código",
       "codeCopied": "Código copiado"
     },
@@ -1361,15 +1393,15 @@
     },
     "micro": {
       "step1Title": "Reconstrua o mapa da macroscopia",
-      "step1Hint": "Cole o código que veio com a macroscopia, importe a peça feita neste navegador, ou descreva a peça, os cortes e as lesões à mão — o suficiente para a ferramenta saber quais cassetes existem e onde estão.",
+      "step1Hint": "Importe a macroscopia feita neste navegador, cole o código recebido ou descreva a peça à mão.",
       "step2Title": "Quanto carcinoma há em cada cassete?",
-      "step2Hint": "Para cada cassete da fatia mapeada, a celularidade média de carcinoma (%CA, invasivo + in situ, como fração da área do leito) e a parte disso que é in situ (%CIS). Estime a média em todo o leito, não só nos focos mais celulares. Abra o guia visual para comparar.",
+      "step2Hint": "Clique em cada cassete e marque a celularidade (%CA e %CIS). Abra o guia visual para comparar.",
       "step3Title": "Linfonodos e outros achados",
       "step3Hint": "Número de linfonodos positivos e a maior metástase entram no RCB; o restante ajuda no ypT/ypN e no texto.",
       "step4Title": "RCB e parâmetros",
       "step4Hint": "As seis variáveis, o índice, a classe e o texto para o laudo. Ajuste d1/d2, %CA ou %CIS quando a microscopia divergir do macroscópico.",
       "paste": "Código do mapa",
-      "pastePlaceholder": "Cole aqui o código PMAP1… gerado na macroscopia",
+      "pastePlaceholder": "Cole aqui o código da macroscopia",
       "pasteHint": "Ao importar, os cassetes preenchidos até agora são descartados.",
       "pasteError": "Código não reconhecido. Confira se copiou o texto inteiro, começando por PMAP1.",
       "pasteOk": "Mapa importado.",
@@ -1379,6 +1411,7 @@
       "editMap": "Editar o mapa à mão (peça, tintas, cortes e lesões)",
       "gridHint": "Clique num cassete e escolha a celularidade nos chips. Setas ← → e Enter passam para o cassete seguinte.",
       "clear": "Limpar achados",
+      "clearConfirm": "Confirmar — apagar celularidade, linfonodos e ajustes?",
       "gridMeta": "fatia {{slice}} · {{rows}} × {{cols}} · {{u}} × {{v}} mm",
       "rcbLesion": "usar no RCB",
       "meanShort": "média %CA {{ca}}% · %CIS {{cis}}%",
@@ -1393,7 +1426,6 @@
       "marginCell": "Margem comprometida",
       "prev": "Anterior",
       "next": "Próximo cassete",
-      "keysHint": "Dica: com o painel em foco, ← → mudam de cassete.",
       "pickCassette": "Selecione um cassete na grade ao lado, no mapa das fatias ou no 3D."
     },
     "guide": {
@@ -1416,7 +1448,7 @@
       "itcOnly": "Apenas células tumorais isoladas (≤ 0,2 mm) — conta como ypN0(i+) e LN = 0 no RCB"
     },
     "globals": {
-      "toggle": "Outros achados (tipo, grau, maior foco invasivo, margens, invasões) e situações que mudam o RCB",
+      "toggle": "Outros achados e situações que mudam o RCB",
       "histType": "Tipo histológico",
       "grade": "Grau histológico (Nottingham)",
       "largestInvasive": "Maior foco contíguo de carcinoma invasivo",
@@ -1458,6 +1490,7 @@
       "stagingLabel": "ypT ypN",
       "pcrYes": "resposta completa (pCR)",
       "pcrNo": "doença residual",
+      "advancedToggle": "Ajustar d1, d2, %CA e %CIS, e ver a fórmula",
       "overrideTitle": "Ajustar as variáveis do leito",
       "overrideHint": "Em branco = usar o valor calculado (mostrado como sugestão). Revise d1 e d2 quando a extensão microscópica for claramente diferente do leito macroscópico.",
       "useComputed": "Voltar aos calculados",
@@ -1601,8 +1634,8 @@
     "envFile": ".env"
   },
   "archive": {
-    "subtitle": "Um catálogo de máscaras de laudo que a comunidade alimenta, e uma biblioteca sua para guardar e adaptar o que interessa. Busca por título, texto ou tag, e um botão de copiar.",
-    "privacy": "A sua biblioteca é privada: só a sua conta lê e escreve nela. O catálogo é compartilhado — o que você publicar lá aparece para todos os usuários, assinado com o seu nome. Use Exportar para guardar uma cópia em JSON.",
+    "subtitle": "Encontre uma máscara de laudo, clique em Copiar e cole no seu laudo.",
+    "privacy": "A sua biblioteca é privada; o catálogo é compartilhado e assinado com o nome de quem publicou.",
     "loadError": "Não foi possível carregar o arquivo. Verifique a conexão e recarregue a página.",
     "roots": {
       "reports": "Laudos",
@@ -1615,10 +1648,10 @@
       "clearSearch": "Limpar busca",
       "addIn": "Adicionar em:",
       "backToTop": "voltar ao topo do arquivo",
-      "addCategory": "Categoria",
-      "addSubcategory": "Subcategoria",
-      "addReport": "Laudo",
-      "addNote": "Nota",
+      "addCategory": "Nova pasta",
+      "addSubcategory": "Nova subpasta",
+      "addReport": "Novo laudo",
+      "addNote": "Nova nota",
       "move": "Mover itens",
       "moveDone": "Concluir",
       "moveBanner": "Modo mover: arraste laudos, notas ou categorias para dentro de outra categoria (ou para Laudos/Notas para levar ao topo). Clique em Concluir ao terminar.",
@@ -1647,7 +1680,8 @@
       "close": "Fechar",
       "noContentReport": "Este laudo ainda não tem conteúdo.",
       "noContentNote": "Esta nota ainda não tem conteúdo.",
-      "tagSearch": "Buscar por esta tag"
+      "tagSearch": "Buscar por esta tag",
+      "reportError": "Relatar erro neste laudo"
     },
     "results": {
       "none": "Nenhum resultado para essa busca.",
@@ -1689,15 +1723,15 @@
       "saveIntro": "“{{label}}”, de {{name}}, vai virar uma máscara sua — você pode adaptá-la ao seu serviço sem mexer no original.",
       "alreadySaved": "Você já tem uma cópia deste laudo em {{path}}. Salvar de novo cria uma segunda.",
       "chooseFolder": "Em qual pasta?",
-      "banner": "Catálogo da comunidade: qualquer pessoa publica um laudo, e ele aparece assinado. As pastas são mantidas pela curadoria. Achou um erro? Use o sinalizador no laudo.",
+      "banner": "Laudos enviados pela comunidade, sempre assinados. Achou um erro? Abra o laudo e clique em \"Relatar erro neste laudo\".",
       "bannerCurator": "Você é a curadoria: pode criar e reorganizar pastas, editar ou apagar qualquer laudo e importar um acervo inteiro.",
       "pickFolderFirst": "Escolha primeiro a pasta do catálogo em que o laudo entra."
     },
     "contributors": {
       "link": "Maiores colaboradores",
-      "back": "voltar ao arquivo",
+      "back": "Voltar ao Arquivo de laudos",
       "title": "Maiores colaboradores",
-      "subtitle": "Quem alimenta o catálogo compartilhado. A ordem é pelo número de laudos publicados; o total de cópias desempata.",
+      "subtitle": "Quem mais publicou no catálogo.",
       "reports_one": "{{count}} laudo",
       "reports_other": "{{count}} laudos",
       "copies_one": "{{count}} cópia",
@@ -1708,7 +1742,7 @@
     }
   },
   "billing": {
-    "subtitle": "Diga a peça que você laudou e marque o que examinou. A conta certa aparece ao lado — e você compara com o que a recepção já faturou.",
+    "subtitle": "Diga a peça que você laudou e marque o que examinou: a conta certa aparece ao lado.",
     "step1Title": "A peça que você laudou",
     "step1Hint": "Digite o nome ou escolha pelo sistema. Já vem marcado o que costuma ser examinado naquela peça.",
     "step2Hint": "Marque as margens, as peças extras e os grupos de linfonodos que você examinou. Cada marca vira uma cobrança.",
@@ -1738,14 +1772,15 @@
     },
     "addConfirm": "Adicionar",
     "cancel": "Cancelar",
-    "saveTemplate": "Salvar como meu modelo",
-    "resetTemplate": "Voltar ao padrão",
+    "saveTemplate": "Lembrar estas marcações para esta peça",
+    "resetTemplate": "Esquecer as marcações salvas",
     "suggested": "Costuma vir junto",
     "shouldTitle": "O que deve ser cobrado",
     "emptyBill": "Escolha a peça para a conta aparecer aqui.",
     "copy": "Copiar códigos",
     "copied": "Copiado",
     "newCase": "Novo caso",
+    "newCaseConfirm": "Apagar este caso e começar outro?",
     "warnings": "Atenção",
     "checkTitle": "Como está faturado",
     "checkHint": "Diga quanto a recepção já lançou de cada código. Eu mostro o que falta e o que sobra.",
@@ -1753,6 +1788,7 @@
     "missingN": "faltam {{n}}",
     "extraN": "{{n}} a mais",
     "matches": "confere",
+    "checkSame": "A guia está igual à conta",
     "checkStart": "Nada lançado ainda — use os + para dizer o que está na guia.",
     "checkOk": "Confere com o que está faturado.",
     "checkMissing": "Faltam {{n}} cobranças na guia.",
@@ -1763,7 +1799,9 @@
   "macroscopy": {
     "wipTitle": "Em construção.",
     "wipBody": "Este manual ainda está sendo escrito: por enquanto só o sistema digestório tem roteiros, e eles não foram revisados. Não use como referência na bancada até este aviso sair.",
-    "subtitle": "O roteiro de cada peça, passo a passo, organizado por sistema. Escolha o sistema e, dentro dele, a peça que está na bancada.",
+    "subtitle": "O roteiro de cada peça, passo a passo. Escolha o sistema e depois a peça.",
+    "wipShort": "Em revisão — não use como referência",
+    "backToSystem": "Voltar a {{name}}",
     "systems": "sistemas",
     "protocolCount_one": "{{count}} roteiro",
     "protocolCount_other": "{{count}} roteiros",
@@ -1785,11 +1823,14 @@
     "missingTitle": "Esta página do manual não existe",
     "missingBody": "O sistema ou a peça que você procurou não está no manual.",
     "backToManual": "Voltar ao manual",
-    "footer": "O conteúdo do manual está sendo preparado e é o mesmo para todas as contas."
+    "footer": "O conteúdo do manual está sendo preparado e é o mesmo para todas as contas.",
+    "upcoming": "Em preparação: {{systems}}.",
+    "systemCount_one": "{{count}} sistema",
+    "systemCount_other": "{{count}} sistemas"
   },
   "frozen": {
-    "subtitle": "Preencha a peça enquanto ela está na bancada e copie o laudo pronto. As máscaras escrevem a macroscopia; a Mohs desenha os quadrantes; o cronômetro conta a isquemia fria.",
-    "privacy": "O documento em curso fica só neste navegador, na sua conta — sobrevive a um refresh, não vai para o servidor. Os modelos salvos ficam na sua conta e sincronizam entre dispositivos. O laudo é gerado em português.",
+    "subtitle": "Preencha a peça enquanto ela está na bancada e copie o laudo pronto.",
+    "privacy": "O rascunho fica salvo neste navegador. Os modelos ficam na sua conta.",
     "tabs": {
       "label": "Seções",
       "cong": "Nova congelação",
@@ -1827,7 +1868,7 @@
       "nome": "Nome da peça",
       "nomePlaceholder": "Nome da peça / material",
       "macro": "Macroscopia",
-      "masks": "Máscaras",
+      "masks": "Preencher com máscara",
       "frase": "Frase de recebimento",
       "macroPlaceholderFrase": "Complete a frase: um fragmento de tecido…",
       "macroPlaceholder": "Descreva a macroscopia da peça…",
@@ -1944,14 +1985,14 @@
   "catalog": {
     "bugs": {
       "title": "Catálogo de bichos",
-      "subtitle": "Procure pelo nome ou marque o que você está vendo na lâmina — esporo, hifa, brotamento — e onde o paciente está doente. Cada bicho tem a sua página, com as fotos de quem as mandou.",
+      "subtitle": "Procure pelo nome ou marque o que você vê na lâmina e onde o paciente está doente.",
       "searchPlaceholder": "Nome ou gênero: candida, histoplasma, leishmania…",
       "back": "Voltar ao catálogo de bichos",
       "emptyBody": "Os primeiros bichos estão sendo preparados. Mande as suas fotos: cada uma entra no catálogo com o seu crédito."
     },
     "foreign": {
       "title": "Catálogo de corpos estranhos",
-      "subtitle": "Material que não devia estar ali — preenchedor, fio, talco, pólen. Filtre pelo sítio e pela clínica: um PMMA aparece na pele, quase nunca no estômago.",
+      "subtitle": "Material que não devia estar ali — preenchedor, fio, talco, pólen. Filtre pelo sítio e pela clínica.",
       "searchPlaceholder": "Material: PMMA, silicone, talco, sutura…",
       "back": "Voltar ao catálogo de corpos estranhos",
       "emptyBody": "Os primeiros verbetes estão sendo preparados. Mande as suas fotos: cada uma entra no catálogo com o seu crédito."
@@ -1971,14 +2012,14 @@
     "noMatchBody": "Tire um filtro ou procure por outro nome.",
     "noPhoto": "sem foto",
     "submitButton": "Enviar uma foto",
-    "submitForEntry": "Enviar foto deste",
+    "submitForEntry": "Tem uma foto disto? Envie",
     "photos": "Fotos",
     "noPhotosYet": "Ainda sem fotos — mande a sua.",
     "credit": "Foto: {{name}}",
     "noFacets": "Sem características cadastradas.",
     "missingTitle": "Este verbete não existe",
     "missingBody": "O item que você procurou não está no catálogo.",
-    "footer": "O catálogo é curado à mão: as fotos enviadas passam por revisão antes de entrar, sempre com o crédito de quem mandou. O conteúdo é o mesmo para todas as contas.",
+    "footer": "As fotos enviadas são revisadas antes de publicar, sempre com o crédito de quem mandou.",
     "submit": {
       "title": "Enviar uma foto para o catálogo",
       "hint": {
@@ -1987,7 +2028,7 @@
       },
       "photo": "Foto",
       "photoPick": "Clique para escolher a foto",
-      "photoHint": "JPG ou PNG. A foto é reduzida no seu navegador antes de sair.",
+      "photoHint": "JPG ou PNG.",
       "subject": {
         "bugs": "Que bicho é (ou o que você acha que é)",
         "foreign": "Que material é (ou o que você acha que é)"
@@ -1996,11 +2037,11 @@
         "bugs": "Ex.: Candida, Histoplasma, \"levedura com brotamento\"…",
         "foreign": "Ex.: PMMA, silicone, fio de sutura…"
       },
-      "site": "Onde foi encontrado",
+      "site": "Onde foi encontrado (opcional)",
       "sitePlaceholder": "Órgão ou sítio, coloração: \"pele, HE 40×\"",
-      "notes": "Observações",
+      "notes": "Observações (opcional)",
       "notesPlaceholder": "Contexto clínico, dúvida, o que chamou a atenção…",
-      "credit": "Crédito",
+      "credit": "Crédito (opcional)",
       "creditHint": "Como o seu nome deve aparecer junto da foto.",
       "consent": "Autorizo publicar esta foto no catálogo, com o crédito acima.",
       "send": "Enviar foto",
@@ -2009,22 +2050,27 @@
       "sentBody": "Ela entra na fila de curadoria e, quando for publicada, aparece no catálogo com o seu crédito.",
       "close": "Fechar",
       "failed": "Não deu para enviar. Verifique a conexão e tente de novo.",
-      "tooBig": "A foto ficou grande demais mesmo reduzida. Recorte a região de interesse e tente de novo."
+      "tooBig": "A foto ficou grande demais mesmo reduzida. Recorte a região de interesse e tente de novo.",
+      "needLogin": "Entre na sua conta para enviar a foto.",
+      "needPhoto": "Escolha uma foto para enviar.",
+      "needSubject": "Diga o que é a foto (mesmo que seja um palpite).",
+      "needConsent": "Marque a autorização para publicar a foto."
     }
   },
   "inflammatorySkin": {
-    "subtitle": "Escolha o padrão de reação, marque o que a clínica informa e o que a lâmina mostra; a ferramenta ordena as hipóteses, diz o que combinou, o que pesa contra e o que ainda falta procurar na lâmina.",
+    "subtitle": "Marque padrão, clínica e achados: a ferramenta ordena as hipóteses e diz o que ainda procurar na lâmina.",
     "search": "Buscar pelo nome",
     "searchPlaceholder": "Já tem uma hipótese? Digite: líquen plano, Sweet, lúpus…",
     "clearSearch": "Limpar busca",
     "step1Title": "Qual é o padrão de reação?",
-    "step1Hint": "Em pequeno aumento, onde está a doença? Marque mais de um quando a biópsia for mista; o padrão principal de cada verbete pesa mais que o secundário.",
+    "step1Hint": "Em pequeno aumento, onde está a doença? Marque mais de um se a biópsia for mista.",
     "step2Title": "O que a clínica informa?",
     "step2Hint": "Marque só o que está presente. A ausência de um dado não exclui nada.",
     "step3Title": "O que a lâmina mostra?",
-    "step3Hint": "Percorra os compartimentos de cima para baixo. Cada achado marcado sobe os verbetes que o preveem e desce os que o listam como contrário.",
+    "step3Hint": "Percorra os compartimentos de cima para baixo.",
     "step4Title": "Hipóteses",
-    "step4Hint": "Do mais ao menos compatível. Abra cada uma para ver o que procurar na lâmina, as pistas e com o que não confundir. A ordem é apoio ao raciocínio, não conclusão.",
+    "step4Hint": "Do mais ao menos compatível. Clique numa hipótese para ver os detalhes.",
+    "seeResults": "Ver {{n}} hipóteses",
     "patternGroup": {
       "epidermal": "Epiderme e junção",
       "dermal": "Derme",
@@ -2051,11 +2097,11 @@
     },
     "empty": "Marque um padrão, um dado clínico ou um achado, ou digite um nome, para ver as hipóteses.",
     "noResults": "Nada combina o suficiente. Tire um achado, reveja o padrão dominante ou busque pelo nome.",
-    "clearAll": "limpar caso",
+    "clearAll": "limpar tudo",
     "showMore": "Mostrar mais {{n}} hipóteses",
     "showLess": "Mostrar menos",
     "alsoConsider": "Considere também",
-    "alsoConsiderHint": "Verbetes de outro padrão de reação que ainda assim explicam vários dos itens marcados, para não esquecer as biópsias mistas.",
+    "alsoConsiderHint": "De outro padrão de reação, mas explicam vários dos itens marcados.",
     "compare": "Comparar os {{n}} primeiros",
     "compareHide": "Fechar comparação",
     "compareHint": "Achado",
@@ -2063,6 +2109,12 @@
     "legendHallmark": "achado-chave",
     "legendYes": "compatível",
     "legendAgainst": "pesa contra",
+    "cell": {
+      "hallmark": "achado-chave",
+      "yes": "compatível",
+      "against": "pesa contra",
+      "no": "não previsto"
+    },
     "matchPrimary": "padrão principal",
     "matchSecondary": "padrão secundário",
     "matchHallmark": "{{n}} achado(s)-chave",
@@ -2115,7 +2167,7 @@
     "reportItem": "Relatar erro neste verbete"
   },
   "cysts": {
-    "subtitle": "Diga onde o cisto está e o que o reveste; a ferramenta lista os nomes possíveis e o que separa um do outro. Cobre cistos verdadeiros e pseudocistos de todo o corpo.",
+    "subtitle": "Diga onde o cisto está e o que o reveste: a ferramenta lista os nomes possíveis e o que separa um do outro.",
     "search": "Buscar pelo nome",
     "searchPlaceholder": "Já sabe o nome? Digite: tireoglosso, Gartner, nasopalatino…",
     "clearSearch": "Limpar busca",
@@ -2124,7 +2176,8 @@
     "pickRegion": "Escolha uma região para ver os locais.",
     "siteLabel": "Local exato",
     "step2Title": "O que reveste o cisto?",
-    "step2Hint": "Marque o epitélio que você vê (pode marcar mais de um se houver dúvida) e os achados da parede e do conteúdo.",
+    "step2Hint": "Comece pela família do epitélio; na dúvida, marque mais de uma. Os detalhes aparecem depois e são opcionais.",
+    "refineGroup": "Detalhe o revestimento (opcional): {{group}}",
     "liningGroup": {
       "squamous": "Escamoso",
       "glandular": "Glandular",
@@ -2140,7 +2193,8 @@
       "contents": "No conteúdo"
     },
     "step3Title": "Sugestões",
-    "step3Hint": "Do mais ao menos provável; entre empates, os cistos comuns vêm antes dos raros. Abra cada uma para ver as pistas e com o que se confunde.",
+    "step3Hint": "Do mais ao menos provável. Clique numa sugestão para ver os detalhes.",
+    "seeResults": "Ver {{n}} sugestões",
     "empty": "Escolha um local, um revestimento ou digite um nome para ver sugestões.",
     "noResults": "Nada combina com essa combinação. Tente tirar um achado ou marcar outro revestimento.",
     "clearAll": "limpar tudo",
@@ -2149,6 +2203,8 @@
     "pseudocyst": "pseudocisto",
     "matchSite": "local",
     "matchLining": "revestimento",
+    "matchLiningExact": "revestimento exato",
+    "missLinings": "sem {{n}} detalhe(s) do revestimento",
     "matchFeatures": "{{n}} achado(s)",
     "missFeatures": "sem {{n}} achado(s)",
     "rowWhere": "Onde e em quem",
@@ -2165,7 +2221,7 @@
     }
   },
   "markers": {
-    "subtitle": "Diga onde o tumor está, como ele é e o que a imuno mostrou; a ferramenta ordena os diagnósticos e, para cada um, diz o que bate, o que não bate e o que bate por exceção. Também sugere o próximo marcador a pedir.",
+    "subtitle": "Informe local, morfologia e imuno: a lista mostra os diagnósticos mais prováveis e o próximo marcador a pedir.",
     "search": "Buscar pelo nome",
     "searchPlaceholder": "Já sabe o diagnóstico? Digite: Merkel, basocelular, Kaposi…",
     "clearSearch": "Limpar busca",
@@ -2180,13 +2236,14 @@
       "m": "masculino"
     },
     "step2Title": "Como é o tumor?",
-    "step2Hint": "Marque o tipo celular, a arquitetura e os achados que você vê. Cada marca sobe os tumores que a têm e desce os que não a têm.",
+    "step2Hint": "Comece pelo tipo celular — pode marcar mais de um ao mesmo tempo. Os detalhes são opcionais e aparecem depois de escolher.",
+    "refineFamily": "Detalhe o tipo (opcional): {{family}}",
     "cells": "Tipo celular",
     "architecture": "Arquitetura",
     "features": "Outros achados",
     "featuresHint": "Índice mitótico e necrose vêm primeiro: são os que mais mudam a lista.",
     "step3Title": "O que a imuno mostrou?",
-    "step3Hint": "Busque o marcador pelo nome ou use o painel rápido, e marque positivo ou negativo. O padrão de marcação é opcional e só pesa quando destoa do esperado.",
+    "step3Hint": "Marque positivo (+) ou negativo (−) em cada marcador que já voltou.",
     "searchMarker": "Buscar marcador",
     "searchMarkerPlaceholder": "Buscar marcador: CK7, TTF-1, S100, INI1…",
     "quickPanel": "Painel rápido",
@@ -2197,7 +2254,8 @@
     "patternAny": "qualquer padrão",
     "remove": "Tirar",
     "step4Title": "Diagnósticos",
-    "step4Hint": "Do mais ao menos provável. Abra cada um para ver marcador a marcador o que bate, o que não bate e o que bate por exceção, mais os critérios e com o que se confunde.",
+    "step4Hint": "Do mais ao menos provável. Clique num diagnóstico para ver os detalhes.",
+    "seeResults": "Ver {{n}} resultados",
     "empty": "Escolha um sítio, uma morfologia ou informe um marcador para ver os diagnósticos.",
     "noResults": "Nada combina com essa combinação. Tente tirar um achado ou rever um marcador.",
     "clearAll": "limpar tudo",
@@ -2207,6 +2265,16 @@
     "compareTitle": "Comparação lado a lado",
     "marker": "Marcador",
     "metastasis": "metástase",
+    "neighborSite": "sítio vizinho",
+    "neighborSiteHint": "Não ocorre no sítio informado, mas num sítio anatomicamente vizinho — vale pensar se a topografia é mesmo essa.",
+    "offSite": "fora do sítio informado",
+    "offSiteHint": "Não ocorre no sítio informado, mas explica a imuno melhor do que qualquer tumor que ocorre lá.",
+    "siteUnknown": "Sítio incerto / primário desconhecido",
+    "siteUnknownHint": "Sem sítio, a lista é do corpo inteiro e a ordem vem só da morfologia, da idade e da imuno.",
+    "maybeMetastasis": "Pode ser metástase",
+    "maybeMetastasisHint": "Inclui metástases e tumores de outros sítios na lista.",
+    "unexplained": "Nenhum tumor de {{site}} explica: {{markers}}. Veja os de outros sítios abaixo.",
+    "unexplainedAction": "Marcar \"pode ser metástase\".",
     "common": "comum aqui",
     "rare": "raro aqui",
     "behavior": {
@@ -2230,7 +2298,7 @@
       "compativel": "compatível",
       "excecao": "exceção",
       "padrao": "padrão",
-      "nao-bate": "nao bate",
+      "nao-bate": "não bate",
       "sem-dados": "sem dados"
     },
     "pctOf": "{{pct}} dos casos",
@@ -2248,9 +2316,10 @@
     "showProfile": "ver os {{n}} marcadores deste tumor",
     "hideProfile": "esconder o perfil",
     "nextTitle": "O que pedir a seguir",
-    "nextHint": "Marcadores que mais separam os candidatos do topo. O número é a porcentagem esperada em cada um.",
+    "nextHint": "O número é a porcentagem esperada em cada candidato.",
     "disclaimer": "Ferramenta de apoio ao raciocínio: as porcentagens vêm da literatura citada em cada verbete e variam com clone, fixação e recuperação antigênica. A lista não substitui a correlação com a clínica, a lâmina inteira e os controles do seu laboratório.",
-    "plausibilityHint": "Plausibilidade em relação ao primeiro colocado"
+    "plausibilityHint": "Plausibilidade em relação ao primeiro colocado",
+    "vsTop": "vs. 1º"
   },
   "lightbox": {
     "open": "Ver maior",
@@ -2264,24 +2333,25 @@
     "hint": "Clique na foto para aproximar · roda do mouse para o aumento · setas para trocar de foto · Esc para fechar"
   },
   "suites": {
-    "searchPlaceholder": "Buscar por nome, sistema ou órgão",
+    "searchPlaceholder": "Busque pelo nome — ex.: HER2, Ki-67, PD-L1",
     "scores": {
-      "subtitle": "Escores de imuno-histoquímica que dependem de contagem ou de padrão. Preencha, leia os avisos e copie a frase para o laudo.",
+      "subtitle": "Escolha o escore (HER2, Ki-67, PD-L1…), preencha e copie a frase para o laudo.",
       "disclaimer": "Ferramenta de apoio. Os cortes seguem as diretrizes e bulas citadas em cada calculadora; o resultado final, o clone usado e a conferência do laudo são responsabilidade do patologista."
     },
     "grading": {
-      "subtitle": "Graduações e escores histológicos que não cabem no Estadiador. Cada calculadora traz a referência e a linha pronta para o laudo.",
+      "subtitle": "Escolha a graduação (Nottingham, FNCLCC, ISUP…), preencha e copie a frase para o laudo.",
       "disclaimer": "Ferramenta de apoio. Os critérios seguem as referências citadas em cada calculadora; a graduação final e a conferência do laudo são responsabilidade do patologista."
     }
   },
   "algorithms": {
-    "subtitle": "Ferramentas menores e mais precisas que o Marker Helper: cada algoritmo cobre uma situação só, com as perguntas que importam nela. Responda o que a lâmina e a imuno mostram, na ordem que quiser; a lista de candidatos se reordena a cada resposta e a ferramenta aponta a próxima pergunta que mais separa os que sobraram.",
+    "subtitle": "Responda o que você tem, na ordem que quiser: a lista de candidatos se reordena e a ferramenta aponta a próxima pergunta.",
     "count_one": "algoritmo",
     "count_other": "algoritmos",
     "nEntities": "{{n}} entidades",
     "nQuestions": "{{n}} perguntas",
     "scopeLabel": "Quando usar:",
     "revised": "Revisado em {{date}}",
+    "seeCandidates": "Ver {{n}} candidatos",
     "remove": "Tirar",
     "clearAll": "limpar tudo",
     "clearQuestion": "limpar",
@@ -2353,5 +2423,95 @@
     "backToList": "Voltar aos algoritmos",
     "disclaimer": "Ferramenta de apoio ao raciocínio: as frequências vêm da literatura citada em cada algoritmo e resumem séries pequenas em várias entidades novas. A lista não substitui a correlação com a clínica, a lâmina inteira, os controles do seu laboratório e, quando a entidade exige, a confirmação molecular.",
     "nextStart": "Comece por onde quiser (a arquitetura dominante e CK7 com CD117 costumam render mais). A partir da primeira resposta, aparece aqui a pergunta que mais separa os candidatos."
+  },
+  "search": {
+    "open": "Buscar no Patholytics",
+    "title": "Busca",
+    "placeholder": "Buscar calculadora, protocolo, tumor, cisto, dermatose…",
+    "placeholderShort": "Buscar ferramenta, tumor, protocolo…",
+    "results": "Resultados",
+    "suggestionsTitle": "Ferramentas principais",
+    "kindTool": "Ferramenta",
+    "empty": "Nada encontrado para \"{{query}}\".",
+    "hint": "Digite para buscar em todas as ferramentas. As telas que você fixar ou abrir aparecem aqui.",
+    "keyMove": "navegar",
+    "keyOpen": "abrir",
+    "keyClose": "fechar"
+  },
+  "pins": {
+    "pin": "Fixar no início",
+    "unpin": "Tirar do início",
+    "pinned": "Fixado"
+  },
+  "home": {
+    "subtitle": "O que você precisa, a uma busca de distância.",
+    "pinnedTitle": "Fixados",
+    "pinnedEmpty": "Toque na ★ no alto de qualquer ferramenta, calculadora ou verbete para fixá-lo aqui.",
+    "recentTitle": "Continuar de onde parou",
+    "recentEmpty": "As telas que você abrir aparecem aqui, com link direto.",
+    "newsTitle": "Novidades",
+    "statsLink": "Suas estatísticas",
+    "allToolsTitle": "Todas as ferramentas",
+    "allToolsHint": "O catálogo completo, por categoria."
+  },
+  "stats": {
+    "subtitle": "Quanto você usa o Patholytics, e no quê.",
+    "loadError": "Não foi possível carregar as estatísticas. Verifique a conexão e recarregue a página.",
+    "emptyTitle": "Ainda não há uso registrado",
+    "emptyBody": "A contagem começa agora: cada ferramenta que você abrir, laudo que copiar e imagem que exportar aparece aqui.",
+    "periodLabel": "Período",
+    "period": {
+      "month": "Este mês",
+      "year": "12 meses",
+      "all": "Desde o início"
+    },
+    "countingSince": "Contando desde {{date}}",
+    "activeDays": "Dias de uso",
+    "opens": "Aberturas",
+    "copies": "Textos copiados",
+    "exports": "Imagens exportadas",
+    "activityTitle": "Atividade no último ano",
+    "streak_one": "Sequência atual: {{count}} dia",
+    "streak_other": "Sequência atual: {{count}} dias",
+    "longest_one": "maior: {{count}} dia",
+    "longest_other": "maior: {{count}} dias",
+    "topTools": "Ferramentas mais usadas",
+    "topItems": "Telas mais abertas",
+    "nothingInPeriod": "Nada registrado neste período.",
+    "uses_one": "{{count}} uso",
+    "uses_other": "{{count}} usos",
+    "heatmapLabel_one": "Calendário de atividade: {{count}} dia com uso no último ano",
+    "heatmapLabel_other": "Calendário de atividade: {{count}} dias com uso no último ano",
+    "heatmapHint": "Passe o mouse num dia para ver os números.",
+    "less": "Menos",
+    "more": "Mais",
+    "tableToggle": "Ver em tabela, mês a mês",
+    "tableMonth": "Mês",
+    "footnote": "Uma abertura é cada tela de ferramenta aberta (reabrir a mesma tela em 30 minutos não conta de novo). Textos copiados incluem laudos, resumos e tabelas. Guardamos só o nome da tela e a contagem — nada do conteúdo dos casos. Só a sua conta lê estes números.",
+    "year": {
+      "title": "Seu {{year}} no Patholytics",
+      "days_one": "{{count}} dia de uso",
+      "days_other": "{{count}} dias de uso",
+      "opens_one": "{{count}} tela aberta",
+      "opens_other": "{{count}} telas abertas",
+      "copies_one": "{{count}} texto copiado para o laudo",
+      "copies_other": "{{count}} textos copiados para o laudo",
+      "exports_one": "{{count}} imagem exportada",
+      "exports_other": "{{count}} imagens exportadas",
+      "favTool": "Ferramenta favorita: {{name}} ({{count}}×)",
+      "favItem": "Tela mais aberta: {{name}}",
+      "streak_one": "Maior sequência: {{count}} dia seguido",
+      "streak_other": "Maior sequência: {{count}} dias seguidos",
+      "copy": "Copiar resumo",
+      "copied": "Copiado"
+    }
+  },
+  "tips": {
+    "title": "Como usar",
+    "dismiss": "Dispensar dicas",
+    "search": "A caixa Buscar, no alto da tela, acha qualquer coisa: calculadoras, protocolos, tumores, verbetes.",
+    "pin": "Clique na estrela ★ no alto de uma ferramenta para fixá-la aqui na página inicial.",
+    "copy": "Nas calculadoras, o botão Copiar leva a frase pronta para o laudo.",
+    "report": "Achou um erro? Clique em \"Relatar erro\" no alto de qualquer tela."
   }
 }

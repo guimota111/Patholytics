@@ -15,6 +15,7 @@ import { ResultsCard } from '@/tools/prostate/components/ResultsCard'
 import { renderCaseImage } from '@/tools/prostate/exportImage'
 import { buildParams } from '@/tools/prostate/report'
 import { useProstateCase } from '@/tools/prostate/useProstateCase'
+import { recordAction } from '@/lib/usage'
 
 // three.js só é baixado quando esta página abre.
 const ProstateModel = lazy(() => import('@/tools/prostate/components/ProstateModel'))
@@ -53,6 +54,7 @@ export default function ProstateMapperPage() {
       a.href = url
       a.download = `patholytics-prostata-${new Date().toISOString().slice(0, 10)}.png`
       a.click()
+      recordAction('export')
       setTimeout(() => URL.revokeObjectURL(url), 5000)
     } catch (error) {
       console.error('export failed', error)

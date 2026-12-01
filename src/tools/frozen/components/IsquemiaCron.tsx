@@ -69,7 +69,7 @@ export function IsquemiaCron({ cron, now, onChange, hint }: IsquemiaCronProps) {
               </Button>
             </span>
           ) : (
-            <Button type="button" size="sm" variant="ghost" className="ml-auto" onClick={() => setConfirmReset(true)} aria-label={t('frozen.cron.reset')}>
+            <Button type="button" size="sm" variant="ghost" className="ml-auto" onClick={() => setConfirmReset(true)} aria-label={t('frozen.cron.reset')} title={t('frozen.cron.reset')}>
               <RotateCcw className="size-4" aria-hidden />
             </Button>
           )}

@@ -14,7 +14,7 @@ import { thorax } from './thorax'
 
 export const CYSTS: Cyst[] = [...skin, ...headneck, ...thorax, ...abdomen, ...pelvis, ...cns]
 
-if (import.meta.env.DEV) {
+if (import.meta.env?.DEV) {
   const sites = new Set(SITES.map((s) => s.id))
   const linings = new Set(LININGS.map((l) => l.id))
   const features = new Set(FEATURES.map((f) => f.id))

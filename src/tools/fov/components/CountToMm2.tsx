@@ -91,7 +91,7 @@ export function CountToMm2({ field }: CountToMm2Props) {
             ))}
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Button type="button" size="sm" variant="secondary" onClick={() => void copy()}>
+            <Button type="button" onClick={() => void copy()}>
               {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
               {copied ? t('fov.copied') : t('fov.copy')}
             </Button>

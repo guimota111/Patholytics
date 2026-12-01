@@ -7,6 +7,7 @@ import { dataCurta } from '../text'
 import type { CongDoc, MohsDoc } from '../types'
 import type { Frozen } from '../useFrozen'
 import type { ExportKind } from './ExportCard'
+import { recordAction } from '@/lib/usage'
 
 interface EmailModalProps {
   kind: ExportKind
@@ -31,6 +32,7 @@ export function EmailModal({ doc, text, frozen, onClose }: EmailModalProps) {
   const copy = async (value: string, label: string) => {
     try {
       await navigator.clipboard.writeText(value)
+      recordAction('copy')
       setFlash(label)
       setTimeout(() => setFlash(null), 1600)
     } catch {

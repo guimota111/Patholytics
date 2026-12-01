@@ -42,7 +42,7 @@ export const TUMORS: Tumor[] = [
 
 export const findTumor = (id: string) => TUMORS.find((t) => t.id === id)
 
-if (import.meta.env.DEV) {
+if (import.meta.env?.DEV) {
   const sites = new Set(SITES.map((s) => s.id))
   const morphs = new Set(MORPHS.map((m) => m.id))
   const markers = new Set(MARKERS.map((m) => m.id))

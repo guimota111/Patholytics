@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Check, Copy, Download, Info, RotateCcw, SlidersHorizontal } from 'lucide-react'
-import { Badge } from '@/components/ui/Badge'
+import { Check, Copy, Download, Info, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { TmaExportModal } from '@/tools/tma/components/TmaExportModal'
 import { TmaFieldsModal } from '@/tools/tma/components/TmaFieldsModal'
@@ -12,6 +11,7 @@ import { tsvText } from '@/tools/tma/export'
 import { CONTROL_CLASS, FILL_CLASS } from '@/tools/tma/fill'
 import { useTmaMapper } from '@/tools/tma/useTmaMapper'
 import { cn } from '@/lib/cn'
+import { recordAction } from '@/lib/usage'
 
 export default function TmaMapperPage() {
   const { t } = useTranslation()
@@ -57,6 +57,7 @@ export default function TmaMapperPage() {
           controlLabel: t('tma.controlColumn'),
         }),
       )
+      recordAction('copy')
     } catch {
       return
     }
@@ -86,27 +87,17 @@ export default function TmaMapperPage() {
 
         {state && (
           <div className="flex flex-wrap items-center gap-2">
-            <Badge>
-              <span className="tabular">
-                {filledCount}/{total}
-              </span>
-              {t('tma.filled')}
-            </Badge>
-            <Button type="button" size="sm" onClick={() => void handleCopy()}>
+            <Button type="button" onClick={() => setExporting(true)}>
+              <Download className="size-4" aria-hidden />
+              {t('tma.export')}
+            </Button>
+            <Button type="button" size="sm" variant="secondary" onClick={() => void handleCopy()}>
               {copied ? (
                 <Check className="size-4" aria-hidden />
               ) : (
                 <Copy className="size-4" aria-hidden />
               )}
               {copied ? t('tma.copied') : t('tma.copy')}
-            </Button>
-            <Button type="button" size="sm" variant="secondary" onClick={() => setExporting(true)}>
-              <Download className="size-4" aria-hidden />
-              {t('tma.export')}
-            </Button>
-            <Button type="button" size="sm" variant="secondary" onClick={() => setEditingFields(true)}>
-              <SlidersHorizontal className="size-4" aria-hidden />
-              {t('tma.editFields')}
             </Button>
             <Button
               type="button"
@@ -181,6 +172,7 @@ export default function TmaMapperPage() {
             onPrevious={previous}
             onNext={next}
             onEditFields={() => setEditingFields(true)}
+            onExport={() => setExporting(true)}
           />
         </div>
       )}

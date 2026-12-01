@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight, Construction, Info } from 'lucide-react'
+import { ChevronRight, Construction } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/Button'
 
 export const MANUAL_PATH = '/tools/macroscopia'
@@ -30,10 +30,20 @@ export function Crumbs({ items }: { items: { label: string; to?: string }[] }) {
 
 /**
  * O manual ainda está em construção: só o sistema digestório tem roteiros e
- * nenhum foi revisado. O aviso fica nas três páginas até o conteúdo fechar.
+ * nenhum foi revisado. A versão longa fica só na capa; nas páginas internas
+ * entra a etiqueta curta (`compact`), para o aviso não competir com o conteúdo.
  */
-export function ManualNotice() {
+export function ManualNotice({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation()
+
+  if (compact) {
+    return (
+      <p role="note" className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning-soft px-3 py-1 text-xs font-medium text-warning">
+        <Construction className="size-3.5" aria-hidden />
+        {t('macroscopy.wipShort')}
+      </p>
+    )
+  }
 
   return (
     <div
@@ -45,18 +55,6 @@ export function ManualNotice() {
         <span className="font-semibold text-warning">{t('macroscopy.wipTitle')}</span> {t('macroscopy.wipBody')}
       </p>
     </div>
-  )
-}
-
-/** Nota de rodapé comum às três páginas do manual. */
-export function ManualFooter() {
-  const { t } = useTranslation()
-
-  return (
-    <p className="mt-12 flex items-start gap-2 border-t border-line pt-6 text-xs leading-relaxed text-ink-faint">
-      <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-      {t('macroscopy.footer')}
-    </p>
   )
 }
 
