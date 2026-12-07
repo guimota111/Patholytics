@@ -781,7 +781,10 @@ ENTRIES = [
         "traits": ["cisto", "verme"],
         "sites": ["snc", "musculo", "olho", "pele", "partes-moles"],
         "clinical": ["zona-rural", "agua", "alimento", "cronico"],
-        "photos": [],
+        "photos": [
+            ("https://wwwn.cdc.gov/phil/Details.aspx?pid=22813", "Cisticerco em tecido cerebral, em pequeno aumento", "HE"),
+            ("https://wwwn.cdc.gov/phil/Details.aspx?pid=22815", "Neurocisticercose: detalhe do parasita em maior aumento", "HE"),
+        ],
     },
     {
         "id": "sporothrix",
@@ -792,7 +795,9 @@ ENTRIES = [
         "traits": ["brotamento", "granuloma", "splendore", "pas", "grocott"],
         "sites": ["pele", "linfonodo", "partes-moles", "osso"],
         "clinical": ["animais", "trauma", "zona-rural", "imunocompetente", "cronico"],
-        "photos": [],
+        "photos": [
+            ("https://wwwn.cdc.gov/phil/Details.aspx?pid=26008", "Formas leveduriformes de Sporothrix schenckii em corte de tecido", "Prata metenamina (GMS)"),
+        ],
     },
     {
         "id": "entamoeba",
@@ -803,7 +808,9 @@ ENTRIES = [
         "traits": ["trofozoito", "pas", "citologia"],
         "sites": ["intestino", "figado", "pele"],
         "clinical": ["agua", "viagem", "agudo", "imunocompetente"],
-        "photos": [],
+        "photos": [
+            ("https://wwwn.cdc.gov/phil/Details.aspx?pid=623", "Trofozoítos de Entamoeba histolytica em mucosa intestinal", "HE"),
+        ],
     },
     {
         "id": "cryptosporidium",
@@ -814,7 +821,9 @@ ENTRIES = [
         "traits": ["intracelular", "giemsa", "ihq"],
         "sites": ["intestino", "figado", "estomago"],
         "clinical": ["hiv", "imunossuprimido", "agua", "crianca"],
-        "photos": [],
+        "photos": [
+            ("https://wwwn.cdc.gov/phil/Details.aspx?pid=550", "Organismos na superfície luminal do epitélio intestinal"),
+        ],
     },
     {
         "id": "bartonella",
@@ -825,7 +834,9 @@ ENTRIES = [
         "traits": ["bacilo", "warthin-starry", "granuloma", "ihq"],
         "sites": ["pele", "linfonodo", "figado", "osso"],
         "clinical": ["hiv", "imunossuprimido", "animais", "crianca", "imunocompetente"],
-        "photos": [],
+        "photos": [
+            ("https://commons.wikimedia.org/wiki/File:Cat_scratch_disease_-b-_high_mag.jpg", "Linfadenite da doença da arranhadura do gato: área de microabscesso com neutrófilos e reação granulomatosa", "HE"),
+        ],
     },
     {
         "id": "dermatofitos",
@@ -836,6 +847,8 @@ ENTRIES = [
         "traits": ["hifa-verdadeira", "hifa-septada", "esporo", "pas", "grocott"],
         "sites": ["pele"],
         "clinical": ["imunocompetente", "cronico", "animais"],
-        "photos": [],
+        "photos": [
+            ("https://wwwn.cdc.gov/phil/Details.aspx?pid=16632", "Dermatofitose cutânea por Trichophyton rubrum", "PAS"),
+        ],
     },
 ]
