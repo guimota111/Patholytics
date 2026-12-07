@@ -99,7 +99,7 @@ const ORGAN_MAP: Record<string, OrganId> = {
   cervix: 'uterus',
   ovary: 'ovary',
   vulva: 'vulva',
-  vagina: 'vulva',
+  vagina: 'vagina',
   uterine_sarcoma: 'uterus',
   thyroid: 'thyroid',
   lung: 'lung',

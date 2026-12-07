@@ -31,6 +31,11 @@ const ORGAN_IMAGE_MAP: Record<string, string> = {
   adrenal: '/assets/organs/organ_adrenal.jpg',
   thymus: '/assets/organs/organ_thymus.jpg',
   appendix: '/assets/organs/organ_appendix.jpg',
+  anus: '/assets/organs/organ_anus.jpg',
+  testis: '/assets/organs/organ_testis.jpg',
+  penis: '/assets/organs/organ_penis.jpg',
+  vulva: '/assets/organs/organ_vulva.jpg',
+  vagina: '/assets/organs/organ_vagina.jpg',
 }
 
 /**
