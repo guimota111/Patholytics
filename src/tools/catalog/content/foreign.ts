@@ -140,6 +140,8 @@ import img_ferro_0 from '@/assets/catalog/foreign/ferro-0.jpg'
 import img_ferro_0_thumb from '@/assets/catalog/foreign/ferro-0-thumb.jpg'
 import img_ferro_1 from '@/assets/catalog/foreign/ferro-1.jpg'
 import img_ferro_2 from '@/assets/catalog/foreign/ferro-2.jpg'
+import img_lantanio_0 from '@/assets/catalog/foreign/lantanio-0.jpg'
+import img_lantanio_0_thumb from '@/assets/catalog/foreign/lantanio-0-thumb.jpg'
 import img_algodao_0 from '@/assets/catalog/foreign/algodao-0.jpg'
 import img_algodao_0_thumb from '@/assets/catalog/foreign/algodao-0-thumb.jpg'
 import img_algodao_1 from '@/assets/catalog/foreign/algodao-1.jpg'
@@ -763,7 +765,9 @@ export const foreign: Catalog = {
       traits: [],
       sites: ['estomago', 'intestino'],
       clinical: ['medicacao', 'dialise', 'nao-birrefringente'],
-      photos: [],
+      photos: [
+        { src: img_lantanio_0, thumb: img_lantanio_0_thumb, caption: 'Deposição gástrica de lantânio: agregados de histiócitos na lâmina própria, com detalhes em maior aumento', stain: 'HE', credit: 'Nishida et al., BMC Gastroenterology (2020), Fig. 3 (imagem redimensionada)', sourceUrl: 'https://link.springer.com/article/10.1186/s12876-020-01545-z/figures/3', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+      ],
     },
     {
       id: 'algodao',

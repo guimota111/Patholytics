@@ -168,6 +168,19 @@ import img_mycobacterium_tuberculosis_0_thumb from '@/assets/catalog/bugs/mycoba
 import img_mycobacterium_tuberculosis_1 from '@/assets/catalog/bugs/mycobacterium-tuberculosis-1.jpg'
 import img_mycobacterium_tuberculosis_2 from '@/assets/catalog/bugs/mycobacterium-tuberculosis-2.jpg'
 import img_mycobacterium_tuberculosis_3 from '@/assets/catalog/bugs/mycobacterium-tuberculosis-3.jpg'
+import img_cysticercus_0 from '@/assets/catalog/bugs/cysticercus-0.jpg'
+import img_cysticercus_0_thumb from '@/assets/catalog/bugs/cysticercus-0-thumb.jpg'
+import img_cysticercus_1 from '@/assets/catalog/bugs/cysticercus-1.jpg'
+import img_sporothrix_0 from '@/assets/catalog/bugs/sporothrix-0.jpg'
+import img_sporothrix_0_thumb from '@/assets/catalog/bugs/sporothrix-0-thumb.jpg'
+import img_entamoeba_0 from '@/assets/catalog/bugs/entamoeba-0.jpg'
+import img_entamoeba_0_thumb from '@/assets/catalog/bugs/entamoeba-0-thumb.jpg'
+import img_cryptosporidium_0 from '@/assets/catalog/bugs/cryptosporidium-0.jpg'
+import img_cryptosporidium_0_thumb from '@/assets/catalog/bugs/cryptosporidium-0-thumb.jpg'
+import img_bartonella_0 from '@/assets/catalog/bugs/bartonella-0.jpg'
+import img_bartonella_0_thumb from '@/assets/catalog/bugs/bartonella-0-thumb.jpg'
+import img_dermatofitos_0 from '@/assets/catalog/bugs/dermatofitos-0.jpg'
+import img_dermatofitos_0_thumb from '@/assets/catalog/bugs/dermatofitos-0-thumb.jpg'
 import type { Catalog } from '../types'
 
 export const bugs: Catalog = {
@@ -992,7 +1005,10 @@ export const bugs: Catalog = {
       traits: ['cisto', 'verme'],
       sites: ['snc', 'musculo', 'olho', 'pele', 'partes-moles'],
       clinical: ['zona-rural', 'agua', 'alimento', 'cronico'],
-      photos: [],
+      photos: [
+        { src: img_cysticercus_0, thumb: img_cysticercus_0_thumb, caption: 'Cisticerco em tecido cerebral, em pequeno aumento', stain: 'HE', credit: 'CDC/Dr. George R. Healy — Public Health Image Library #22813, domínio público', sourceUrl: 'https://wwwn.cdc.gov/phil/Details.aspx?pid=22813' },
+        { src: img_cysticercus_1, caption: 'Neurocisticercose: detalhe do parasita em maior aumento', stain: 'HE', credit: 'CDC/Dr. George R. Healy — Public Health Image Library #22815, domínio público', sourceUrl: 'https://wwwn.cdc.gov/phil/Details.aspx?pid=22815' },
+      ],
     },
     {
       id: 'sporothrix',
@@ -1004,7 +1020,9 @@ export const bugs: Catalog = {
       traits: ['brotamento', 'granuloma', 'splendore', 'pas', 'grocott'],
       sites: ['pele', 'linfonodo', 'partes-moles', 'osso'],
       clinical: ['animais', 'trauma', 'zona-rural', 'imunocompetente', 'cronico'],
-      photos: [],
+      photos: [
+        { src: img_sporothrix_0, thumb: img_sporothrix_0_thumb, caption: 'Formas leveduriformes de Sporothrix schenckii em corte de tecido', stain: 'Prata metenamina (GMS)', credit: 'CDC/Dr. Martin Hicklin — Public Health Image Library #26008, domínio público', sourceUrl: 'https://wwwn.cdc.gov/phil/Details.aspx?pid=26008' },
+      ],
     },
     {
       id: 'entamoeba',
@@ -1016,7 +1034,9 @@ export const bugs: Catalog = {
       traits: ['trofozoito', 'pas', 'citologia'],
       sites: ['intestino', 'figado', 'pele'],
       clinical: ['agua', 'viagem', 'agudo', 'imunocompetente'],
-      photos: [],
+      photos: [
+        { src: img_entamoeba_0, thumb: img_entamoeba_0_thumb, caption: 'Trofozoítos de Entamoeba histolytica em mucosa intestinal', stain: 'HE', credit: 'CDC — Public Health Image Library #623, domínio público', sourceUrl: 'https://wwwn.cdc.gov/phil/Details.aspx?pid=623' },
+      ],
     },
     {
       id: 'cryptosporidium',
@@ -1028,7 +1048,9 @@ export const bugs: Catalog = {
       traits: ['intracelular', 'giemsa', 'ihq'],
       sites: ['intestino', 'figado', 'estomago'],
       clinical: ['hiv', 'imunossuprimido', 'agua', 'crianca'],
-      photos: [],
+      photos: [
+        { src: img_cryptosporidium_0, thumb: img_cryptosporidium_0_thumb, caption: 'Organismos na superfície luminal do epitélio intestinal', credit: 'CDC/Dr. Edwin P. Ewing, Jr. — Public Health Image Library #550, domínio público', sourceUrl: 'https://wwwn.cdc.gov/phil/Details.aspx?pid=550' },
+      ],
     },
     {
       id: 'bartonella',
@@ -1040,7 +1062,9 @@ export const bugs: Catalog = {
       traits: ['bacilo', 'warthin-starry', 'granuloma', 'ihq'],
       sites: ['pele', 'linfonodo', 'figado', 'osso'],
       clinical: ['hiv', 'imunossuprimido', 'animais', 'crianca', 'imunocompetente'],
-      photos: [],
+      photos: [
+        { src: img_bartonella_0, thumb: img_bartonella_0_thumb, caption: 'Linfadenite da doença da arranhadura do gato: área de microabscesso com neutrófilos e reação granulomatosa', stain: 'HE', credit: 'Nephron — Wikimedia Commons (imagem redimensionada)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Cat_scratch_disease_-b-_high_mag.jpg', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      ],
     },
     {
       id: 'dermatofitos',
@@ -1052,7 +1076,9 @@ export const bugs: Catalog = {
       traits: ['hifa-verdadeira', 'hifa-septada', 'esporo', 'pas', 'grocott'],
       sites: ['pele'],
       clinical: ['imunocompetente', 'cronico', 'animais'],
-      photos: [],
+      photos: [
+        { src: img_dermatofitos_0, thumb: img_dermatofitos_0_thumb, caption: 'Dermatofitose cutânea por Trichophyton rubrum', stain: 'PAS', credit: 'CDC/Dr. Lucille K. Georg — Public Health Image Library #16632, domínio público', sourceUrl: 'https://wwwn.cdc.gov/phil/Details.aspx?pid=16632' },
+      ],
     },
   ],
 }

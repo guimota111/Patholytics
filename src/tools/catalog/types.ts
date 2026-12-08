@@ -24,6 +24,9 @@ export interface CatalogPhoto {
   caption?: string
   /** Quem enviou a foto — aparece junto dela. */
   credit?: string
+  sourceUrl?: string
+  license?: string
+  licenseUrl?: string
   /** Coloração ou técnica, se fizer diferença: "PAS", "Grocott", "HE 40×". */
   stain?: string
 }

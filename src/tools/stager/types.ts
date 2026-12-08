@@ -64,6 +64,7 @@ export type OrganId =
   | 'uterus'
   | 'ovary'
   | 'vulva'
+  | 'vagina'
   | 'thyroid'
   | 'skin'
   | 'bone'

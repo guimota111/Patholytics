@@ -262,7 +262,18 @@ function CatalogEntryView({ catalog, entry }: { catalog: Catalog; entry: Catalog
                       {(photo.caption || photo.stain) && (
                         <p className="text-ink">{[photo.caption, photo.stain].filter(Boolean).join(' · ')}</p>
                       )}
-                      {photo.credit && <p className="mt-0.5 text-ink-faint">{t('catalog.credit', { name: photo.credit })}</p>}
+                      {photo.credit && (
+                        <p className="mt-0.5 text-ink-faint">
+                          {photo.sourceUrl ? (
+                            <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                              {t('catalog.credit', { name: photo.credit })}
+                            </a>
+                          ) : t('catalog.credit', { name: photo.credit })}
+                          {photo.licenseUrl && photo.license && (
+                            <> · <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{photo.license}</a></>
+                          )}
+                        </p>
+                      )}
                     </div>
                   </li>
                 ))}

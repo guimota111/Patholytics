@@ -545,7 +545,9 @@ ENTRIES = [
         "traits": [],
         "sites": ["estomago", "intestino"],
         "clinical": ["medicacao", "dialise", "nao-birrefringente"],
-        "photos": [],
+        "photos": [
+            ("https://link.springer.com/article/10.1186/s12876-020-01545-z/figures/3", "Deposição gástrica de lantânio: agregados de histiócitos na lâmina própria, com detalhes em maior aumento", "HE"),
+        ],
     },
     {
         "id": "algodao",

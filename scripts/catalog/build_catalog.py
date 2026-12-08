@@ -1,7 +1,7 @@
 """Build src/tools/catalog/content/{bugs,foreign}.ts from spec_bugs.py / spec_foreign.py.
 
-For every photo: fetch metadata (license, author) from Commons, refuse anything
-that is not a free licence, download a 1400 px rendition, save it under
+For every photo: check licence and author in Commons metadata or the
+curated direct-source manifest, and save a local rendition under
 src/assets/catalog/<catalog>/<entry>-<n>.jpg and emit the credit line.
 """
 import json
@@ -21,6 +21,8 @@ ROOT = os.environ.get("PATHOLYTICS_ROOT") or os.path.normpath(os.path.join(HERE,
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "PatholyticsCatalogResearch/1.0 (guimota1@gmail.com)"
 META = os.path.join(HERE, "meta.json")
+with open(os.path.join(HERE, "direct_sources.json"), encoding="utf-8") as f:
+    DIRECT_SOURCES = json.load(f)
 CACHE = os.path.join(HERE, "final")
 os.chdir(HERE)
 ALLOWED = re.compile(r"^(CC BY(-SA)? \d(\.\d)?|CC0|Public domain|Copyrighted free use)$")
@@ -163,7 +165,8 @@ def build(catalog_id, spec, header_comment, icon, color, path, facets, meta):
     titles = []
     for e in spec:
         for p in e["photos"]:
-            titles.append(p[0])
+            if p[0] not in DIRECT_SOURCES:
+                titles.append(p[0])
     ensure_meta(meta, titles)
     asset_dir = os.path.join(ROOT, "src/assets/catalog", catalog_id)
     os.makedirs(asset_dir, exist_ok=True)
@@ -178,12 +181,23 @@ def build(catalog_id, spec, header_comment, icon, color, path, facets, meta):
         photo_lines = []
         for n, p in enumerate(e["photos"]):
             title, caption, stain = p[0], p[1], (p[2] if len(p) > 2 else None)
-            m = meta[title]
-            credit = credit_for(m)
+            direct = DIRECT_SOURCES.get(title)
+            if direct and not ALLOWED.fullmatch(direct["license"]):
+                raise SystemExit(f"LICENCE NOT ALLOWED: {direct['license']!r}")
+            credit = direct["credit"] if direct else credit_for(meta[title])
             fname = f"{e['id']}-{n}.jpg"
             cache = os.path.join("final", catalog_id, fname)
-            fetch_big(title, cache)
             dest = os.path.join(asset_dir, fname)
+            tname = f"{e['id']}-0-thumb.jpg"
+            tdest = os.path.join(asset_dir, tname)
+            if not os.path.exists(dest) or (n == 0 and not os.path.exists(tdest)):
+                if direct:
+                    req = urllib.request.Request(direct["asset"], headers={"User-Agent": UA})
+                    with urllib.request.urlopen(req, timeout=90) as source:
+                        with Image.open(source) as im:
+                            im.convert("RGB").save(cache, "JPEG", quality=92)
+                else:
+                    fetch_big(title, cache)
             if not os.path.exists(dest):
                 write_asset(cache, dest, MAX_EDGE, 80)
             used_assets.add(fname)
@@ -191,8 +205,6 @@ def build(catalog_id, spec, header_comment, icon, color, path, facets, meta):
             imports.append(f"import {var} from '@/assets/catalog/{catalog_id}/{fname}'")
             fields = [f"src: {var}"]
             if n == 0:
-                tname = f"{e['id']}-0-thumb.jpg"
-                tdest = os.path.join(asset_dir, tname)
                 if not os.path.exists(tdest):
                     write_asset(cache, tdest, THUMB_EDGE, 72)
                 used_assets.add(tname)
@@ -203,6 +215,11 @@ def build(catalog_id, spec, header_comment, icon, color, path, facets, meta):
             if stain:
                 fields.append(f"stain: {ts_str(stain)}")
             fields.append(f"credit: {ts_str(credit)}")
+            if direct:
+                fields.append(f"sourceUrl: {ts_str(direct['source'])}")
+                if direct.get("license_url"):
+                    fields.append(f"license: {ts_str(direct['license'])}")
+                    fields.append(f"licenseUrl: {ts_str(direct['license_url'])}")
             photo_lines.append("        { " + ", ".join(fields) + " },")
         lines = ["    {", f"      id: {ts_str(e['id'])},", f"      name: {ts_str(e['name'])},"]
         if e.get("aka"):
