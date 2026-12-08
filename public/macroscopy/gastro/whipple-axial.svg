@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 425" role="img"><title>Whipple: planos de fatiamento axial</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#263951"/></marker><style>.head{font:700 27px system-ui;fill:#142639}.sub{font:700 21px system-ui;fill:#142639}.lab{font:600 18px system-ui;fill:#142639}.small{font:500 17px system-ui;fill:#34516a}.leader{fill:none;stroke:#263951;stroke-width:2;marker-end:url(#a)}.slice{fill:none;stroke:#166b73;stroke-width:3;stroke-dasharray:8 5}.panel{fill:#fffdfa;stroke:#d6dcd9;stroke-width:2}</style></defs><rect width="600" height="425" rx="16" fill="#f8f6f0"/><text x="22" y="40" class="head">Whipple: planos de fatiamento axial</text><rect x="20" y="64" width="560" height="313" rx="13" class="panel"/>
+<path d="M325 111Q393 82 430 134Q456 165 447 239Q445 315 390 331Q345 343 310 319" fill="none" stroke="#b96d59" stroke-width="39"/>
+<path d="M325 111Q393 82 430 134Q456 165 447 239Q445 315 390 331Q345 343 310 319" fill="none" stroke="#f2aa95" stroke-width="28"/>
+<path d="M168 173L227 156Q258 133 309 138Q382 156 412 192L419 249Q390 303 324 309L251 284Q229 272 248 244L166 221Z" fill="#f7ca77" stroke="#996b2d" stroke-width="2"/>
+<path d="M471 123v181" class="leader"/>
+<path d="M151 161H459 M151 196H459 M151 231H459 M151 266H459 M151 301H459" class="slice"/>
+<path d="M459 219h12v12" fill="none" stroke="#263951" stroke-width="2"/>
+<text x="478" y="156" class="lab">Eixo do</text><text x="478" y="180" class="lab">duodeno</text>
+<text x="36" y="251" class="lab">Cabeça</text><text x="36" y="274" class="lab">pancreática</text><path d="M137 267L245 256" class="leader"/>
+<text x="38" y="366" class="small">As fatias centrais cruzam a cabeça e a alça duodenal.</text><text x="24" y="404" class="small">Esquema sem escala • fatias perpendiculares ao eixo do duodeno</text></svg>

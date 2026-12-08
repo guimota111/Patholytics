@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 345" role="img"><title>Hepatectomia parcial: plano de corte</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#263951"/></marker><style>.head{font:700 27px system-ui;fill:#142639}.sub{font:700 21px system-ui;fill:#142639}.lab{font:600 18px system-ui;fill:#142639}.small{font:500 17px system-ui;fill:#34516a}.leader{fill:none;stroke:#263951;stroke-width:2;marker-end:url(#a)}.slice{fill:none;stroke:#166b73;stroke-width:3;stroke-dasharray:8 5}.panel{fill:#fffdfa;stroke:#d6dcd9;stroke-width:2}</style></defs><rect width="600" height="345" rx="16" fill="#f8f6f0"/><text x="22" y="40" class="head">Hepatectomia parcial: plano de corte</text><rect class="panel" x="20" y="63" width="560" height="230" rx="12"/>
+<path d="M119 91Q223 62 368 98Q422 113 439 153Q469 216 383 242Q274 273 119 247Z" fill="#da8c7d" stroke="#954d4d" stroke-width="3"/>
+<path d="M120 93v153" fill="none" stroke="#1d2938" stroke-width="8"/>
+<path d="M122 127H427 M122 159H441 M122 191H444 M122 223H420" class="slice"/>
+<path d="M128 151h8v8" fill="none" stroke="#263951" stroke-width="2"/>
+<ellipse cx="263" cy="177" rx="42" ry="24" fill="#f8e5bc" stroke="#9b6547" stroke-width="3"/>
+<path d="M130 176h91" fill="none" stroke="#263951" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="225" y="181" class="lab">Nódulo</text>
+<text x="33" y="275" class="lab">Margem com tinta</text><path d="M104 256l13-21" class="leader"/>
+<text x="361" y="276" class="lab">Cápsula sem tinta</text><path d="M448 259l-19-24" class="leader"/>
+<text x="23" y="321" class="small">Tracejado: planos paralelos, perpendiculares à margem.</text></svg>

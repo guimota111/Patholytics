@@ -423,6 +423,8 @@ const reto: MacroProtocol = {
   summary: 'Primeiro a qualidade do mesorreto (completo, quase completo, incompleto) e fotos das quatro faces; depois margem radial pintada, tumor fechado, fatias transversais e a distância tumor–margem radial (positiva se 1 mm ou menos).',
   steps: [
     {
+      image: '/macroscopy/gastro/reto-mesorretal.svg',
+      caption: 'Planos de excisão do mesorreto: completo, quase completo e incompleto. A muscular própria fica exposta no plano incompleto.',
       text: `## Recepção: avalie o mesorreto antes de tudo
 - Peça a fresco, fechada. Fotografe **anterior, posterior e as duas laterais**. A avaliação da superfície é feita na peça **intacta**, e a peça inteira recebe o **pior** grau.
 - **Completo (plano mesorretal)**: mesorreto volumoso, superfície lisa e brilhante; irregularidades mínimas, **nenhum defeito com mais de 5 mm** de profundidade; sem afunilamento (coning) para a margem distal; nas fatias, margem radial lisa.
@@ -486,6 +488,8 @@ const colectomiaNaoTumoral: MacroProtocol = {
 - **Isquemia**: mucosa achatada, escura/verde/preta, parede fina, perfuração; **meso** com trombos ou vasculite.`,
     },
     {
+      image: '/macroscopy/gastro/colon-amostragem.svg',
+      caption: 'Exemplo de mapa distal–proximal. Além dos intervalos seriados, amostre transições e lesões focais.',
       text: `## Cortes
 - **Margens proximal e distal longitudinais** (em Crohn e retocolite, o estado da margem interessa ao cirurgião).
 - Retocolite/Crohn: **cortes sequenciais a cada 10 cm, do distal ao proximal**, com as transições normal–quiescente–ativo; pseudopólipos representativos; **toda lesão suspeita de displasia** (mais cortes); apêndice (ponta, meio, base); íleo terminal; um cassete com os linfonodos (dissecção completa só se houver displasia ou tumor).
@@ -571,6 +575,8 @@ const hepatectomia: MacroProtocol = {
 - Fotografe.`,
     },
     {
+      image: '/macroscopy/gastro/figado-fatias.svg',
+      caption: 'Na ressecção hepática parcial, as fatias são perpendiculares à margem pintada. A seta dupla indica a distância do nódulo à margem.',
       text: `## Fatias
 - **Fatias paralelas de 5 a 10 mm**, perpendiculares à margem de secção nas ressecções parciais, e perpendiculares ao maior eixo no explante; disponha em ordem e fotografe a fatia mais representativa.
 - Pode cortar a fresco ou após fixação curta; explantes fixam melhor fatiados.
@@ -602,12 +608,16 @@ const duodenopancreatectomia: MacroProtocol = {
 - Peça a fresco: fotografe as faces; margem do **ducto biliar en face** e **colo pancreático en face** logo na recepção (antes de qualquer corte), cada uma em cassete próprio.`,
     },
     {
+      image: '/macroscopy/gastro/whipple-tintas.svg',
+      caption: 'Exemplo de legenda de tintas no Whipple. Separe o sulco da VMS, o uncinado/AMS e a face posterior; a face anterior é uma superfície.',
       text: `## Tintas (proponha o esquema do serviço e não mude)
 - Colo pancreático: **azul**; ducto biliar: **verde** (margem en face); sulco da mesentérica superior: **laranja**; uncinado / mesentérica superior: **preto**; face posterior: **amarelo**; face anterior: **vermelho** (superfície).
 - O que importa é ter cores diferentes para **sulco da VMS, AMS/uncinado e posterior**, que são as margens onde o R1 acontece; anote a legenda no laudo.
 - Duodeno proximal e distal (ou gástrico): margens longitudinais.`,
     },
     {
+      image: '/macroscopy/gastro/whipple-axial.svg',
+      caption: 'Os planos axiais cruzam a cabeça do pâncreas e o duodeno, perpendicularmente ao eixo da alça.',
       text: `## Abertura, sondagem e fatias
 - Abra o duodeno **pela face oposta ao pâncreas** (antimesentérica), sem passar pela **ampola**; localize a ampola e a papila menor.
 - **Sonde o ducto biliar** pela margem até a ampola e o **ducto pancreático principal** pelo colo; anote calibre, estenose, tumor intraductal, cálculos.
