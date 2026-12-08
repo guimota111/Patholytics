@@ -75,6 +75,8 @@ const polipectomia: MacroProtocol = {
 - Pólipos até 0,5 cm: inclusão total inteira, sem cortar; entre 0,5 e 1 cm: bissecção pelo eixo.`,
     },
     {
+      image: '/macroscopy/gastro/polipo-pediculado.svg',
+      caption: 'Pólipo pediculado: base pintada e plano longitudinal pelo eixo da cabeça e do pedículo.',
       text: `## Pediculado
 - **Pinte a base do pedículo** (margem de ressecção) — é ela que define se um carcinoma invasivo está livre.
 - Pedículo até 1 cm: **corte coronal pelo pedículo e pela cabeça**, no eixo maior, e inclua as duas metades (e as fatias laterais se sobrarem).
@@ -82,6 +84,8 @@ const polipectomia: MacroProtocol = {
 - Não corte tangencialmente ao pedículo: o eixo mal orientado é a causa clássica de "invasão da submucosa" falsa (deslocamento epitelial) ou de margem não avaliável.`,
     },
     {
+      image: '/macroscopy/gastro/polipo-sessil.svg',
+      caption: 'Pólipo séssil: base pintada e planos de corte paralelos, perpendiculares à mucosa.',
       text: `## Séssil e grande
 - Pinte a base (superfície de ressecção, geralmente irregular ou cauterizada).
 - **Cortes seriados perpendiculares** à mucosa, a cada 2 a 3 mm, em sequência; inclua tudo em cassetes numerados, avisando o histotécnico para embeber de canto.
@@ -117,12 +121,16 @@ const mucosectomia: MacroProtocol = {
 - Tipo: mucosectomia (mucosa e parte da submucosa), dissecção submucosa (submucosa inteira, fibras da muscular própria às vezes na face profunda), ressecção transanal (parede completa).`,
     },
     {
+      image: '/macroscopy/gastro/mucosectomia-margens.svg',
+      caption: 'Esquema em perfil: margem profunda em escuro e laterais em azul.',
       text: `## Tintas
 - **Margem profunda em preto**; **margem lateral** com uma segunda cor — ou duas cores para marcar a orientação (por exemplo, proximal azul, distal verde).
 - Tinta seca antes de cortar, para não migrar para a mucosa.
 - Ponta (tip) muito fina de uma margem lateral pode ser cortada separadamente e incluída como fragmento próprio, se o patologista preferir.`,
     },
     {
+      image: '/macroscopy/gastro/mucosectomia-cortes.svg',
+      caption: 'Vista pela mucosa: planos de corte e sequência ilustrativa dos cassetes.',
       text: `## Cortes
 - **Cortes seriados paralelos a cada 2 mm**, perpendiculares à mucosa, de preferência perpendiculares à margem lateral mais próxima da lesão.
 - Numere as fatias na ordem, com um esquema (foto ou desenho) mostrando onde cada cassete veio — **inclusão total, mapeada**.
@@ -331,6 +339,8 @@ const apendicectomia: MacroProtocol = {
 - Retire os grampos da base rente e **pinte a margem proximal**; pinte também o mesoapêndice se houver lesão (é a margem radial).`,
     },
     {
+      image: '/macroscopy/gastro/apendice-cortes.svg',
+      caption: 'Base en face, cortes transversais no corpo e bisseção longitudinal da ponta.',
       text: `## Cortes
 - **Margem proximal en face** (corte transversal da base pintada) — primeiro cassete; perpendicular só se houver lesão a menos de 1 cm.
 - **Ponta: bissecada longitudinalmente** nos 1,5 a 2 cm distais (é onde a apendicite e as neoplasias neuroendócrinas mais aparecem).
@@ -421,6 +431,8 @@ const reto: MacroProtocol = {
 - Na **amputação abdominoperineal**, avalie também o plano abaixo do mesorreto: **extralevantador** (levantadores em bloco, peça cilíndrica, sem defeitos no esfíncter), **esfinctérico** (sem levantadores ou só um colar; cintura na altura do puborretal; sem entrar no esfíncter) ou **intraesfinctérico/submucoso/perfuração** (defeitos no esfíncter, ou qualquer perfuração abaixo da reflexão peritoneal).`,
     },
     {
+      image: '/macroscopy/gastro/reto-reflexao.svg',
+      caption: 'Cortes transversais esquemáticos: acima da reflexão há serosa anterior; abaixo, a margem radial envolve toda a circunferência.',
       text: `## Reflexão peritoneal e margem radial
 - Localize a **reflexão peritoneal**: anteriormente o peritônio desce mais baixo; abaixo dela o reto não tem serosa e **toda a circunferência é margem radial**. Acima, a face posterior e as laterais são margem (área nua, triangular, com os vasos, contínua com o mesossigmoide) e a anterior é serosa.
 - Registre se o tumor está **acima, ao nível ou abaixo** da reflexão (abaixo: maior recidiva local; anterior baixo: sítio mais comum de margem positiva).
@@ -550,6 +562,8 @@ const hepatectomia: MacroProtocol = {
   summary: 'Pese, pinte só a superfície de secção parenquimatosa (a cápsula não), fatias de 5 a 10 mm perpendiculares à margem; cada nódulo com a menor distância à margem e o parênquima ao redor.',
   steps: [
     {
+      image: '/macroscopy/gastro/hepatectomia-face.svg',
+      caption: 'Em uma face de corte, compare a superfície cirúrgica pintada com a cápsula e veja a distância do nódulo à margem.',
       text: `## Recepção e orientação
 - Tipo: segmentectomia, setorectomia, hepatectomia direita (V–VIII) ou esquerda (II–IV ± I), metastasectomia em cunha, explante. Peça a imagem (número de lesões, segmentos, relação com vasos e hilo).
 - **Pese** e meça em três dimensões; descreva a cápsula (lisa, retraída, nodular de cirrose, aderências) e os vasos e ductos do hilo, se presentes.
