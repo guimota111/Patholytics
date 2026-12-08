@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 332" role="img"><title>Gastrectomia: onde amostrar o tumor</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#263951"/></marker><style>.h{font:700 26px system-ui;fill:#142639}.l{font:650 19px system-ui;fill:#142639}.s{font:500 17px system-ui;fill:#34516a}.a{fill:none;stroke:#263951;stroke-width:2;marker-end:url(#a)}.d{fill:none;stroke:#166b73;stroke-width:3;stroke-dasharray:8 5}.p{fill:#fffdfa;stroke:#d6dcd9;stroke-width:2}</style></defs><rect width="600" height="332" rx="16" fill="#f8f6f0"/><text x="22" y="40" class="h">Gastrectomia: onde amostrar o tumor</text><rect x="20" y="64" width="560" height="222" rx="12" class="p"/>
+<path d="M44 129Q120 119 205 130Q298 91 377 128Q464 118 550 127L550 245H44Z" fill="#e8a399" stroke="#984b50" stroke-width="3"/>
+<path d="M45 188H549M45 219H549" stroke="#ad5e65" stroke-width="2"/><path d="M45 244H549" stroke="#4c607a" stroke-width="5"/>
+<path d="M209 130Q270 82 377 128Q345 151 335 174Q319 197 284 228Q260 221 266 193Q251 161 209 130Z" fill="#b45e75" stroke="#853751" stroke-width="3"/>
+<rect x="276" y="98" width="48" height="148" rx="3" class="d"/><rect x="365" y="109" width="51" height="136" rx="3" class="d"/>
+<text x="69" y="156" class="s">Maior</text><text x="69" y="179" class="s">profundidade</text><path d="M179 176L276 220" class="a"/>
+<text x="424" y="155" class="s">Transição para</text><text x="424" y="177" class="s">mucosa adjacente</text><path d="M424 181l-38-47" class="a"/>
+<text x="419" y="271" class="s">Superfície serosa</text><path d="M411 264l-29-17" class="a"/>
+<text x="24" y="312" class="s">Exemplo de blocos dirigidos em um perfil da parede.</text></svg>

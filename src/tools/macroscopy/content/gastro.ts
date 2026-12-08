@@ -33,6 +33,8 @@ const biopsias: MacroProtocol = {
 - Descreva o que fugir do comum: fragmento de mucosa com pólipo, tecido esbranquiçado e firme, muco espesso.`,
     },
     {
+      image: '/macroscopy/gastro/biopsia-cassetes.svg',
+      caption: 'Exemplo do roteiro: fragmentos de antro e corpo vão para cassetes identificados separadamente, sem misturar frascos.',
       text: `## Cassetes
 - **No máximo três fragmentos por cassete**, entre esponjas; um frasco nunca se mistura com outro.
 - Sequência do laudo segue a da endoscopia: esôfago → junção → cárdia → corpo → antro → duodeno; e íleo terminal → ceco → ascendente → transverso → descendente → sigmoide → reto.
@@ -174,6 +176,8 @@ const esofagectomia: MacroProtocol = {
 - **Barrett**: mucosa salmão, granular, acima da junção; meça a extensão a partir da junção.`,
     },
     {
+      image: '/macroscopy/gastro/esofago-epicentro.svg',
+      caption: 'Localize a junção anatômica e registre a distância até o ponto médio da lesão.',
       text: `## Regra dos 2 cm (CAP/AJCC 8)
 - Tumor que envolve a junção com **centro até 2 cm dentro do estômago** → estadia como **esôfago**.
 - Centro **além de 2 cm** no estômago, ou tumor de cárdia sem envolver a junção → estadia como **estômago**.
@@ -230,6 +234,8 @@ const gastrectomia: MacroProtocol = {
 - Tumor na cárdia envolvendo a junção: aplique a **regra dos 2 cm** (centro até 2 cm no estômago → protocolo de esôfago).`,
     },
     {
+      image: '/macroscopy/gastro/estomago-cortes-tumor.svg',
+      caption: 'Exemplo de amostragem da maior profundidade e da transição com a mucosa adjacente.',
       text: `## Cortes do tumor
 - Fatias transversais do tumor após fixação; fotografe a maior profundidade.
 - Cassetes: **centro do tumor**, **periferia com mucosa adjacente** (transição), **maior profundidade com a serosa pintada** e, se aplicável, com a **margem radial do omento**. Mínimo 3, de preferência 1 por centímetro de tumor.
@@ -310,6 +316,8 @@ const enterectomia: MacroProtocol = {
 - **Todos os linfonodos** do meso (meta 12 em hemicolectomia direita).`,
     },
     {
+      image: '/macroscopy/gastro/delgado-crohn-mapa.svg',
+      caption: 'Mapa esquemático para orientar a amostragem de transições, estenose e trajeto fistuloso.',
       text: `## Doença de Crohn e outras não tumorais
 - Descreva cada segmento: extensão do acometimento, **lesões salteadas**, úlceras lineares/serpiginosas, **pedra de calçamento**, fissuras, **fístulas** (sondar), estenoses (perímetro e comprimento), espessamento, gordura envolvente, aderências, anastomose prévia.
 - Cassetes: **margens proximal e distal longitudinais** (o cirurgião quer saber se estão livres de doença ativa), lesões representativas, fístulas e estenoses, **transições normal–doente**, e cortes sequenciais **a cada 10 cm** em peças longas; apêndice se houver (ponta bissecada, meio, base); um cassete com vários linfonodos (dissecção completa só se houver displasia ou tumor).
@@ -448,6 +456,8 @@ const reto: MacroProtocol = {
 - Reavalie o mesorreto nas fatias (regularidade da margem radial) e meça, em cada fatia, a **menor distância entre tumor (ou depósito/linfonodo) e a tinta**.`,
     },
     {
+      image: '/macroscopy/gastro/reto-distancia-radial.svg',
+      caption: 'Em um corte de reto baixo, encontre a menor distância entre o tumor e a tinta da margem radial.',
       text: `## Cortes
 - Tumor: **5 ou mais cassetes**, com a maior profundidade, a **menor distância à margem radial** (em especial a **anterior** nos tumores baixos), veias suspeitas, envolvimento da serosa acima da reflexão, transição com mucosa, e um bloco para IHQ/molecular.
 - Pós-neoadjuvância (a maioria dos retos): tumor pouco ou não visível → **5 cassetes do leito/úlcera/cicatriz**; se negativos, **todo o leito** em níveis antes de chamar resposta completa.
@@ -518,6 +528,8 @@ const anus: MacroProtocol = {
 - Trajeto fistuloso: meça, sonde, corte transversal em vários níveis; inclusão total.`,
     },
     {
+      image: '/macroscopy/gastro/anal-resseccao-local.svg',
+      caption: 'Mapa esquemático de uma ressecção local orientada, com margens pintadas e sequência dos cortes.',
       text: `## Lesão anal (condiloma, tumor, ressecção local)
 - Oriente pela marcação do cirurgião; **pinte as margens** (cores diferentes por lado se houver orientação); fotografe.
 - Três dimensões da lesão e distâncias às margens; **cortes seriados perpendiculares** de 2 a 3 mm, inclusão total mapeada.
@@ -548,6 +560,8 @@ const colecistectomia: MacroProtocol = {
 - Fixe por algumas horas antes de cortar se vier a fresco.`,
     },
     {
+      image: '/macroscopy/gastro/vesicula-faces-margem.svg',
+      caption: 'Identifique separadamente o leito hepático, a face peritoneal e a margem do ducto cístico.',
       text: `## Lesão suspeita (espessamento, massa, pólipo séssil > 1 cm, vesícula em porcelana)
 - Antes de abrir: pinte o **leito hepático** e a serosa sobre a lesão; margem do ducto cístico en face à parte.
 - Meça a lesão (três dimensões), localização (fundo, corpo, colo, face hepática ou peritoneal — muda o T), profundidade, distância ao leito hepático e ao cístico.

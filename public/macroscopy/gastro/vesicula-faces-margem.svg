@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350" role="img"><title>Vesícula: faces e margem cística</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#263951"/></marker><style>.h{font:700 26px system-ui;fill:#142639}.l{font:650 19px system-ui;fill:#142639}.s{font:500 17px system-ui;fill:#34516a}.a{fill:none;stroke:#263951;stroke-width:2;marker-end:url(#a)}.d{fill:none;stroke:#166b73;stroke-width:3;stroke-dasharray:8 5}.p{fill:#fffdfa;stroke:#d6dcd9;stroke-width:2}</style></defs><rect width="600" height="350" rx="16" fill="#f8f6f0"/><text x="22" y="40" class="h">Vesícula: faces e margem cística</text><rect x="20" y="64" width="560" height="230" rx="12" class="p"/>
+<path d="M89 231Q81 174 146 143Q198 120 282 159Q331 170 390 137L477 126L480 157L402 169Q375 173 354 203Q286 288 183 267Q113 264 89 231Z" fill="#a4c9a2" stroke="#457064" stroke-width="3"/>
+<path d="M89 231Q81 174 146 143Q198 120 282 159Q331 170 390 137" fill="none" stroke="#285773" stroke-width="7"/>
+<path d="M477 126l3 31" stroke="#875077" stroke-width="9"/>
+<path d="M193 219Q208 202 229 206Q251 210 252 229Q230 246 201 242Z" fill="#d38c6a" stroke="#9a5d4a" stroke-width="2"/>
+<text x="37" y="101" class="l">Leito hepático</text><path d="M160 105l12 30" class="a"/>
+<text x="393" y="97" class="l">Margem cística</text><path d="M483 103l-4 22" class="a"/>
+<text x="369" y="252" class="l">Face peritoneal</text><path d="M366 240l-72 9" class="a"/>
+<text x="24" y="317" class="s">Localize a lesão em relação às duas faces.</text><text x="24" y="340" class="s">A margem do ducto cístico é identificada à parte.</text></svg>

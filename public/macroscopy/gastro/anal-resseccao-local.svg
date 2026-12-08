@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 342" role="img"><title>Ressecção anal local: mapa de cortes</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#263951"/></marker><style>.h{font:700 26px system-ui;fill:#142639}.l{font:650 19px system-ui;fill:#142639}.s{font:500 17px system-ui;fill:#34516a}.a{fill:none;stroke:#263951;stroke-width:2;marker-end:url(#a)}.d{fill:none;stroke:#166b73;stroke-width:3;stroke-dasharray:8 5}.p{fill:#fffdfa;stroke:#d6dcd9;stroke-width:2}</style></defs><rect width="600" height="342" rx="16" fill="#f8f6f0"/><text x="22" y="40" class="h">Ressecção anal local: mapa de cortes</text><rect x="20" y="64" width="560" height="229" rx="12" class="p"/><path d="M151 105Q298 83 443 109L449 239Q306 260 150 233Z" fill="#f3baaa" stroke="#9a5c57" stroke-width="3"/>
+<path d="M151 105Q298 83 443 109" stroke="#246c91" stroke-width="8" fill="none"/><path d="M150 233Q306 260 449 239" stroke="#95663c" stroke-width="8" fill="none"/>
+<path d="M302 95Q285 65 273 81Q266 93 299 96Q333 65 342 83Q348 96 302 95" fill="none" stroke="#313756" stroke-width="3"/>
+<path d="M181 117v113 M230 110v130 M279 107v141 M328 107v143 M377 109v139 M426 117v118" class="d"/>
+<ellipse cx="303" cy="174" rx="51" ry="34" fill="#c76e81" stroke="#87374c" stroke-width="3"/>
+<text x="274" y="181" class="l">Lesão</text>
+<text x="33" y="124" class="s">Fio de</text><text x="33" y="145" class="s">orientação</text><path d="M124 133L270 88" class="a"/>
+<text x="455" y="106" class="s">Margens</text><text x="455" y="127" class="s">pintadas</text><path d="M503 134L440 116M502 140L445 234" class="a"/>
+<text x="155" y="278" class="s">1</text><text x="200" y="278" class="s">2</text><text x="250" y="278" class="s">3</text><text x="298" y="278" class="s">4</text><text x="349" y="278" class="s">5</text><text x="394" y="278" class="s">6</text><text x="435" y="278" class="s">7</text>
+<text x="22" y="322" class="s">Vista da mucosa: cortes seriados perpendiculares à superfície.</text></svg>

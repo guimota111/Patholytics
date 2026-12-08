@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 325" role="img"><title>Reto: menor distância à margem radial</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#263951"/></marker><style>.h{font:700 26px system-ui;fill:#142639}.l{font:650 19px system-ui;fill:#142639}.s{font:500 17px system-ui;fill:#34516a}.a{fill:none;stroke:#263951;stroke-width:2;marker-end:url(#a)}.d{fill:none;stroke:#166b73;stroke-width:3;stroke-dasharray:8 5}.p{fill:#fffdfa;stroke:#d6dcd9;stroke-width:2}</style></defs><rect width="600" height="325" rx="16" fill="#f8f6f0"/><text x="22" y="40" class="h">Reto: menor distância à margem radial</text><rect x="20" y="64" width="560" height="220" rx="12" class="p"/>
+<ellipse cx="285" cy="173" rx="151" ry="87" fill="#f6d38a" stroke="#25384d" stroke-width="6"/>
+<ellipse cx="264" cy="178" rx="71" ry="43" fill="#da8f8c" stroke="#984d5b" stroke-width="3"/><ellipse cx="250" cy="176" rx="35" ry="20" fill="#fff6e9"/>
+<path d="M288 155Q324 135 345 162Q377 159 387 178Q376 195 343 191Q328 204 301 183Z" fill="#af5971" stroke="#7c3651" stroke-width="3"/>
+<path d="M392 178H432M393 171v14M431 171v14" fill="none" stroke="#263951" stroke-width="2"/>
+<text x="50" y="109" class="l">Tinta</text><path d="M107 106l89 4" class="a"/>
+<text x="42" y="248" class="l">Tumor</text><path d="M108 244L301 183" class="a"/>
+<text x="431" y="207" class="s">Menor</text><text x="431" y="228" class="s">distância</text><path d="M448 195l-26-13" class="a"/>
+<text x="23" y="307" class="s">Corte esquemático de reto abaixo da reflexão peritoneal.</text></svg>

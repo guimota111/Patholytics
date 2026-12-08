@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 314" role="img"><title>Junção gastroesofágica: epicentro</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#263951"/></marker><style>.h{font:700 26px system-ui;fill:#142639}.l{font:650 19px system-ui;fill:#142639}.s{font:500 17px system-ui;fill:#34516a}.a{fill:none;stroke:#263951;stroke-width:2;marker-end:url(#a)}.d{fill:none;stroke:#166b73;stroke-width:3;stroke-dasharray:8 5}.p{fill:#fffdfa;stroke:#d6dcd9;stroke-width:2}</style></defs><rect width="600" height="314" rx="16" fill="#f8f6f0"/><text x="22" y="40" class="h">Junção gastroesofágica: epicentro</text><rect x="20" y="62" width="560" height="215" rx="12" class="p"/>
+<text x="107" y="97" class="l">Esôfago</text><text x="404" y="97" class="l">Estômago</text>
+<path d="M63 130H291Q341 125 385 105Q480 86 540 126L540 204Q485 241 383 221Q345 202 291 192H63Z" fill="#f5b5a3" stroke="#984b50" stroke-width="3"/>
+<path d="M284 105V235" class="d"/>
+<ellipse cx="330" cy="167" rx="76" ry="24" fill="#bc6477" stroke="#84354f" stroke-width="2"/>
+<circle cx="330" cy="167" r="6" fill="#192b40"/>
+<path d="M284 208v22M330 173v57M284 225h46" fill="none" stroke="#263951" stroke-width="2"/>
+<text x="104" y="253" class="s">Junção anatômica</text><path d="M252 246l31-19" class="a"/>
+<text x="382" y="251" class="s">Ponto médio do tumor</text><path d="M373 243l-42-69" class="a"/>
+<text x="22" y="299" class="s">Registre a distância entre a junção e o ponto médio da lesão.</text></svg>
