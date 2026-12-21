@@ -1856,7 +1856,12 @@
       "form": "Mask — {{name}}",
       "target": "Apply to specimen",
       "apply": "Fill specimen",
-      "back": "Back"
+      "back": "Back",
+      "model3d": "3D model",
+      "hint3dTireoide": "Hover over a nodule",
+      "hint3dTireoideCard": "Drag to rotate, scroll to zoom. The lobes and isthmus follow the measurements entered, the anterior and posterior faces carry their inks, and each nodule sits in its region at the height the location gives (upper third, lower pole…).",
+      "hint3dMamaCard": "Drag to rotate, scroll to zoom. The specimen follows the measurements and inks entered; each finding sits where its distances to the margins put it, with a line to each margin in the ink colour (the closest in red). The side comes from the specimen name.",
+      "webgl": "This browser could not start WebGL; the template still works without the 3D model."
     },
     "export": {
       "title": "Export document",

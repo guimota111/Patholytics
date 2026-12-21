@@ -11,6 +11,7 @@ import { LINFO_TIPOS, LINFO_TOPOGRAFIAS, linfonodoComprometidos, setLinfonodoQtd
 import { MAMA_MARGENS_DIST, MAMA_MARGENS_TINTA, MAMA_TIPOS, defaultMamaAchado, mamaAchadoNome, mamaDescPadrao, mamaPares, sanitizeMamaDistEntre, syncMamaDesc, type MamaData, type MamaTipoKey } from '../masks/mama'
 import { defaultNodulo, sanitizeTireoideNodulos, tireoideRegioesAtivas, type TireoideData, type TireoideRegiao } from '../masks/tireoide'
 import type { Cassete, Peca } from '../types'
+import { MaskModel3D } from '../model3d/MaskModel3D'
 import { smallInput, smallSelect } from './inputs'
 
 export interface MaskResult {
@@ -94,6 +95,9 @@ export function MaskModal({ pecas, target, onTarget, onClose, onApply }: MaskMod
         {mask.kind === 'mama' && <MamaForm data={mask.data} onChange={(data) => setMask({ kind: 'mama', data })} />}
         {mask.kind === 'fragmentos' && <FragmentosForm data={mask.data} onChange={(data) => setMask({ kind: 'fragmentos', data })} />}
         {mask.kind === 'linfonodo' && <LinfonodoForm data={mask.data} onChange={(data) => setMask({ kind: 'linfonodo', data })} />}
+
+        {mask.kind === 'mama' && <MaskModel3D kind="mama" data={mask.data} nomePeca={pecas[target]?.nome ?? ''} />}
+        {mask.kind === 'tireoide' && <MaskModel3D kind="tireoide" data={mask.data} />}
 
         <div>
           <p className="mb-1.5 text-[0.6875rem] font-medium tracking-wider text-ink-faint uppercase">{t('frozen.export.preview')}</p>
