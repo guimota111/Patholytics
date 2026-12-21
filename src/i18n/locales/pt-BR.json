@@ -1856,7 +1856,12 @@
       "form": "Máscara — {{name}}",
       "target": "Aplicar na peça",
       "apply": "Preencher peça",
-      "back": "Voltar"
+      "back": "Voltar",
+      "model3d": "Modelo 3D",
+      "hint3dTireoide": "Passe o mouse sobre um nódulo",
+      "hint3dTireoideCard": "Arraste para girar, role para aproximar. Os lobos e o istmo seguem as medidas digitadas, a face anterior e a posterior levam a tinta de cada uma, e cada nódulo aparece na região e na altura da localização (terço superior, polo inferior…).",
+      "hint3dMamaCard": "Arraste para girar, role para aproximar. A peça segue as medidas e as tintas digitadas; cada achado fica na posição que as distâncias às margens indicam, com a linha até cada margem na cor da tinta (a mais próxima em vermelho). O lado vem do nome da peça.",
+      "webgl": "Este navegador não conseguiu iniciar o WebGL; a máscara continua funcionando sem o modelo 3D."
     },
     "export": {
       "title": "Exportar documento",
