@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Info } from 'lucide-react'
 import { StepCard } from '@/components/ui/didactic'
@@ -12,7 +11,7 @@ import { ObjectivePicker } from '@/tools/fov/components/ObjectivePicker'
 import { ReferenceFieldPicker } from '@/tools/fov/components/ReferenceFieldPicker'
 import { SettingPicker } from '@/tools/fov/components/SettingPicker'
 import { TumorGuide } from '@/tools/fov/components/TumorGuide'
-import { microscopeField, referenceField, type Goal, type Setting } from '@/tools/fov/flow'
+import { goalFitsSetting, microscopeField, referenceField, type Setting } from '@/tools/fov/flow'
 import { useMicroscope } from '@/tools/fov/useMicroscope'
 
 /**
@@ -22,9 +21,11 @@ import { useMicroscope } from '@/tools/fov/useMicroscope'
 export default function FieldConverterPage() {
   const { t } = useTranslation()
   const { config, update, reset, prefs, updatePrefs, hydrated } = useMicroscope()
-  const [goal, setGoal] = useState<Goal | null>(null)
 
   const setting = prefs.setting
+  // O objetivo fica salvo com as outras escolhas; só vale se existir no cenário atual.
+  const goal = goalFitsSetting(prefs.goal, setting) ? prefs.goal : null
+  const setGoal = (next: typeof prefs.goal) => updatePrefs({ goal: next })
   const field =
     setting === 'microscope'
       ? microscopeField(config, prefs.objective)
@@ -33,7 +34,6 @@ export default function FieldConverterPage() {
         : null
 
   const pickSetting = (next: Setting) => {
-    if (next !== setting) setGoal(null)
     updatePrefs({ setting: next })
   }
 
@@ -47,7 +47,7 @@ export default function FieldConverterPage() {
 
         {hydrated && (
           <div className="mt-8 space-y-6">
-            <StepCard number={1} title={t('fov.step1Title')} hint={t('fov.step1Hint')}>
+            <StepCard number={1} title={t('fov.step1Title')}>
               <SettingPicker value={setting} onChange={pickSetting} />
             </StepCard>
 
@@ -75,7 +75,7 @@ export default function FieldConverterPage() {
             )}
 
             {setting && (
-              <StepCard number={3} title={t('fov.step3Title')} hint={t(`fov.step3Hint.${setting}`)}>
+              <StepCard number={3} title={t('fov.step3Title')}>
                 <GoalPicker setting={setting} value={goal} onChange={setGoal} />
                 {goal && !field && <p className="text-sm text-danger">{t('fov.invalid')}</p>}
                 {goal && field && (

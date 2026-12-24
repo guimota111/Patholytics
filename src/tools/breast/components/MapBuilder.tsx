@@ -50,6 +50,13 @@ export function MapBuilder({ map, setMap, onReplace, onImportLocal, hasLocalMacr
 
   return (
     <div className="space-y-5">
+      {/* Quem fez a macro neste navegador tem o caminho mais provável em primeiro e em destaque. */}
+      {hasLocalMacro && (
+        <Button type="button" onClick={onImportLocal}>
+          <Download className="size-4" aria-hidden />
+          {t('breast.micro.importFromMacro')}
+        </Button>
+      )}
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div className="space-y-1.5">
           <label htmlFor="breast-map-code" className="block text-sm font-medium text-ink">
@@ -72,7 +79,7 @@ export function MapBuilder({ map, setMap, onReplace, onImportLocal, hasLocalMacr
                 status === 'error' ? 'border-danger' : 'border-line',
               )}
             />
-            <Button type="button" onClick={paste} disabled={!code.trim()}>
+            <Button type="button" variant={hasLocalMacro ? 'secondary' : 'primary'} onClick={paste} disabled={!code.trim()}>
               <ClipboardPaste className="size-4" aria-hidden />
               {t('breast.micro.import')}
             </Button>
@@ -81,14 +88,6 @@ export function MapBuilder({ map, setMap, onReplace, onImportLocal, hasLocalMacr
             {status === 'error' ? t('breast.micro.pasteError') : status === 'ok' ? t('breast.micro.pasteOk') : t('breast.micro.pasteHint')}
           </p>
         </div>
-        {hasLocalMacro && (
-          <div className="flex items-end">
-            <Button type="button" variant="secondary" onClick={onImportLocal}>
-              <Download className="size-4" aria-hidden />
-              {t('breast.micro.importFromMacro')}
-            </Button>
-          </div>
-        )}
       </div>
 
       <div className="rounded-md border border-line bg-surface px-4 py-3 text-sm">

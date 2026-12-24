@@ -57,7 +57,7 @@ export function TumorCard({ s, rank, open, onToggle, compared, onCompare, muted 
   const width = Math.round(share * 100)
 
   return (
-    <li className={cn('rounded-lg border bg-surface', open ? 'border-accent/50 shadow-card' : 'border-line', muted && 'opacity-90')}>
+    <li data-item={s.tumor.id} className={cn('rounded-lg border bg-surface', open ? 'border-accent/50 shadow-card' : 'border-line', muted && 'opacity-90')}>
       <div className="flex items-start gap-3 px-4 py-3">
         <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-elevated text-xs font-bold text-ink-muted">{rank}</span>
         <button type="button" onClick={onToggle} aria-expanded={open} className="min-w-0 flex-1 text-left">
@@ -65,17 +65,20 @@ export function TumorCard({ s, rank, open, onToggle, compared, onCompare, muted 
             {tm.name}
             <BehaviorTag behavior={tm.behavior} />
             {s.siteRole === 'metastase' && <span className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-[0.65rem] font-medium text-amber-700 uppercase dark:text-amber-300">{t('markers.metastasis')}</span>}
-            {s.siteFreq === 3 && <span className="ml-2 rounded-full bg-success/15 px-2 py-0.5 text-[0.65rem] font-medium text-success uppercase">{t('markers.common')}</span>}
-            {s.siteFreq === 1 && <span className="ml-2 rounded-full bg-elevated px-2 py-0.5 text-[0.65rem] font-medium text-ink-faint uppercase">{t('markers.rare')}</span>}
+            {s.via === 'sitio' && s.siteFreq === 3 && <span className="ml-2 rounded-full bg-success/15 px-2 py-0.5 text-[0.65rem] font-medium text-success uppercase">{t('markers.common')}</span>}
+            {s.via === 'sitio' && s.siteFreq === 1 && <span className="ml-2 rounded-full bg-elevated px-2 py-0.5 text-[0.65rem] font-medium text-ink-faint uppercase">{t('markers.rare')}</span>}
+            {s.via === 'vizinho' && <span className="ml-2 rounded-full bg-sky-500/15 px-2 py-0.5 text-[0.65rem] font-medium text-sky-700 uppercase dark:text-sky-300" title={t('markers.neighborSiteHint')}>{t('markers.neighborSite')}</span>}
+            {s.via === 'imuno' && <span className="ml-2 rounded-full bg-violet-500/15 px-2 py-0.5 text-[0.65rem] font-medium text-violet-700 uppercase dark:text-violet-300" title={t('markers.offSiteHint')}>{t('markers.offSite')}</span>}
           </p>
           {tm.aka && tm.aka.length > 0 && <p className="text-xs text-ink-faint">{tm.aka.slice(0, 3).join(' · ')}</p>}
           <p className="mt-1 text-sm text-ink-muted">{tm.summary}</p>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {counts.bate > 0 && <Pill cls={VERDICT_STYLE.bate}>{t('markers.nFit', { n: counts.bate })}</Pill>}
-            {counts.excecao + counts.padrao > 0 && <Pill cls={VERDICT_STYLE.excecao}>{t('markers.nException', { n: counts.excecao + counts.padrao })}</Pill>}
             {counts['nao-bate'] > 0 && <Pill cls={VERDICT_STYLE['nao-bate']}>{t('markers.nMisfit', { n: counts['nao-bate'] })}</Pill>}
-            {counts.compativel > 0 && <Pill cls={VERDICT_STYLE.compativel}>{t('markers.nVariable', { n: counts.compativel })}</Pill>}
-            {counts['sem-dados'] > 0 && <Pill cls={VERDICT_STYLE['sem-dados']}>{t('markers.nNoData', { n: counts['sem-dados'] })}</Pill>}
+            {/* Os selos secundários só no cartão aberto, para a lista fechada ficar legível. */}
+            {open && counts.excecao + counts.padrao > 0 && <Pill cls={VERDICT_STYLE.excecao}>{t('markers.nException', { n: counts.excecao + counts.padrao })}</Pill>}
+            {open && counts.compativel > 0 && <Pill cls={VERDICT_STYLE.compativel}>{t('markers.nVariable', { n: counts.compativel })}</Pill>}
+            {open && counts['sem-dados'] > 0 && <Pill cls={VERDICT_STYLE['sem-dados']}>{t('markers.nNoData', { n: counts['sem-dados'] })}</Pill>}
             {(s.morphHits.length > 0 || s.morphMisses.length > 0) && (
               <Pill cls={s.morphMisses.length === 0 ? VERDICT_STYLE.bate : s.morphHits.length === 0 ? VERDICT_STYLE['nao-bate'] : VERDICT_STYLE.compativel}>
                 {t('markers.morphScore', { hit: s.morphHits.length, total: s.morphHits.length + s.morphMisses.length })}
@@ -89,7 +92,7 @@ export function TumorCard({ s, rank, open, onToggle, compared, onCompare, muted 
               <div className={cn('h-full rounded-full', width >= 10 ? 'bg-accent' : 'bg-ink-faint/40')} style={{ width: `${Math.max(width, 1)}%` }} />
             </div>
             <span className="shrink-0 text-[0.65rem] font-medium text-ink-faint tabular-nums">
-              {width >= 1 ? `${width}%` : '< 1%'}
+              {width >= 1 ? `${width}%` : '< 1%'} {t('markers.vsTop')}
             </span>
           </div>
         </button>

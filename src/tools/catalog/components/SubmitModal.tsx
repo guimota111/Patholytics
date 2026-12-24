@@ -38,6 +38,16 @@ export function SubmitModal({ catalog, entry, onClose }: SubmitModalProps) {
   }
 
   const valid = Boolean(file && subject.trim() && publish && user)
+  // Diz por que o botão de enviar está desligado, em vez de deixá-lo cinza sem explicação.
+  const blockReason = !user
+    ? t('catalog.submit.needLogin')
+    : !file
+      ? t('catalog.submit.needPhoto')
+      : !subject.trim()
+        ? t('catalog.submit.needSubject')
+        : !publish
+          ? t('catalog.submit.needConsent')
+          : null
 
   const send = async (event: FormEvent) => {
     event.preventDefault()
@@ -138,6 +148,7 @@ export function SubmitModal({ catalog, entry, onClose }: SubmitModalProps) {
         <TextField label={t('catalog.submit.credit')} value={credit} onChange={setCredit} hint={t('catalog.submit.creditHint')} />
         <Toggle checked={publish} onChange={setPublish} label={t('catalog.submit.consent')} />
 
+        {blockReason && <p className="text-xs text-ink-muted">{blockReason}</p>}
         {error && <p className="text-sm text-danger">{error}</p>}
       </form>
     </Modal>

@@ -59,7 +59,7 @@ export function FieldsToArea({ field }: FieldsToAreaProps) {
           </p>
           <p className="mt-1 text-xs leading-relaxed text-ink-faint">{t('fov.ftaSquare', { side: fmt(Math.sqrt(area), 2, lang) })}</p>
           <div className="mt-4">
-            <Button type="button" size="sm" variant="secondary" onClick={() => void copy()}>
+            <Button type="button" onClick={() => void copy()}>
               {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
               {copied ? t('fov.copied') : t('fov.copy')}
             </Button>

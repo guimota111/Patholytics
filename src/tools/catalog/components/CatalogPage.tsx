@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowUpRight, Camera, Info, Search, X, ZoomIn } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
+import { CATALOG_TABS, SectionTabs } from '@/components/ui/SectionTabs'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { ReportButton } from '@/components/feedback/ReportButton'
@@ -45,6 +46,7 @@ function CatalogIndex({ catalog }: { catalog: Catalog }) {
 
   return (
     <div className="shell py-10">
+      <SectionTabs tabs={CATALOG_TABS} labelKey="tools.catalogs.name" />
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-start gap-4">
           <span
@@ -58,7 +60,7 @@ function CatalogIndex({ catalog }: { catalog: Catalog }) {
             <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-muted">{t(`catalog.${catalog.id}.subtitle`)}</p>
           </div>
         </div>
-        <Button type="button" onClick={() => setSubmitting(true)}>
+        <Button type="button" variant="secondary" onClick={() => setSubmitting(true)}>
           <Camera className="size-4" aria-hidden />
           {t('catalog.submitButton')}
         </Button>
@@ -85,7 +87,7 @@ function CatalogIndex({ catalog }: { catalog: Catalog }) {
               const facets = catalog[kind]
               if (facets.length === 0) return null
               return (
-                <TopicGroup key={kind} label={t(`catalog.facets.${kind}`)} selected={facets.filter((f) => selected.has(f.id)).map((f) => f.label)}>
+                <TopicGroup key={kind} label={t(`catalog.facets.${kind}`)} defaultOpen selected={facets.filter((f) => selected.has(f.id)).map((f) => f.label)}>
                   <div className="flex flex-wrap gap-1.5">
                     {facets.map((facet) => {
                       const active = selected.has(facet.id)
@@ -130,9 +132,19 @@ function CatalogIndex({ catalog }: { catalog: Catalog }) {
           </div>
 
           {catalog.entries.length === 0 ? (
-            <Empty title={t('catalog.emptyTitle')} body={t(`catalog.${catalog.id}.emptyBody`)} />
+            <Empty title={t('catalog.emptyTitle')} body={t(`catalog.${catalog.id}.emptyBody`)}>
+              <Button type="button" variant="secondary" onClick={() => setSubmitting(true)}>
+                <Camera className="size-4" aria-hidden />
+                {t('catalog.submitButton')}
+              </Button>
+            </Empty>
           ) : results.length === 0 ? (
-            <Empty title={t('catalog.noMatchTitle')} body={t('catalog.noMatchBody')} />
+            <Empty title={t('catalog.noMatchTitle')} body={t('catalog.noMatchBody')}>
+              <Button type="button" variant="secondary" onClick={clear}>
+                <X className="size-4" aria-hidden />
+                {t('catalog.clearFilters')}
+              </Button>
+            </Empty>
           ) : (
             <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {results.map((entry) => (
@@ -254,7 +266,7 @@ function CatalogEntryView({ catalog, entry }: { catalog: Catalog; entry: Catalog
                       title={t('lightbox.open')}
                     >
                       <img src={photo.src} alt={photo.caption ?? entry.name} className="aspect-[4/3] w-full object-cover" loading="lazy" />
-                      <span className="absolute right-2 bottom-2 flex size-7 items-center justify-center rounded-md bg-black/55 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <span className="absolute right-2 bottom-2 flex size-7 items-center justify-center rounded-md bg-black/55 text-white transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
                         <ZoomIn className="size-4" aria-hidden />
                       </span>
                     </button>
@@ -309,11 +321,12 @@ function CatalogEntryView({ catalog, entry }: { catalog: Catalog; entry: Catalog
 
 /* ---------------------------------------------------------------- comuns */
 
-function Empty({ title, body }: { title: string; body: string }) {
+function Empty({ title, body, children }: { title: string; body: string; children?: React.ReactNode }) {
   return (
     <div className="mt-4 rounded-lg border border-dashed border-line bg-surface px-6 py-14 text-center">
       <p className="text-sm font-semibold text-ink">{title}</p>
       <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-ink-muted">{body}</p>
+      {children && <div className="mt-5 flex justify-center">{children}</div>}
     </div>
   )
 }

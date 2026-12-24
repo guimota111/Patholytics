@@ -18,7 +18,9 @@
 import {
   AGE_BANDS,
   bandOf,
+  findCellFamily,
   findMarker,
+  neighborsOf,
   pctMid,
   type AgeBand,
   type Band,
@@ -27,6 +29,7 @@ import {
   type Sex,
   type SiteRole,
   type Tumor,
+  type TumorSite,
 } from './types'
 
 export type Result = 'pos' | 'neg'
@@ -39,6 +42,24 @@ export interface MarkerInput {
 
 export interface Choice {
   site: string | null
+  /**
+   * O patologista marcou "sítio incerto / primário desconhecido": só a UI usa,
+   * para explicar que a lista passa a ser do corpo inteiro (site fica null).
+   */
+  siteUnknown: boolean
+  /**
+   * "Pode ser metástase" (nódulos múltiplos, neoplasia prévia conhecida):
+   * tira a penalidade de metástase e deixa tumores de outros sítios com
+   * capacidade metastática entrar no "considere também" com corte mais frouxo.
+   */
+  metastasis: boolean
+  /**
+   * Famílias de tipo celular (nível 1: "epitelioide", "pequenas redondas e
+   * azuis"…). É a escolha principal da morfologia: larga o bastante para dois
+   * patologistas concordarem.
+   */
+  cellFamilies: Set<string>
+  /** Tipos celulares exatos (nível 2, refino opcional dentro das famílias). */
   cells: Set<string>
   architecture: Set<string>
   features: Set<string>
@@ -50,6 +71,9 @@ export interface Choice {
 
 export const emptyChoice = (): Choice => ({
   site: null,
+  siteUnknown: false,
+  metastasis: false,
+  cellFamilies: new Set(),
   cells: new Set(),
   architecture: new Set(),
   features: new Set(),
@@ -71,6 +95,8 @@ export const emptyChoice = (): Choice => ({
  *   esperado (ex.: β-catenina só membranosa quando o tumor a tem nuclear);
  * - sem-dados: o conteúdo não tem esse marcador para esse tumor.
  */
+export type SiteVia = 'sitio' | 'vizinho' | 'imuno'
+
 export type Verdict = 'bate' | 'compativel' | 'excecao' | 'nao-bate' | 'padrao' | 'sem-dados'
 
 export interface MarkerVerdict {
@@ -90,6 +116,13 @@ export interface Suggestion {
   /** Como o tumor aparece no sítio escolhido; null quando não ocorre lá. */
   siteRole: SiteRole | null
   siteFreq: 1 | 2 | 3 | null
+  /**
+   * Por onde o tumor entrou na lista principal: ocorre no sítio ('sitio'),
+   * ocorre num sítio vizinho ('vizinho'), ou está fora do sítio mas a imuno
+   * o sustenta melhor do que qualquer tumor do sítio ('imuno'). null quando
+   * não há sítio escolhido ou quando ele só aparece no "considere também".
+   */
+  via: SiteVia | null
   morphHits: string[]
   /** Subconjunto de morphHits: caras que o tumor só tem como variante (posição ≥ 2 na lista). */
   morphVariants: string[]
@@ -118,7 +151,23 @@ const PRIOR_BY_FREQ: Record<1 | 2 | 3, number> = { 3: 1.2, 2: 0.4, 1: -0.4 }
  */
 const CELL_HIT_BY_POSITION = [1.2, 0.9, 0.4]
 const CELL_VARIANT_FROM = 2
+/**
+ * Errar a família é informação (o tumor não tem aquela cara em nenhuma
+ * variante); errar o tipo exato é quase ruído entre observadores — por isso
+ * o refino ganha menos quando bate e quase não perde quando não bate.
+ */
+const FAMILY_MISS = 0.8
+const CELL_REFINE_HIT = [0.6, 0.45, 0.2]
+const CELL_REFINE_MISS = 0.3
 const METASTASIS_PENALTY = 0.6
+/** Tumor que só ocorre num sítio vizinho entra como "raro aqui". */
+const NEIGHBOR_PRIOR = PRIOR_BY_FREQ[1]
+/**
+ * Um tumor fora do sítio sobe para a lista principal quando a soma dos seus
+ * marcadores supera a do melhor tumor do sítio por esta margem (em ln; com o
+ * peso 1,5 dá uma razão de verossimilhança de cerca de 2 para 1).
+ */
+const PROMOTION_MARGIN = 0.5
 const MARKER_WEIGHT = 1.5
 const LN_HALF = Math.log(0.5)
 
@@ -157,17 +206,37 @@ export function judgeMarker(tumor: Tumor, id: string, input: MarkerInput): Marke
   return { marker: id, input, entry, verdict, pct, band, ll: Math.log(1 - p) }
 }
 
+const byFreqThenPrimary = (a: TumorSite, b: TumorSite) => b.freq - a.freq || (a.role === 'primario' ? -1 : 1)
+
 export function scoreTumor(tumor: Tumor, choice: Choice): Suggestion {
-  // Sítio: prior pela frequência; metástase vale menos que primário.
+  // Sítio: prior pela frequência; metástase vale menos que primário, a não
+  // ser que o patologista tenha dito que pode ser metástase. Se o tumor não
+  // ocorre no sítio, mas ocorre num vizinho anatômico (adrenal para "rim",
+  // peritônio para "ovário"), entra com o prior de "raro aqui".
   let score = 0
   let siteRole: SiteRole | null = null
   let siteFreq: 1 | 2 | 3 | null = null
+  let via: SiteVia | null = null
   if (choice.site) {
-    const at = tumor.sites.filter((s) => s.site === choice.site).sort((a, b) => b.freq - a.freq || (a.role === 'primario' ? -1 : 1))[0]
+    const penalty = choice.metastasis ? 0 : METASTASIS_PENALTY
+    const pick = (site: string) => tumor.sites.filter((s) => s.site === site).sort(byFreqThenPrimary)[0]
+    const at = pick(choice.site)
     if (at) {
       siteRole = at.role
       siteFreq = at.freq
-      score += PRIOR_BY_FREQ[at.freq] - (at.role === 'metastase' ? METASTASIS_PENALTY : 0)
+      via = 'sitio'
+      score += PRIOR_BY_FREQ[at.freq] - (at.role === 'metastase' ? penalty : 0)
+    } else {
+      const near = neighborsOf(choice.site)
+        .map(pick)
+        .filter((s): s is TumorSite => Boolean(s))
+        .sort(byFreqThenPrimary)[0]
+      if (near) {
+        siteRole = near.role
+        siteFreq = near.freq
+        via = 'vizinho'
+        score += NEIGHBOR_PRIOR - (near.role === 'metastase' ? penalty : 0)
+      }
     }
   } else {
     const best = Math.max(...tumor.sites.map((s) => s.freq)) as 1 | 2 | 3
@@ -182,6 +251,22 @@ export function scoreTumor(tumor: Tumor, choice: Choice): Suggestion {
   const morphHits: string[] = []
   const morphVariants: string[] = []
   const morphMisses: string[] = []
+
+  // Famílias de tipo celular: a família bate pelo melhor membro que o tumor
+  // tem, com o mesmo ganho por posição dos tipos exatos.
+  for (const fid of choice.cellFamilies) {
+    const members = findCellFamily(fid)?.members ?? []
+    const positions = members.map((m) => tumor.cells?.indexOf(m) ?? -1).filter((at) => at >= 0)
+    if (positions.length > 0) {
+      const at = Math.min(...positions)
+      morphHits.push(fid)
+      score += CELL_HIT_BY_POSITION[Math.min(at, CELL_HIT_BY_POSITION.length - 1)]
+      if (at >= CELL_VARIANT_FROM) morphVariants.push(fid)
+    } else {
+      morphMisses.push(fid)
+      score -= FAMILY_MISS
+    }
+  }
   const check = (chosen: Set<string>, have: string[] | undefined, hit: number | number[], miss: number) => {
     for (const id of chosen) {
       const at = have?.indexOf(id) ?? -1
@@ -199,7 +284,7 @@ export function scoreTumor(tumor: Tumor, choice: Choice): Suggestion {
       }
     }
   }
-  check(choice.cells, tumor.cells, CELL_HIT_BY_POSITION, 1.0)
+  check(choice.cells, tumor.cells, CELL_REFINE_HIT, CELL_REFINE_MISS)
   check(choice.architecture, tumor.architecture, 0.8, 0.4)
   check(choice.features, tumor.features, 0.8, 0.5)
 
@@ -224,21 +309,36 @@ export function scoreTumor(tumor: Tumor, choice: Choice): Suggestion {
   }
   score += MARKER_WEIGHT * markerScore
 
-  return { tumor, score, siteRole, siteFreq, morphHits, morphVariants, morphMisses, ageHit, sexMismatch, markers, markerScore, covered }
+  return { tumor, score, siteRole, siteFreq, via, morphHits, morphVariants, morphMisses, ageHit, sexMismatch, markers, markerScore, covered }
 }
 
-const hasEvidence = (c: Choice) => c.cells.size + c.architecture.size + c.features.size + c.markers.size > 0
+const hasEvidence = (c: Choice) => c.cellFamilies.size + c.cells.size + c.architecture.size + c.features.size + c.markers.size > 0
+
+export interface Suggestions {
+  primary: Suggestion[]
+  secondary: Suggestion[]
+  /**
+   * Marcadores informados que nenhum tumor do sítio explica (todo tumor do
+   * sítio com dado para ele dá "não bate"). Sinal para olhar outros sítios ou
+   * pensar em metástase.
+   */
+  unexplained: string[]
+}
+
+const canMetastasize = (t: Tumor) => t.behavior !== 'benigno' && t.sites.some((s) => s.role === 'metastase')
 
 /**
- * Lista ordenada. Com sítio escolhido, os tumores que ocorrem lá formam a
- * lista principal; os de outros sítios só entram no "considere também"
- * quando a morfologia ou a imuno os sustenta (pontuação de evidência
- * positiva), para lembrar de metástases e de tumores fora do lugar.
+ * Lista ordenada. Com sítio escolhido, os tumores que ocorrem lá (ou num
+ * vizinho anatômico) formam a lista principal; os de outros sítios entram no
+ * "considere também" quando a morfologia ou a imuno os sustenta, e sobem para
+ * a principal quando a imuno os sustenta melhor do que qualquer tumor do
+ * sítio — para que a massa "renal" que é adrenal, ou a metástase que ninguém
+ * esperava, não fique escondida.
  */
-export function suggest(tumors: Tumor[], choice: Choice): { primary: Suggestion[]; secondary: Suggestion[] } {
+export function suggest(tumors: Tumor[], choice: Choice): Suggestions {
   const q = normalize(choice.query.trim())
   const primary: Suggestion[] = []
-  const secondary: Suggestion[] = []
+  let secondary: Suggestion[] = []
   const evidence = hasEvidence(choice)
 
   for (const tumor of tumors) {
@@ -260,19 +360,44 @@ export function suggest(tumors: Tumor[], choice: Choice): { primary: Suggestion[
       primary.push(s)
     } else if (evidence) {
       // Só morfologia: precisa bater em tudo. Com imuno: a soma dos marcadores
-      // tem de estar acima do "não sei" (ln 0,5 por marcador) com folga.
+      // tem de estar acima do "não sei" (ln 0,5 por marcador) com folga — ou
+      // sem folga, quando o patologista disse que pode ser metástase e o
+      // tumor é um que metastatiza.
+      const margin = choice.metastasis && canMetastasize(s.tumor) ? 0 : 0.5
       const fits =
         s.markers.length === 0
           ? s.morphHits.length > 0 && s.morphMisses.length === 0
-          : s.covered > 0 && s.markerScore > LN_HALF * s.markers.length + 0.5 && s.morphMisses.length <= s.morphHits.length
+          : s.covered > 0 && s.markerScore > LN_HALF * s.markers.length + margin && s.morphMisses.length <= s.morphHits.length
       if (fits) secondary.push(s)
+    }
+  }
+
+  // Promoção por imuno: quem está fora do sítio mas explica os marcadores
+  // melhor do que o melhor tumor do sítio sobe para a lista principal.
+  if (!q && choice.site && choice.markers.size > 0 && secondary.length > 0) {
+    const bestOnSite = primary.length ? Math.max(...primary.map((s) => s.markerScore)) : -Infinity
+    const promoted = new Set(secondary.filter((s) => s.covered > 0 && s.markerScore > bestOnSite + PROMOTION_MARGIN))
+    for (const s of promoted) {
+      s.via = 'imuno'
+      primary.push(s)
+    }
+    if (promoted.size) secondary = secondary.filter((s) => !promoted.has(s))
+  }
+
+  // Marcadores que nenhum tumor do sítio explica.
+  const unexplained: string[] = []
+  if (!q && choice.site) {
+    const onSite = primary.filter((s) => s.via === 'sitio')
+    for (const id of choice.markers.keys()) {
+      const verdicts = onSite.map((s) => s.markers.find((m) => m.marker === id)?.verdict).filter((v): v is Verdict => Boolean(v) && v !== 'sem-dados')
+      if (verdicts.length > 0 && verdicts.every((v) => v === 'nao-bate')) unexplained.push(id)
     }
   }
 
   const byScore = (a: Suggestion, b: Suggestion) => b.score - a.score || (b.siteFreq ?? 0) - (a.siteFreq ?? 0) || a.tumor.name.localeCompare(b.tumor.name, 'pt-BR')
   primary.sort(byScore)
   secondary.sort(byScore)
-  return { primary, secondary: secondary.slice(0, 12) }
+  return { primary, secondary: secondary.slice(0, choice.metastasis ? 20 : 12), unexplained }
 }
 
 /* ---- Próximos marcadores ------------------------------------------------------ */

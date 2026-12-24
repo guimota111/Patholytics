@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
 import { SHOW_STAGE_GROUP } from '../config'
 import type { CalculatorResult } from '../types'
+import { recordAction } from '@/lib/usage'
 
 interface ResultPanelProps {
   result: CalculatorResult
@@ -16,15 +17,30 @@ export function ResultPanel({ result, onReset }: ResultPanelProps) {
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const report = result.report ?? ''
+  const shortcut = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ Enter' : 'Ctrl Enter'
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current)
+  }, [])
+
+  // Ctrl/⌘ + Enter copia o laudo de qualquer ponto do formulário.
+  const copyRef = useRef<() => void>(() => {})
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+        event.preventDefault()
+        copyRef.current()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
   }, [])
 
   const handleCopy = async () => {
     if (!report) return
     try {
       await navigator.clipboard.writeText(report)
+      recordAction('copy')
     } catch {
       // Contextos sem permissao de clipboard (http, iframe) caem aqui.
       return
@@ -33,6 +49,7 @@ export function ResultPanel({ result, onReset }: ResultPanelProps) {
     if (timer.current) clearTimeout(timer.current)
     timer.current = setTimeout(() => setCopied(false), 1600)
   }
+  copyRef.current = () => void handleCopy()
 
   return (
     <div className="rounded-lg border border-line bg-elevated shadow-card">
@@ -83,7 +100,7 @@ export function ResultPanel({ result, onReset }: ResultPanelProps) {
         <div className="space-y-1.5">
           <label
             htmlFor="stager-report"
-            className="block text-xs tracking-wider text-ink-faint uppercase"
+            className="block text-xs font-medium text-ink-muted"
           >
             {t('stager.reportLabel')}
           </label>
@@ -98,7 +115,7 @@ export function ResultPanel({ result, onReset }: ResultPanelProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" onClick={() => void handleCopy()} disabled={!report}>
+          <Button type="button" onClick={() => void handleCopy()} disabled={!report} title={t('stager.copyShortcut', { keys: shortcut })}>
             {copied ? (
               <Check className="size-4" aria-hidden />
             ) : (
@@ -112,6 +129,20 @@ export function ResultPanel({ result, onReset }: ResultPanelProps) {
           </Button>
         </div>
       </div>
+
+      {/* No celular o painel fica depois do formulário: esta barra mantém o
+          resultado e o Copiar sempre à vista enquanto a pessoa preenche. */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-elevated px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] lg:hidden">
+        <span className="tabular min-w-0 flex-1 truncate text-sm font-medium text-accent-ink">
+          {result.tnm?.filter((b) => b.v).map((b) => b.v).join(' ') || t('stager.reportPlaceholderShort')}
+        </span>
+        <Button type="button" onClick={() => void handleCopy()} disabled={!report}>
+          {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+          {copied ? t('stager.copied') : t('stager.copy')}
+        </Button>
+      </div>
+      {/* Espaço para a barra fixa não cobrir o rodapé da página. */}
+      <div className="h-16 lg:hidden" aria-hidden />
     </div>
   )
 }

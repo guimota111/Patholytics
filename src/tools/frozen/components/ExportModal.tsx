@@ -20,6 +20,7 @@ import { dataAssinatura, safeFileName } from '../text'
 import type { CongDoc, MohsDoc, MohsFrag } from '../types'
 import type { ExportKind } from './ExportCard'
 import { MohsDiagram } from './MohsDiagram'
+import { recordAction } from '@/lib/usage'
 
 /** O laudo em papel: Georgia sobre branco, sempre — vai para a impressora e para o PNG. */
 const LAUDO_CSS = `
@@ -98,6 +99,7 @@ export function ExportModal({ kind, doc, now, fileBase, onClose }: ExportModalPr
       a.href = canvas.toDataURL('image/png')
       a.download = `${safeFileName(fileBase)}.png`
       a.click()
+      recordAction('export')
     } catch {
       setFailed(true)
     } finally {

@@ -2,13 +2,16 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
-import { MANUAL_PATH, ManualFooter, ManualNotice } from '@/tools/macroscopy/components/ManualChrome'
+import { MANUAL_PATH, ManualNotice } from '@/tools/macroscopy/components/ManualChrome'
 import { SYSTEMS } from '@/tools/macroscopy/content'
 import type { MacroSystem } from '@/tools/macroscopy/types'
 
 /** A capa do manual: um cartão grande por sistema. */
 export default function MacroscopyManualPage() {
   const { t } = useTranslation()
+  // Sistema sem roteiro não vira cartão: abriria numa página vazia. Ele só é anunciado embaixo.
+  const ready = SYSTEMS.filter((system) => system.protocols.length > 0)
+  const upcoming = SYSTEMS.filter((system) => system.protocols.length === 0)
 
   return (
     <div className="shell py-10">
@@ -18,20 +21,23 @@ export default function MacroscopyManualPage() {
           <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-muted">{t('macroscopy.subtitle')}</p>
         </div>
         <Badge>
-          <span className="tabular">{SYSTEMS.length}</span>
-          {t('macroscopy.systems')}
+          {t('macroscopy.systemCount', { count: ready.length })}
         </Badge>
       </header>
 
       <ManualNotice />
 
       <div className="mt-8 grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
-        {SYSTEMS.map((system) => (
+        {ready.map((system) => (
           <SystemCard key={system.id} system={system} />
         ))}
       </div>
 
-      <ManualFooter />
+      {upcoming.length > 0 && (
+        <p className="mt-6 text-sm text-ink-muted">
+          {t('macroscopy.upcoming', { systems: upcoming.map((system) => system.name).join(', ') })}
+        </p>
+      )}
     </div>
   )
 }

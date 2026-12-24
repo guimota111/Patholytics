@@ -154,7 +154,7 @@ function AmpCard({ amp, now, onChange, onRemove }: { amp: MohsAmpliacao; now: nu
             </Button>
           </>
         ) : (
-          <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmRemove(true)} aria-label={t('frozen.mohs.removeAmp')}>
+          <Button type="button" size="sm" variant="ghost" onClick={() => setConfirmRemove(true)} aria-label={t('frozen.mohs.removeAmp')} title={t('frozen.mohs.removeAmp')}>
             <Trash2 className="size-4" aria-hidden />
           </Button>
         )}
@@ -167,7 +167,7 @@ function AmpCard({ amp, now, onChange, onRemove }: { amp: MohsAmpliacao; now: nu
               <span className="text-xs font-semibold tracking-wider text-ink-faint uppercase">{multi ? t('frozen.mohs.fragmentoN', { n: fi + 1 }) : t('frozen.mohs.peca')}</span>
               <input value={frag.nome} onChange={(e) => setFrag(fi, { ...frag, nome: e.target.value })} placeholder={t('frozen.mohs.fragNomePlaceholder')} className={cn(compactInputClass, 'min-w-40 flex-1')} />
               {multi && (
-                <button type="button" onClick={() => onChange({ ...amp, fragmentos: amp.fragmentos.filter((_, i) => i !== fi) })} aria-label={t('frozen.mohs.removeFrag')} className="rounded-md p-1 text-ink-faint transition-colors hover:bg-danger-soft hover:text-danger">
+                <button type="button" onClick={() => onChange({ ...amp, fragmentos: amp.fragmentos.filter((_, i) => i !== fi) })} aria-label={t('frozen.mohs.removeFrag')} title={t('frozen.mohs.removeFrag')} className="rounded-md p-1 text-ink-faint transition-colors hover:bg-danger-soft hover:text-danger">
                   <X className="size-4" aria-hidden />
                 </button>
               )}

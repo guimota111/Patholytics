@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowUpRight, Hammer } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
-import { Crumbs, MANUAL_PATH, ManualFooter, ManualNotice, MissingNote } from '@/tools/macroscopy/components/ManualChrome'
+import { Crumbs, MANUAL_PATH, ManualNotice, MissingNote } from '@/tools/macroscopy/components/ManualChrome'
 import { findSystem } from '@/tools/macroscopy/content'
 
 /** Um sistema do manual: as peças dele, uma por cartão. */
@@ -37,7 +37,7 @@ export default function MacroscopySystemPage() {
         </Badge>
       </header>
 
-      <ManualNotice />
+      <ManualNotice compact />
 
       {count === 0 ? (
         <div className="mt-8 rounded-lg border border-dashed border-line bg-surface px-6 py-14 text-center">
@@ -72,8 +72,6 @@ export default function MacroscopySystemPage() {
           ))}
         </div>
       )}
-
-      <ManualFooter />
     </div>
   )
 }

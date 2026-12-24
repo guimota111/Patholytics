@@ -7,14 +7,15 @@
 
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Columns3, Info, RotateCcw, Search, X } from 'lucide-react'
-import { StepCard, TopicGroup, TopicList } from '@/components/ui/didactic'
+import { Columns3, Info, X } from 'lucide-react'
+import { JumpToResults, StepCard, TopicGroup, TopicList, ClearAllButton, SearchField, ToolHeader } from '@/components/ui/didactic'
 import { cn } from '@/lib/cn'
 import { DIAGNOSES } from '../content'
 import { compare, suggest, type CompareCell } from '../match'
 import { CLINICAL, CLINICAL_GROUPS, HISTOLOGY, HISTOLOGY_GROUPS, PATTERNS, PATTERN_GROUPS, labelOf, type Pattern } from '../types'
 import { ResultCard } from './ResultCard'
 import { ScrollX } from '@/components/ui/ScrollX'
+import { useItemParam } from '@/hooks/useItemParam'
 
 type Setter = React.Dispatch<React.SetStateAction<Set<string>>>
 
@@ -30,6 +31,14 @@ export function InflammatorySkinPage() {
   const [open, setOpen] = useState<string | null>(null)
   const [comparing, setComparing] = useState(false)
   const [showAll, setShowAll] = useState(false)
+
+  // Link direto (busca global, recentes): filtra pelo nome e abre o cartão.
+  useItemParam((id) => {
+    const diagnosis = DIAGNOSES.find((d) => d.id === id)
+    if (!diagnosis) return
+    setQuery(diagnosis.name)
+    setOpen(id)
+  })
 
   const toggle = (setter: Setter, id: string) =>
     setter((previous) => {
@@ -59,27 +68,15 @@ export function InflammatorySkinPage() {
 
   return (
     <div className="shell py-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink">{t('tools.ackerman.name')}</h1>
-          <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-muted">{t('inflammatorySkin.subtitle')}</p>
-        </div>
-        <label className="relative block w-full max-w-sm">
-          <span className="sr-only">{t('inflammatorySkin.search')}</span>
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-faint" aria-hidden />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t('inflammatorySkin.searchPlaceholder')}
-            className="h-10 w-full rounded-md border border-line bg-surface pr-9 pl-9 text-sm text-ink placeholder:text-ink-faint hover:border-line-strong"
-          />
-          {query && (
-            <button type="button" onClick={() => setQuery('')} className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-ink-faint hover:text-ink" aria-label={t('inflammatorySkin.clearSearch')}>
-              <X className="size-4" aria-hidden />
-            </button>
-          )}
-        </label>
-      </header>
+      <ToolHeader title={t('tools.ackerman.name')} subtitle={t('inflammatorySkin.subtitle')}>
+        <SearchField
+          value={query}
+          onChange={(v) => setQuery(v)}
+          placeholder={t('inflammatorySkin.searchPlaceholder')}
+          label={t('inflammatorySkin.search')}
+          clearLabel={t('inflammatorySkin.clearSearch')}
+        />
+      </ToolHeader>
 
       <div className="mt-8 space-y-6">
         <StepCard number={1} title={t('inflammatorySkin.step1Title')} hint={t('inflammatorySkin.step1Hint')}>
@@ -87,7 +84,7 @@ export function InflammatorySkinPage() {
             {PATTERN_GROUPS.map((g) => {
               const items = PATTERNS.filter((p) => p.group === g.id)
               return (
-                <TopicGroup key={g.id} label={t(`inflammatorySkin.patternGroup.${g.id}`)} selected={items.filter((p) => patterns.has(p.id)).map((p) => p.label)}>
+                <TopicGroup key={g.id} label={t(`inflammatorySkin.patternGroup.${g.id}`)} defaultOpen selected={items.filter((p) => patterns.has(p.id)).map((p) => p.label)}>
                   <div className="flex flex-wrap gap-2">
                     {items.map((p) => (
                       <PatternChip key={p.id} pattern={p} active={patterns.has(p.id)} onClick={() => toggle(setPatterns, p.id)} />
@@ -101,10 +98,10 @@ export function InflammatorySkinPage() {
 
         <StepCard number={2} title={t('inflammatorySkin.step2Title')} hint={t('inflammatorySkin.step2Hint')}>
           <TopicList>
-            {CLINICAL_GROUPS.map((g) => {
+            {CLINICAL_GROUPS.map((g, index) => {
               const items = CLINICAL.filter((c) => c.group === g.id)
               return (
-                <TopicGroup key={g.id} label={t(`inflammatorySkin.clinicalGroup.${g.id}`)} selected={items.filter((c) => clinical.has(c.id)).map((c) => c.label)}>
+                <TopicGroup key={g.id} label={t(`inflammatorySkin.clinicalGroup.${g.id}`)} defaultOpen={index < 2} selected={items.filter((c) => clinical.has(c.id)).map((c) => c.label)}>
                   <div className="flex flex-wrap gap-1.5">
                     {items.map((c) => (
                       <SmallChip key={c.id} active={clinical.has(c.id)} label={c.label} onClick={() => toggle(setClinical, c.id)} />
@@ -133,6 +130,7 @@ export function InflammatorySkinPage() {
           </TopicList>
         </StepCard>
 
+        <div id="skin-results" className="scroll-mt-20">
         <StepCard number={4} title={t('inflammatorySkin.step4Title')} hint={t('inflammatorySkin.step4Hint')}>
           {!hasChoice ? (
             <p className="text-sm text-ink-faint">{t('inflammatorySkin.empty')}</p>
@@ -154,10 +152,7 @@ export function InflammatorySkinPage() {
                     {labelOf(id)}
                   </Tag>
                 ))}
-                <button type="button" onClick={clear} className="inline-flex min-h-9 items-center gap-1 text-xs text-accent hover:underline sm:min-h-0">
-                  <RotateCcw className="size-3" aria-hidden />
-                  {t('inflammatorySkin.clearAll')}
-                </button>
+                <ClearAllButton onClick={clear}>{t('inflammatorySkin.clearAll')}</ClearAllButton>
               </div>
 
               {primary.length === 0 && secondary.length === 0 && <p className="text-sm text-ink-muted">{t('inflammatorySkin.noResults')}</p>}
@@ -253,7 +248,10 @@ export function InflammatorySkinPage() {
             </div>
           )}
         </StepCard>
+        </div>
       </div>
+
+      <JumpToResults label={t('inflammatorySkin.seeResults', { n: primary.length + secondary.length })} targetId="skin-results" active={hasChoice} />
 
       <p className="mt-12 flex items-start gap-2 border-t border-line pt-6 text-xs leading-relaxed text-ink-faint">
         <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
@@ -297,17 +295,20 @@ function SmallChip({ active, label, onClick }: { active: boolean; label: string;
 }
 
 function Tag({ children, onRemove, strong = false }: { children: React.ReactNode; onRemove: () => void; strong?: boolean }) {
+  const { t } = useTranslation()
   return (
     <span className={cn('inline-flex items-center gap-1 rounded-full border px-2.5 py-1', strong ? 'border-accent/50 bg-accent-soft text-accent-ink' : 'border-line bg-surface text-ink')}>
       {children}
-      <button type="button" onClick={onRemove} className="rounded-full p-0.5 text-ink-faint hover:text-ink" aria-label="remover">
-        <X className="size-3" aria-hidden />
+      <button type="button" onClick={onRemove} className="-mr-1 rounded-full p-1 text-ink-faint hover:text-danger" aria-label={t('markers.remove')} title={t('markers.remove')}>
+        <X className="size-3.5" aria-hidden />
       </button>
     </span>
   )
 }
 
 function Cell({ cell }: { cell: CompareCell }) {
+  const { t } = useTranslation()
+  const label = t(`inflammatorySkin.cell.${cell}`)
   return (
     <span
       className={cn(
@@ -317,7 +318,8 @@ function Cell({ cell }: { cell: CompareCell }) {
         cell === 'against' && 'bg-danger',
         cell === 'no' && 'border border-line-strong',
       )}
-      aria-label={cell}
+      aria-label={label}
+      title={label}
     />
   )
 }

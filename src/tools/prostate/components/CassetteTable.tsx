@@ -32,8 +32,9 @@ export function CassetteTable({ mapping, globals, analysis, theme, selected, onS
   const { t } = useTranslation()
   const tableRef = useRef<HTMLTableElement>(null)
   const [more, setMore] = useState(false)
-  const perCrib = more && globals.cribMode === 'perCassette'
-  const perIdc = more && globals.idcMode === 'perCassette'
+  // Quem escolhe "informar por cassete" precisa da coluna na hora — sem ter que achar o "mais colunas".
+  const perCrib = globals.cribMode === 'perCassette'
+  const perIdc = globals.idcMode === 'perCassette'
   const ofCassette = globals.g45Mode === 'ofCassette'
 
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -65,10 +66,7 @@ export function CassetteTable({ mapping, globals, analysis, theme, selected, onS
             do botão; `shrink-0` mais a quebra o mandam para a linha de baixo. */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <Toggle checked={more} onChange={setMore} label={t('prostate.table.moreColumns')} className="shrink-0" />
-          <Button type="button" size="sm" variant="ghost" onClick={onClear}>
-            <Eraser className="size-4" aria-hidden />
-            {t('prostate.table.clear')}
-          </Button>
+          <ClearButton onClear={onClear} />
         </div>
       </div>
 
@@ -276,5 +274,30 @@ function Num({
       onFocus={(e) => e.currentTarget.select()}
       className={compactInputClass}
     />
+  )
+}
+
+/** "Limpar achados" apaga a tabela inteira: o primeiro clique pede confirmação. */
+function ClearButton({ onClear }: { onClear: () => void }) {
+  const { t } = useTranslation()
+  const [confirming, setConfirming] = useState(false)
+  return (
+    <Button
+      type="button"
+      size="sm"
+      variant={confirming ? 'danger' : 'ghost'}
+      onClick={() => {
+        if (!confirming) {
+          setConfirming(true)
+          return
+        }
+        onClear()
+        setConfirming(false)
+      }}
+      onBlur={() => setConfirming(false)}
+    >
+      <Eraser className="size-4" aria-hidden />
+      {t(confirming ? 'prostate.table.clearConfirm' : 'prostate.table.clear')}
+    </Button>
   )
 }

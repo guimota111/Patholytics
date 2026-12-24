@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowUpRight, Info, Search } from 'lucide-react'
-import { Badge } from '@/components/ui/Badge'
+import { Info, Search, X } from 'lucide-react'
+import { CALCULATOR_TABS, SectionTabs } from '@/components/ui/SectionTabs'
 import { OrganIcon } from '@/components/icons/OrganIcons'
 import { calculators, groupBySection } from '@/tools/stager/registry'
 
@@ -10,12 +10,13 @@ import { calculators, groupBySection } from '@/tools/stager/registry'
 const fold = (value: string) =>
   value
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
 
 export default function StagerIndexPage() {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
+  const sectionRefs = useRef(new Map<string, HTMLElement>())
 
   const groups = useMemo(() => {
     const needle = fold(query.trim())
@@ -26,82 +27,103 @@ export default function StagerIndexPage() {
     return groupBySection(matches)
   }, [query])
 
+  const allSections = useMemo(() => groupBySection().map(([section]) => section), [])
   const total = groups.reduce((sum, [, items]) => sum + items.length, 0)
 
   return (
     <div className="shell py-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink">
-            {t('tools.stager.name')}
-          </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-ink-muted">{t('stager.subtitle')}</p>
-        </div>
-        <Badge>
-          <span className="tabular">{calculators.length}</span>
-          {t('stager.calculators')}
-        </Badge>
+      <SectionTabs tabs={CALCULATOR_TABS} labelKey="tools.reportCalculators.name" />
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">
+          {t('tools.stager.name')}
+        </h1>
+        <p className="mt-1.5 max-w-2xl text-sm text-ink-muted">{t('stager.subtitle')}</p>
       </header>
 
-      <div className="relative mt-8 sm:max-w-md">
+      <div className="relative mt-6 sm:max-w-xl">
         <Search
-          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-faint"
+          className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-ink-faint"
           aria-hidden
         />
         <input
           type="search"
+          autoFocus
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t('stager.searchPlaceholder')}
           aria-label={t('stager.searchPlaceholder')}
-          className="h-10 w-full rounded-md border border-line bg-surface pr-3 pl-9 text-sm text-ink transition-colors placeholder:text-ink-faint hover:border-line-strong"
+          className="h-12 w-full rounded-lg border border-line bg-surface pr-10 pl-11 text-base text-ink shadow-sm transition-colors placeholder:text-ink-faint hover:border-line-strong focus:border-accent/60"
         />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            aria-label={t('stager.clearSearch')}
+            className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-2 text-ink-faint transition-colors hover:text-ink"
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        )}
       </div>
 
+      {/* Um clique leva direto à seção, sem rolar a lista inteira. */}
+      {!query && (
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          <span className="mr-1 text-xs text-ink-faint">{t('stager.jumpTo')}</span>
+          {allSections.map((section) => (
+            <button
+              key={section}
+              type="button"
+              onClick={() => sectionRefs.current.get(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink-muted transition-colors hover:border-accent/50 hover:text-ink"
+            >
+              {section}
+            </button>
+          ))}
+        </div>
+      )}
+
       {total === 0 ? (
-        <p className="mt-10 text-sm text-ink-faint">{t('stager.noResults')}</p>
+        <div className="mt-10 space-y-3">
+          <p className="text-sm text-ink-muted">{t('stager.noResults')}</p>
+          <p className="text-xs text-ink-faint">{t('stager.noResultsHint')}</p>
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            className="rounded-md border border-line bg-surface px-3.5 py-2 text-sm text-ink transition-colors hover:border-line-strong"
+          >
+            {t('stager.clearSearch')}
+          </button>
+        </div>
       ) : (
         <div className="mt-10 space-y-12">
           {groups.map(([section, items]) => (
-            <section key={section}>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
-                <h2 className="text-sm font-semibold tracking-tight text-ink">{section}</h2>
-                <Badge>
-                  <span className="tabular">{items.length}</span>
-                </Badge>
-              </div>
+            <section
+              key={section}
+              ref={(el) => {
+                if (el) sectionRefs.current.set(section, el)
+                else sectionRefs.current.delete(section)
+              }}
+              className="scroll-mt-20"
+            >
+              <h2 className="border-b border-line pb-3 text-sm font-semibold tracking-tight text-ink">{section}</h2>
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                 {items.map((calc) => (
                   <Link
                     key={calc.id}
                     to={`/tools/stager/${calc.id}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-elevated shadow-card transition-all duration-200 hover:border-accent/40 hover:bg-raised hover:shadow-lg hover:shadow-accent/5"
+                    className="group flex items-center gap-3.5 rounded-lg border border-line bg-elevated p-4 shadow-card transition-colors hover:border-accent/40 hover:bg-raised"
                   >
-                    <div className="relative h-40 w-full overflow-hidden bg-surface/30 border-b border-line flex items-center justify-center p-4">
-                      <OrganIcon organId={calc.organId} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110" />
-                    </div>
-                    <div className="flex flex-1 flex-col justify-between p-5">
-                      <div>
-                        <div className="flex items-start justify-between gap-3">
-                          <h3 className="text-sm font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
-                            {calc.name}
-                          </h3>
-                          <ArrowUpRight
-                            className="size-4 shrink-0 text-ink-faint transition-colors group-hover:text-accent"
-                            aria-hidden
-                          />
-                        </div>
-                        <p className="mt-2 text-xs leading-relaxed text-ink-faint line-clamp-2">
-                          {calc.summary}
-                        </p>
-                      </div>
-                      <div className="mt-4 pt-4 flex items-center justify-between border-t border-line/50">
-                        <span className="inline-flex w-fit rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">
-                          {calc.system}
-                        </span>
-                      </div>
-                    </div>
+                    <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-surface/50 p-1.5">
+                      <OrganIcon organId={calc.organId} className="h-full w-full object-contain" />
+                    </span>
+                    <span className="min-w-0">
+                      <h3 className="text-sm font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
+                        {calc.name}
+                      </h3>
+                      <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-ink-faint">{calc.summary}</p>
+                    </span>
                   </Link>
                 ))}
               </div>

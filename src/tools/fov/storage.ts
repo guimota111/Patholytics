@@ -1,4 +1,4 @@
-import { DEFAULT_PREFS, REFERENCE_FIELDS, type FlowPrefs, type RefId } from './flow'
+import { DEFAULT_PREFS, MICROSCOPE_GOALS, REFERENCE_FIELDS, TELE_GOALS, type FlowPrefs, type Goal, type RefId } from './flow'
 import { DEFAULT_CONFIG, type MicroscopeConfig } from './optics'
 
 /**
@@ -46,11 +46,13 @@ export function loadPrefs(uid: string | null | undefined): FlowPrefs {
     const raw = localStorage.getItem(prefsKey(uid))
     if (!raw) return DEFAULT_PREFS
     const p = JSON.parse(raw) as Partial<FlowPrefs>
+    const goals: Goal[] = [...MICROSCOPE_GOALS, ...TELE_GOALS]
     return {
       setting: p.setting === 'microscope' || p.setting === 'tele' ? p.setting : null,
       objective: typeof p.objective === 'number' && p.objective > 0 ? p.objective : DEFAULT_PREFS.objective,
       refId: REF_IDS.includes(p.refId as RefId) ? (p.refId as RefId) : DEFAULT_PREFS.refId,
       refCustom: typeof p.refCustom === 'number' && p.refCustom > 0 ? p.refCustom : DEFAULT_PREFS.refCustom,
+      goal: goals.includes(p.goal as Goal) ? (p.goal as Goal) : null,
     }
   } catch {
     return DEFAULT_PREFS

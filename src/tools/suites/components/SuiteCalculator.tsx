@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ChevronLeft, Info } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/Button'
 import { CalculatorForm } from '@/tools/stager/components/CalculatorForm'
+import { RestoredNotice } from '@/tools/stager/components/RestoredNotice'
 import { ResultPanel } from '@/tools/stager/components/ResultPanel'
 import { useCalculator } from '@/tools/stager/useCalculator'
 import type { Calculator } from '@/tools/stager/types'
@@ -20,17 +21,19 @@ export function SuitePage({ suite }: { suite: CalculatorSuite }) {
 
 function CalculatorView({ suite, calc }: { suite: CalculatorSuite; calc: Calculator }) {
   const { t } = useTranslation()
-  const { values, setValue, reset, visibleFields, result } = useCalculator(calc)
+  const { values, setValue, reset, visibleFields, result, restored } = useCalculator(calc, suite.id)
 
   return (
     <div className="shell py-10">
-      <nav className="flex items-center gap-1.5 text-xs text-ink-faint">
-        <Link to={suite.basePath} className="inline-flex items-center gap-1 rounded-md py-0.5 transition-colors hover:text-ink">
-          <ChevronLeft className="size-3.5" aria-hidden />
+      <nav className="flex flex-wrap items-center gap-2 text-sm">
+        <Link
+          to={suite.basePath}
+          className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-3 py-1.5 text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
+        >
+          <ChevronLeft className="size-4" aria-hidden />
           {t(`tools.${suite.toolKey}.name`)}
         </Link>
-        <span aria-hidden>·</span>
-        <span>{calc.section}</span>
+        <span className="text-xs text-ink-faint">{calc.section}</span>
       </nav>
 
       <header className="mt-3 flex flex-wrap items-start justify-between gap-4">
@@ -42,7 +45,10 @@ function CalculatorView({ suite, calc }: { suite: CalculatorSuite; calc: Calcula
       </header>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_28rem]">
-        <CalculatorForm fields={visibleFields} values={values} onChange={setValue} />
+        <div className="space-y-3">
+          {restored && <RestoredNotice onReset={reset} />}
+          <CalculatorForm fields={visibleFields} values={values} onChange={setValue} />
+        </div>
         <div className="lg:sticky lg:top-20">
           <ResultPanel result={result} onReset={reset} />
         </div>

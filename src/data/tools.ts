@@ -5,17 +5,12 @@ import {
   Calculator,
   CircleDot,
   Fingerprint,
-  FlaskConical,
-  Gauge,
-  Gem,
   GitBranch,
   Grid3x3,
   ListTree,
   Receipt,
   Ribbon,
   Ruler,
-  Microscope,
-  ScanEye,
   Snowflake,
   TestTubes,
   type LucideIcon,
@@ -23,7 +18,7 @@ import {
 
 /** `preview`: já abre, mas está em construção — o cartão e a tela avisam para não usar como referência ainda. */
 export type ToolStatus = 'available' | 'preview' | 'coming-soon'
-export type ToolCategoryId = 'calculators' | 'staging' | 'differential' | 'imaging' | 'workflow'
+export type ToolCategoryId = 'calculators' | 'differential' | 'workflow'
 
 export interface Tool {
   id: string
@@ -34,6 +29,8 @@ export interface Tool {
   status: ToolStatus
   /** Set once the tool ships; `undefined` while it is still in the queue. */
   path?: string
+  /** Outros caminhos que pertencem à mesma entrada (as abas de uma ferramenta). */
+  aliases?: string[]
 }
 
 export interface ToolCategory {
@@ -49,9 +46,7 @@ export interface ToolCategory {
  */
 export const TOOL_CATEGORIES: ToolCategory[] = [
   { id: 'calculators', icon: Calculator, i18nKey: 'calculators' },
-  { id: 'staging', icon: ListTree, i18nKey: 'staging' },
   { id: 'differential', icon: TestTubes, i18nKey: 'differential' },
-  { id: 'imaging', icon: Microscope, i18nKey: 'imaging' },
   { id: 'workflow', icon: Grid3x3, i18nKey: 'workflow' },
 ]
 
@@ -73,44 +68,25 @@ export const TOOLS: Tool[] = [
     path: '/tools/breast',
   },
   {
+    // Estadiador, Escores de imuno e Outras graduações: o mesmo motor, uma
+    // entrada só, com abas no topo de cada índice.
     id: 'stager',
-    i18nKey: 'stager',
+    i18nKey: 'reportCalculators',
     icon: ListTree,
-    category: 'staging',
-    status: 'available',
-    path: '/tools/stager',
-  },
-  {
-    id: 'ihc-scores',
-    i18nKey: 'ihcScores',
-    icon: FlaskConical,
     category: 'calculators',
     status: 'available',
-    path: '/tools/escores',
+    path: '/tools/stager',
+    aliases: ['/tools/escores', '/tools/graduacoes'],
   },
   {
-    id: 'grading',
-    i18nKey: 'grading',
-    icon: Gauge,
-    category: 'staging',
-    status: 'available',
-    path: '/tools/graduacoes',
-  },
-  {
-    id: 'bug-catalog',
-    i18nKey: 'bugCatalog',
+    // Bichos e corpos estranhos: a mesma página, uma entrada, duas abas.
+    id: 'catalogs',
+    i18nKey: 'catalogs',
     icon: Bug,
     category: 'differential',
     status: 'available',
     path: '/tools/bichos',
-  },
-  {
-    id: 'foreign-catalog',
-    i18nKey: 'foreignCatalog',
-    icon: Gem,
-    category: 'differential',
-    status: 'available',
-    path: '/tools/corpos-estranhos',
+    aliases: ['/tools/corpos-estranhos'],
   },
   {
     id: 'name-that-cyst',
@@ -143,20 +119,6 @@ export const TOOLS: Tool[] = [
     category: 'differential',
     status: 'available',
     path: '/tools/peles-inflamatorias',
-  },
-  {
-    id: 'ki67',
-    i18nKey: 'ki67',
-    icon: ScanEye,
-    category: 'imaging',
-    status: 'coming-soon',
-  },
-  {
-    id: 'bone-marrow',
-    i18nKey: 'boneMarrow',
-    icon: Microscope,
-    category: 'imaging',
-    status: 'coming-soon',
   },
   {
     id: 'field-converter',

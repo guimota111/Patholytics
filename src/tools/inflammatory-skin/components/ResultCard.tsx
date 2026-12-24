@@ -16,7 +16,7 @@ export function ResultCard({ s, open, onToggle, muted = false }: { s: Suggestion
   const d = s.diagnosis
   const plainHits = s.histologyHits.length - s.hallmarkHits.length
   return (
-    <li className={cn('rounded-lg border bg-surface', open ? 'border-accent/50 shadow-card' : 'border-line', muted && 'opacity-90')}>
+    <li data-item={d.id} className={cn('rounded-lg border bg-surface', open ? 'border-accent/50 shadow-card' : 'border-line', muted && 'opacity-90')}>
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 px-4 py-3 text-left">
         <div className="min-w-0 flex-1">
           <p className="text-base font-semibold text-ink">

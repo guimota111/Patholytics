@@ -19,6 +19,8 @@ interface TmaFocusProps {
   onPrevious: () => void
   onNext: () => void
   onEditFields: () => void
+  /** Abre a exportação — no último core ele substitui o "Próximo core". */
+  onExport: () => void
 }
 
 /**
@@ -38,6 +40,7 @@ export function TmaFocus({
   onPrevious,
   onNext,
   onEditFields,
+  onExport,
 }: TmaFocusProps) {
   const { t } = useTranslation()
   const textRef = useRef<HTMLTextAreaElement>(null)
@@ -93,54 +96,6 @@ export function TmaFocus({
       </div>
 
       <div className="space-y-4 px-5 py-5" onKeyDown={handleKeyDown}>
-        <div className="space-y-1.5">
-          <p className="flex items-center gap-1.5 text-sm font-medium text-ink">
-            <FlaskConical className="size-3.5 text-ink-faint" aria-hidden />
-            {t('tma.controlLabel')}
-          </p>
-          <div role="group" aria-label={t('tma.controlLabel')} className="flex flex-wrap items-center gap-1.5">
-            {CONTROL_PRESETS.map((preset) => {
-              const label = `${defaultControl} ${preset}`
-              const active = control === label
-              return (
-                <button
-                  key={preset}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => onControl(active ? null : label)}
-                  className={cn(
-                    'rounded-md border-2 px-3 py-1.5 text-sm font-medium transition-colors',
-                    active
-                      ? 'border-warning bg-warning-soft text-warning'
-                      : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink',
-                  )}
-                >
-                  {label}
-                </button>
-              )
-            })}
-            <input
-              type="text"
-              value={isControl && !CONTROL_PRESETS.some((preset) => control === `${defaultControl} ${preset}`) ? control : ''}
-              maxLength={MAX_CONTROL_LABEL}
-              onChange={(event) => onControl(event.target.value.trim() ? event.target.value : null)}
-              placeholder={t('tma.controlPlaceholder')}
-              aria-label={t('tma.controlOther')}
-              className="min-w-40 flex-1 rounded-md border border-line bg-surface px-3 py-1.5 text-sm text-ink transition-colors placeholder:text-ink-faint hover:border-line-strong"
-            />
-            {isControl && (
-              <button
-                type="button"
-                onClick={() => onControl(null)}
-                className="rounded-md px-2 py-1.5 text-xs text-ink-muted transition-colors hover:bg-raised hover:text-ink"
-              >
-                {t('tma.controlClear')}
-              </button>
-            )}
-          </div>
-          <p className="text-xs text-ink-faint">{t('tma.controlHint')}</p>
-        </div>
-
         {fields.map((field, i) => {
           const value = answers[field.id] ?? ''
           const inputId = `tma-field-${field.id}`
@@ -189,17 +144,69 @@ export function TmaFocus({
             </div>
           )
         })}
-        <p className="text-xs text-ink-faint">{t('tma.shortcutHint')}</p>
+        {/* "É um controle?" fica depois do resultado: a maioria dos cores não é. */}
+        <div className="space-y-1.5 border-t border-line pt-4">
+          <p className="flex items-center gap-1.5 text-sm font-medium text-ink">
+            <FlaskConical className="size-3.5 text-ink-faint" aria-hidden />
+            {t('tma.controlLabel')}
+          </p>
+          <div role="group" aria-label={t('tma.controlLabel')} className="flex flex-wrap items-center gap-1.5">
+            {CONTROL_PRESETS.map((preset) => {
+              const label = `${defaultControl} ${preset}`
+              const active = control === label
+              return (
+                <button
+                  key={preset}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onControl(active ? null : label)}
+                  className={cn(
+                    'rounded-md border-2 px-3 py-1.5 text-sm font-medium transition-colors',
+                    active
+                      ? 'border-warning bg-warning-soft text-warning'
+                      : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink',
+                  )}
+                >
+                  {label}
+                </button>
+              )
+            })}
+            <input
+              type="text"
+              value={isControl && !CONTROL_PRESETS.some((preset) => control === `${defaultControl} ${preset}`) ? control : ''}
+              maxLength={MAX_CONTROL_LABEL}
+              onChange={(event) => onControl(event.target.value.trim() ? event.target.value : null)}
+              placeholder={t('tma.controlPlaceholder')}
+              aria-label={t('tma.controlOther')}
+              className="min-w-40 flex-1 rounded-md border border-line bg-surface px-3 py-1.5 text-sm text-ink transition-colors placeholder:text-ink-faint hover:border-line-strong"
+            />
+            {isControl && (
+              <button
+                type="button"
+                onClick={() => onControl(null)}
+                className="rounded-md px-2 py-1.5 text-xs text-ink-muted transition-colors hover:bg-raised hover:text-ink"
+              >
+                {t('tma.controlClear')}
+              </button>
+            )}
+          </div>
+        </div>
 
         <div className="flex items-center gap-2">
           <Button type="button" variant="secondary" onClick={onPrevious} disabled={index === 0}>
             <ChevronLeft className="size-4" aria-hidden />
             {t('tma.previous')}
           </Button>
-          <Button type="button" onClick={onNext} disabled={atLast}>
-            {t('tma.next')}
-            <ChevronRight className="size-4" aria-hidden />
-          </Button>
+          {atLast ? (
+            <Button type="button" onClick={onExport}>
+              {t('tma.exportResults')}
+            </Button>
+          ) : (
+            <Button type="button" onClick={onNext} title={t('tma.shortcutHint')}>
+              {t('tma.next')}
+              <ChevronRight className="size-4" aria-hidden />
+            </Button>
+          )}
         </div>
 
         {atLast && <p className="text-xs text-success">{t('tma.endOfMap')}</p>}

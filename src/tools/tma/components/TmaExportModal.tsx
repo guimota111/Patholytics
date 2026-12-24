@@ -7,6 +7,7 @@ import { downloadBlob, toBlob } from '@/lib/canvasReport'
 import { downloadCsv, fileBaseFor, tsvText, type TableOptions } from '../export'
 import type { TmaState } from '../types'
 import { TMA_PAPER_CSS, TmaPaper, type PaperLabels } from './TmaPaper'
+import { recordAction } from '@/lib/usage'
 
 interface TmaExportModalProps {
   state: TmaState
@@ -60,6 +61,7 @@ export function TmaExportModal({ state, onClose }: TmaExportModalProps) {
     setFailed(false)
     try {
       await navigator.clipboard.writeText(tsvText(state, options))
+      recordAction('copy')
     } catch {
       setFailed(true)
       return

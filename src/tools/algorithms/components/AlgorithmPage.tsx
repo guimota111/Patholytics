@@ -11,7 +11,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ExternalLink, Info, Lightbulb, X } from 'lucide-react'
-import { StepCard } from '@/components/ui/didactic'
+import { JumpToResults, StepCard } from '@/components/ui/didactic'
 import { Modal } from '@/components/ui/Modal'
 import { cn } from '@/lib/cn'
 import { clearQuestion, conclude, countAnswers, emptyAnswers, isAnswered, nextSteps, rank, standingOf, toggleAnswer, type Answers } from '../match'
@@ -70,7 +70,7 @@ export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
             <span className="font-medium text-ink">{t('algorithms.scopeLabel')}</span> {algorithm.scope}
           </p>
         </div>
-        <span className="inline-flex rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-ink-muted">{t('algorithms.revised', { date: algorithm.revised })}</span>
+        <span className="text-xs text-ink-faint">{t('algorithms.revised', { date: algorithm.revised })}</span>
       </header>
 
       {tags.length > 0 && (
@@ -107,11 +107,16 @@ export function AlgorithmPage({ algorithm }: { algorithm: Algorithm }) {
           })}
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-20">
+        <aside id="algo-results" className="scroll-mt-20 space-y-4 lg:sticky lg:top-20">
           <ConclusionBox conclusion={conclusion} answered={answered} />
           <NextStepsPanel steps={steps} onGo={goTo} exhausted={answered > 0 && alive <= 1} started={answered > 0} />
           <CandidateList ranked={ranked} onOpen={setOpen} />
         </aside>
+      </div>
+
+      {/* No celular o painel de candidatos fica depois das perguntas; este botão leva até ele. */}
+      <div className="lg:hidden">
+        <JumpToResults label={t('algorithms.seeCandidates', { n: alive })} targetId="algo-results" active={answered > 0} />
       </div>
 
       <section className="mt-12 rounded-lg border border-line bg-elevated shadow-card">

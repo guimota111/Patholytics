@@ -4,6 +4,8 @@
    reticências, quebra de linha e rodapé. Cada ferramenta desenha o miolo.
    ========================================================================== */
 
+import { recordAction } from '@/lib/usage'
+
 /** A4 a ~200 dpi. */
 export const A4 = { width: 1654, height: 2339 }
 
@@ -196,5 +198,6 @@ export function downloadBlob(blob: Blob, filename: string) {
   a.href = url
   a.download = filename
   a.click()
+  recordAction('export')
   setTimeout(() => URL.revokeObjectURL(url), 5000)
 }

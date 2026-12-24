@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { ArrowDown, ChevronDown, ChevronRight, RotateCcw, Search, X } from 'lucide-react'
 import { cn } from '@/lib/cn'
 
 /**
@@ -15,7 +15,7 @@ export function StepCard({
 }: {
   number: number
   title: string
-  hint: string
+  hint?: string
   children: ReactNode
 }) {
   return (
@@ -29,7 +29,7 @@ export function StepCard({
         </span>
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-ink">{title}</h2>
-          <p className="mt-0.5 text-sm leading-relaxed text-ink-muted">{hint}</p>
+          {hint && <p className="mt-0.5 text-sm leading-relaxed text-ink-muted">{hint}</p>}
         </div>
       </div>
       <div className="space-y-5 px-5 py-5 sm:px-6">{children}</div>
@@ -38,8 +38,8 @@ export function StepCard({
 }
 
 /** Conteúdo avançado escondido atrás de um botão claro. */
-export function MoreSection({ label, children }: { label: string; children: ReactNode }) {
-  const [open, setOpen] = useState(false)
+export function MoreSection({ label, defaultOpen = false, children }: { label: string; defaultOpen?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen)
   return (
     <div className="rounded-md border border-line bg-surface">
       <button
@@ -149,5 +149,99 @@ export function ResultBox({ children, className }: { children: ReactNode; classN
     <div className={cn('rounded-lg border-2 border-accent/40 bg-accent-soft px-4 py-4 sm:px-5', className)}>
       {children}
     </div>
+  )
+}
+
+/**
+ * Cabeçalho das ferramentas de diferencial (cistos, painel de imuno,
+ * dermatoses): título e subtítulo à esquerda, a busca por nome à direita.
+ * Um componente só, para as três abrirem com a mesma cara.
+ */
+export function ToolHeader({ title, subtitle, children }: { title: string; subtitle: string; children?: ReactNode }) {
+  return (
+    <header className="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">{title}</h1>
+        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-muted">{subtitle}</p>
+      </div>
+      {children}
+    </header>
+  )
+}
+
+/** Busca por nome com lupa e botão de limpar. */
+export function SearchField({
+  value,
+  onChange,
+  placeholder,
+  label,
+  clearLabel,
+}: {
+  value: string
+  onChange: (value: string) => void
+  placeholder: string
+  label: string
+  clearLabel: string
+}) {
+  return (
+    <label className="relative block w-full max-w-sm">
+      <span className="sr-only">{label}</span>
+      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-faint" aria-hidden />
+      <input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="h-10 w-full rounded-md border border-line bg-surface pr-9 pl-9 text-sm text-ink placeholder:text-ink-faint hover:border-line-strong"
+      />
+      {value && (
+        <button type="button" onClick={() => onChange('')} className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-ink-faint hover:text-ink" aria-label={clearLabel}>
+          <X className="size-4" aria-hidden />
+        </button>
+      )}
+    </label>
+  )
+}
+
+/**
+ * Botão flutuante "Ver resultados ↓". As ferramentas de passos mostram o
+ * resultado no último passo, lá embaixo: quem marca algo no passo 1 não vê
+ * nada mudar. Este botão aparece quando a seção de resultados está fora da
+ * tela e rola até ela com um clique.
+ */
+export function JumpToResults({ label, targetId, active = true }: { label: string; targetId: string; active?: boolean }) {
+  const [outOfView, setOutOfView] = useState(false)
+
+  useEffect(() => {
+    if (!active) {
+      setOutOfView(false)
+      return
+    }
+    const el = document.getElementById(targetId)
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(([entry]) => setOutOfView(!entry.isIntersecting))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [targetId, active])
+
+  if (!active || !outOfView) return null
+  return (
+    <button
+      type="button"
+      onClick={() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+      className="fixed bottom-5 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-accent/40 bg-accent px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-colors hover:bg-accent-hover"
+    >
+      {label}
+      <ArrowDown className="size-4" aria-hidden />
+    </button>
+  )
+}
+
+/** "limpar tudo" ao fim da linha de escolhas, igual nas ferramentas de diferencial. */
+export function ClearAllButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" onClick={onClick} className="inline-flex min-h-9 items-center gap-1 text-xs text-accent hover:underline sm:min-h-0">
+      <RotateCcw className="size-3" aria-hidden />
+      {children}
+    </button>
   )
 }

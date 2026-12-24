@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { LayoutGrid, PanelLeftClose, User as UserIcon, X } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
 import { TOOL_CATEGORIES, isShipped, toolsByCategory, type Tool } from '@/data/tools'
+import { toolForPath } from '@/lib/usage'
 import { cn } from '@/lib/cn'
 
 interface AppSidebarProps {
@@ -152,10 +153,13 @@ export function AppSidebar({ open, onClose, collapsed, onToggleCollapsed }: AppS
 
 function ToolRow({ tool }: { tool: Tool & { path: string } }) {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   const Icon = tool.icon
+  // As abas de uma ferramenta (ex.: /tools/escores) acendem a mesma linha.
+  const owns = toolForPath(pathname)?.id === tool.id
 
   return (
-    <NavLink to={tool.path} className={rowClass}>
+    <NavLink to={tool.path} className={({ isActive }) => rowClass({ isActive: isActive || owns })}>
       <Icon className="size-4 shrink-0" aria-hidden />
       <span className="truncate">{t(`tools.${tool.i18nKey}.name`)}</span>
     </NavLink>

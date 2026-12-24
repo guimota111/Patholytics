@@ -7,10 +7,11 @@
 
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, ChevronUp, ExternalLink, Info, Search, X } from 'lucide-react'
+import { ChevronDown, ChevronUp, ExternalLink, Info, X } from 'lucide-react'
 import { ReportButton } from '@/components/feedback/ReportButton'
-import { BigChip, StepCard, TopicGroup, TopicList } from '@/components/ui/didactic'
+import { BigChip, JumpToResults, StepCard, TopicGroup, TopicList, ClearAllButton, SearchField, ToolHeader } from '@/components/ui/didactic'
 import { cn } from '@/lib/cn'
+import { useItemParam } from '@/hooks/useItemParam'
 import { suggest, type Suggestion } from '../match'
 import { CYSTS } from '../content'
 import {
@@ -36,10 +37,19 @@ export function CystNamerPage() {
   const { t } = useTranslation()
   const [region, setRegion] = useState<RegionId | null>(null)
   const [site, setSite] = useState<string | null>(null)
+  const [liningGroups, setLiningGroups] = useState<Set<LiningGroup>>(() => new Set())
   const [linings, setLinings] = useState<Set<string>>(() => new Set())
   const [features, setFeatures] = useState<Set<string>>(() => new Set())
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState<string | null>(null)
+
+  // Link direto (busca global, recentes): filtra pelo nome e abre o cartão.
+  useItemParam((id) => {
+    const cyst = CYSTS.find((c) => c.id === id)
+    if (!cyst) return
+    setQuery(cyst.name)
+    setOpen(id)
+  })
 
   const toggleIn = (set: (fn: (s: Set<string>) => Set<string>) => void, id: string) =>
     set((s) => {
@@ -49,6 +59,20 @@ export function CystNamerPage() {
       return next
     })
 
+  // Tirar a família tira junto os revestimentos exatos dela.
+  const toggleGroup = (g: LiningGroup) => {
+    setLiningGroups((s) => {
+      const next = new Set(s)
+      if (next.has(g)) {
+        next.delete(g)
+        setLinings((prev) => new Set([...prev].filter((id) => findLining(id)?.group !== g)))
+      } else {
+        next.add(g)
+      }
+      return next
+    })
+  }
+
   const pickRegion = (r: RegionId) => {
     setRegion(r)
     const list = sitesOf(r)
@@ -56,13 +80,14 @@ export function CystNamerPage() {
     setSite(list.length === 1 ? list[0].id : site && list.some((s) => s.id === site) ? site : null)
   }
 
-  const results = useMemo(() => suggest(CYSTS, { site, linings, features, query }), [site, linings, features, query])
+  const results = useMemo(() => suggest(CYSTS, { site, liningGroups, linings, features, query }), [site, liningGroups, linings, features, query])
   const primary = results.filter((r) => r.siteMatch || site === null)
   const secondary = results.filter((r) => site !== null && !r.siteMatch)
-  const hasChoice = site !== null || linings.size > 0 || features.size > 0 || query.trim() !== ''
+  const hasChoice = site !== null || liningGroups.size > 0 || linings.size > 0 || features.size > 0 || query.trim() !== ''
   const clearAll = () => {
     setRegion(null)
     setSite(null)
+    setLiningGroups(new Set())
     setLinings(new Set())
     setFeatures(new Set())
     setQuery('')
@@ -70,27 +95,15 @@ export function CystNamerPage() {
 
   return (
     <div className="shell py-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink">{t('tools.nameThatCyst.name')}</h1>
-          <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-muted">{t('cysts.subtitle')}</p>
-        </div>
-        <label className="relative block w-full max-w-sm">
-          <span className="sr-only">{t('cysts.search')}</span>
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-faint" aria-hidden />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t('cysts.searchPlaceholder')}
-            className="h-10 w-full rounded-md border border-line bg-surface pr-9 pl-9 text-sm text-ink placeholder:text-ink-faint hover:border-line-strong"
-          />
-          {query && (
-            <button type="button" onClick={() => setQuery('')} className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-ink-faint hover:text-ink" aria-label={t('cysts.clearSearch')}>
-              <X className="size-4" aria-hidden />
-            </button>
-          )}
-        </label>
-      </header>
+      <ToolHeader title={t('tools.nameThatCyst.name')} subtitle={t('cysts.subtitle')}>
+        <SearchField
+          value={query}
+          onChange={(v) => setQuery(v)}
+          placeholder={t('cysts.searchPlaceholder')}
+          label={t('cysts.search')}
+          clearLabel={t('cysts.clearSearch')}
+        />
+      </ToolHeader>
 
       <div className="mt-8 space-y-6">
         <StepCard number={1} title={t('cysts.step1Title')} hint={t('cysts.step1Hint')}>
@@ -133,23 +146,25 @@ export function CystNamerPage() {
 
         <StepCard number={2} title={t('cysts.step2Title')} hint={t('cysts.step2Hint')}>
           <div className="space-y-5">
-            <TopicList>
-              {LINING_GROUPS.map((g) => {
-                const items = LININGS.filter((l) => l.group === g)
-                return (
-                  <TopicGroup key={g} label={t(`cysts.liningGroup.${g}`)} selected={items.filter((l) => linings.has(l.id)).map((l) => l.label)}>
-                    <div className="flex flex-wrap gap-2">
-                      {items.map((l) => (
-                        <LiningChip key={l.id} lining={l} active={linings.has(l.id)} onClick={() => toggleIn(setLinings, l.id)} />
-                      ))}
-                    </div>
-                  </TopicGroup>
-                )
-              })}
-            </TopicList>
+            <div className="flex flex-wrap gap-2">
+              {LINING_GROUPS.map((g) => (
+                <BigChip key={g} active={liningGroups.has(g)} onClick={() => toggleGroup(g)} className="px-4 py-2.5 text-sm">
+                  {t(`cysts.liningGroup.${g}`)}
+                </BigChip>
+              ))}
+            </div>
+            {LINING_GROUPS.filter((g) => liningGroups.has(g)).map((g) => (
+              <div key={g}>
+                <p className="mb-2 text-xs font-medium text-ink-muted">{t('cysts.refineGroup', { group: t(`cysts.liningGroup.${g}`) })}</p>
+                <div className="flex flex-wrap gap-2">
+                  {LININGS.filter((l) => l.group === g).map((l) => (
+                    <LiningChip key={l.id} lining={l} active={linings.has(l.id)} onClick={() => toggleIn(setLinings, l.id)} />
+                  ))}
+                </div>
+              </div>
+            ))}
             <div className="border-t border-line pt-4">
-              <p className="mb-1 text-sm font-medium text-ink">{t('cysts.featuresTitle')}</p>
-              <p className="mb-3 text-xs text-ink-muted">{t('cysts.featuresHint')}</p>
+              <p className="mb-3 text-sm font-medium text-ink">{t('cysts.featuresTitle')}</p>
               <TopicList>
                 {FEATURE_GROUPS.map((g) => {
                   const items = FEATURES.filter((f) => f.group === g)
@@ -168,6 +183,7 @@ export function CystNamerPage() {
           </div>
         </StepCard>
 
+        <div id="cysts-results" className="scroll-mt-20">
         <StepCard number={3} title={t('cysts.step3Title')} hint={t('cysts.step3Hint')}>
           {!hasChoice ? (
             <p className="text-sm text-ink-faint">{t('cysts.empty')}</p>
@@ -175,6 +191,11 @@ export function CystNamerPage() {
             <div className="space-y-6">
               <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
                 {site && <Tag onRemove={() => setSite(null)}>{findSite(site)?.label}</Tag>}
+                {[...liningGroups].map((g) => (
+                  <Tag key={g} onRemove={() => toggleGroup(g)}>
+                    {t(`cysts.liningGroup.${g}`)}
+                  </Tag>
+                ))}
                 {[...linings].map((id) => (
                   <Tag key={id} onRemove={() => toggleIn(setLinings, id)}>
                     {findLining(id)?.label}
@@ -185,12 +206,21 @@ export function CystNamerPage() {
                     {findFeature(id)?.label}
                   </Tag>
                 ))}
-                <button type="button" onClick={clearAll} className="inline-flex min-h-9 items-center text-xs text-accent hover:underline sm:min-h-0">
-                  {t('cysts.clearAll')}
-                </button>
+                <ClearAllButton onClick={clearAll}>{t('cysts.clearAll')}</ClearAllButton>
               </div>
 
-              {primary.length === 0 && secondary.length === 0 && <p className="text-sm text-ink-muted">{t('cysts.noResults')}</p>}
+              {primary.length === 0 && secondary.length === 0 && (
+                <div className="space-y-3">
+                  <p className="text-sm text-ink-muted">{t('cysts.noResults')}</p>
+                  <button
+                    type="button"
+                    onClick={clearAll}
+                    className="rounded-md border border-line bg-surface px-3.5 py-2 text-sm text-ink transition-colors hover:border-line-strong"
+                  >
+                    {t('cysts.clearAll')}
+                  </button>
+                </div>
+              )}
 
               {primary.length > 0 && (
                 <ul className="space-y-3">
@@ -217,7 +247,10 @@ export function CystNamerPage() {
             </div>
           )}
         </StepCard>
+        </div>
       </div>
+
+      <JumpToResults label={t('cysts.seeResults', { n: results.length })} targetId="cysts-results" active={hasChoice} />
 
       <p className="mt-12 flex items-start gap-2 border-t border-line pt-6 text-xs leading-relaxed text-ink-faint">
         <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
@@ -233,7 +266,6 @@ function LiningChip({ lining, active, onClick }: { lining: Lining; active: boole
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      title={lining.hint}
       className={cn(
         'max-w-xs rounded-lg border-2 px-3 py-2 text-left text-sm leading-snug transition-colors',
         active ? 'border-accent bg-accent-soft text-accent-ink' : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink',
@@ -262,11 +294,12 @@ function FeatureChip({ feature, active, onClick }: { feature: Feature; active: b
 }
 
 function Tag({ children, onRemove }: { children: React.ReactNode; onRemove: () => void }) {
+  const { t } = useTranslation()
   return (
     <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-ink">
       {children}
-      <button type="button" onClick={onRemove} className="rounded-full p-0.5 text-ink-faint hover:text-ink" aria-label="remover">
-        <X className="size-3" aria-hidden />
+      <button type="button" onClick={onRemove} className="-mr-1 rounded-full p-1 text-ink-faint hover:text-danger" aria-label={t('markers.remove')} title={t('markers.remove')}>
+        <X className="size-3.5" aria-hidden />
       </button>
     </span>
   )
@@ -276,7 +309,7 @@ function SuggestionCard({ s, open, onToggle, muted = false }: { s: Suggestion; o
   const { t } = useTranslation()
   const c = s.cyst
   return (
-    <li className={cn('rounded-lg border bg-surface', open ? 'border-accent/50 shadow-card' : 'border-line', muted && 'opacity-90')}>
+    <li data-item={c.id} className={cn('rounded-lg border bg-surface', open ? 'border-accent/50 shadow-card' : 'border-line', muted && 'opacity-90')}>
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 px-4 py-3 text-left">
         <div className="min-w-0 flex-1">
           <p className="text-base font-semibold text-ink">
@@ -290,6 +323,8 @@ function SuggestionCard({ s, open, onToggle, muted = false }: { s: Suggestion; o
           <div className="mt-2 flex flex-wrap gap-1.5">
             <Match ok={s.siteMatch} label={t('cysts.matchSite')} />
             <Match ok={s.liningMatch} label={t('cysts.matchLining')} />
+            {s.liningExact > 0 && <Match ok label={t('cysts.matchLiningExact')} />}
+            {s.liningMisses > 0 && <Match ok={false} label={t('cysts.missLinings', { n: s.liningMisses })} />}
             {s.featureHits.length > 0 && <Match ok label={t('cysts.matchFeatures', { n: s.featureHits.length })} />}
             {s.featureMisses > 0 && <Match ok={false} label={t('cysts.missFeatures', { n: s.featureMisses })} />}
           </div>

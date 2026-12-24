@@ -7,6 +7,7 @@ import { Modal } from '@/components/ui/Modal'
 import { Spinner } from '@/components/ui/Spinner'
 import { buildModeloText, modeloLabel } from '../congText'
 import type { Modelo } from '../types'
+import { recordAction } from '@/lib/usage'
 
 interface ModelosListProps {
   items: Modelo[] | null
@@ -38,6 +39,7 @@ export function ModelosList({ items, error, onUse, onRemove }: ModelosListProps)
     if (!open) return
     try {
       await navigator.clipboard.writeText(buildModeloText(open))
+      recordAction('copy')
       setCopied(true)
       setTimeout(() => setCopied(false), 1600)
     } catch {
@@ -53,6 +55,11 @@ export function ModelosList({ items, error, onUse, onRemove }: ModelosListProps)
             <button type="button" onClick={() => setOpen(m)} className="min-w-0 flex-1 truncate text-left text-sm text-ink hover:text-accent-ink">
               {modeloLabel(m)}
             </button>
+            {confirmId !== m.id && (
+              <Button type="button" size="sm" variant="secondary" onClick={() => onUse(m)}>
+                {t('frozen.modelos.use')}
+              </Button>
+            )}
             {confirmId === m.id ? (
               <>
                 <Button
@@ -71,7 +78,7 @@ export function ModelosList({ items, error, onUse, onRemove }: ModelosListProps)
                 </Button>
               </>
             ) : (
-              <button type="button" onClick={() => setConfirmId(m.id)} aria-label={t('frozen.modelos.delete')} className="rounded-md p-1 text-ink-faint transition-colors hover:bg-danger-soft hover:text-danger">
+              <button type="button" onClick={() => setConfirmId(m.id)} aria-label={t('frozen.modelos.delete')} title={t('frozen.modelos.delete')} className="rounded-md p-1 text-ink-faint transition-colors hover:bg-danger-soft hover:text-danger">
                 <Trash2 className="size-4" aria-hidden />
               </button>
             )}

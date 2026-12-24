@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ScrollX } from '@/components/ui/ScrollX'
+import { MoreSection } from '@/components/ui/didactic'
 import { cn } from '@/lib/cn'
 import { REFERENCE_FIELDS, type FieldRef } from '../flow'
 import { OBJECTIVES, areaOfDiameter, fieldArea, fieldDiameter, fieldsToCover, fmt, type MicroscopeConfig } from '../optics'
@@ -54,11 +55,12 @@ export function FieldSizeResult({ config, field }: FieldSizeResultProps) {
           </tbody>
         </table>
       </ScrollX>
-      <p className="text-xs leading-relaxed text-ink-faint">{t('fov.formula')}</p>
+      <MoreSection label={t('fov.howWeCalc')}>
+        <p className="text-xs leading-relaxed text-ink-faint">{t('fov.formula')}</p>
+      </MoreSection>
 
-      <div>
-        <p className="text-sm font-medium text-ink">{t('fov.compareTitle', { objective: field.objective })}</p>
-        <div className="mt-2 flex flex-wrap gap-2">
+      <MoreSection label={t('fov.compareTitle', { objective: field.objective })}>
+        <div className="flex flex-wrap gap-2">
           {REFERENCE_FIELDS.map((r) => {
             const ratio = field.area / areaOfDiameter(r.diameter)
             return (
@@ -68,8 +70,8 @@ export function FieldSizeResult({ config, field }: FieldSizeResultProps) {
             )
           })}
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-ink-faint">{t('fov.compareHint')}</p>
-      </div>
+        <p className="text-xs leading-relaxed text-ink-faint">{t('fov.compareHint')}</p>
+      </MoreSection>
     </div>
   )
 }

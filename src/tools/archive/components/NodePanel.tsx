@@ -6,6 +6,7 @@ import { ReportButton } from '@/components/feedback/ReportButton'
 import { cn } from '@/lib/cn'
 import { LEAF_ICON, type ArchiveNode } from '../types'
 import type { SpaceRights } from '../permissions'
+import { recordAction } from '@/lib/usage'
 
 interface NodePanelProps {
   node: ArchiveNode | null
@@ -27,6 +28,7 @@ interface NodePanelProps {
 
 /** Copia com fallback para contextos sem a API Clipboard. */
 async function copyText(text: string): Promise<void> {
+  recordAction('copy')
   if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text)
   const ta = document.createElement('textarea')
   ta.value = text
@@ -170,6 +172,7 @@ export function NodePanel({
         {shared && (
           <ReportButton
             target={{ tool: 'archive', itemId: node.id, itemName: node.label }}
+            label={t('archive.panel.reportError')}
             className="ml-1"
           />
         )}

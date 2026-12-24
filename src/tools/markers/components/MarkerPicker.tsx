@@ -51,6 +51,13 @@ export function MarkerPicker({ markers, onSet }: Props) {
             onChange={(e) => setQ(e.target.value)}
             onFocus={() => setFocus(true)}
             onBlur={() => setTimeout(() => setFocus(false), 150)}
+            onKeyDown={(e) => {
+              // Enter adiciona o primeiro resultado como positivo; dá para trocar depois na lista.
+              if (e.key === 'Enter' && hits[0]) {
+                e.preventDefault()
+                set(hits[0].id, 'pos')
+              }
+            }}
             placeholder={t('markers.searchMarkerPlaceholder')}
             className="h-10 w-full rounded-md border border-line bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-ink-faint hover:border-line-strong"
           />
@@ -73,6 +80,7 @@ export function MarkerPicker({ markers, onSet }: Props) {
       <TopicList>
         <TopicGroup
           label={t('markers.quickPanel')}
+          defaultOpen
           selected={QUICK.filter((id) => markers.has(id)).map((id) => `${findMarker(id)?.label} ${markers.get(id)?.result === 'pos' ? '+' : '−'}`)}
         >
         <div className="flex flex-wrap gap-1.5">
@@ -85,11 +93,11 @@ export function MarkerPicker({ markers, onSet }: Props) {
                 <span className={cn('px-2 py-1 font-medium', cur ? 'bg-accent-soft text-accent-ink' : 'bg-surface text-ink-muted')} title={m.hint}>
                   {m.label}
                 </span>
-                <button type="button" onClick={() => set(id, 'pos')} aria-pressed={cur === 'pos'} className={cn('px-1.5 py-1 hover:bg-success/15', cur === 'pos' ? 'bg-success text-white' : 'text-success')} aria-label={`${m.label} ${t('markers.positive')}`}>
-                  <Plus className="size-3" aria-hidden />
+                <button type="button" onClick={() => set(id, 'pos')} aria-pressed={cur === 'pos'} title={`${m.label} ${t('markers.positive')}`} className={cn('px-2 py-1.5 hover:bg-success/15', cur === 'pos' ? 'bg-success text-white' : 'text-success')} aria-label={`${m.label} ${t('markers.positive')}`}>
+                  <Plus className="size-3.5" aria-hidden />
                 </button>
-                <button type="button" onClick={() => set(id, 'neg')} aria-pressed={cur === 'neg'} className={cn('px-1.5 py-1 hover:bg-danger/15', cur === 'neg' ? 'bg-danger text-white' : 'text-danger')} aria-label={`${m.label} ${t('markers.negative')}`}>
-                  <Minus className="size-3" aria-hidden />
+                <button type="button" onClick={() => set(id, 'neg')} aria-pressed={cur === 'neg'} title={`${m.label} ${t('markers.negative')}`} className={cn('px-2 py-1.5 hover:bg-danger/15', cur === 'neg' ? 'bg-danger text-white' : 'text-danger')} aria-label={`${m.label} ${t('markers.negative')}`}>
+                  <Minus className="size-3.5" aria-hidden />
                 </button>
               </span>
             )

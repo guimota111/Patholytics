@@ -63,6 +63,14 @@ export interface FlowPrefs {
   objective: number
   refId: RefId
   refCustom: number
+  /** O que a pessoa quer saber — lembrado para quem repete sempre a mesma conversão. */
+  goal: Goal | null
 }
 
-export const DEFAULT_PREFS: FlowPrefs = { setting: null, objective: HPF_OBJECTIVE, refId: '0.55', refCustom: 0.55 }
+export const DEFAULT_PREFS: FlowPrefs = { setting: null, objective: HPF_OBJECTIVE, refId: '0.55', refCustom: 0.55, goal: null }
+
+/** O objetivo só vale no cenário em que existe ('tumor' vale nos dois). */
+export const goalFitsSetting = (goal: Goal | null, setting: Setting | null): boolean => {
+  if (!goal || !setting) return false
+  return setting === 'microscope' ? (MICROSCOPE_GOALS as Goal[]).includes(goal) : (TELE_GOALS as Goal[]).includes(goal)
+}

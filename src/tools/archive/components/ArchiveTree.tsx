@@ -100,7 +100,8 @@ export function ArchiveTree({
   const actions = (node: ArchiveNode) => {
     const can = rights.rightsFor(node)
     return (
-      <span className="ml-auto flex items-center opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+      // No celular não há hover: as ações ficam sempre visíveis; no desktop aparecem ao passar o mouse.
+      <span className="ml-auto flex items-center transition-opacity focus-within:opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
         {node.type !== 'category' && (
           <button
             type="button"
@@ -118,6 +119,7 @@ export function ArchiveTree({
             onClick={() => h.onRename(node)}
             className="rounded p-1 text-ink-faint hover:bg-raised hover:text-ink"
             aria-label={t('archive.row.rename')}
+            title={t('archive.row.rename')}
           >
             <Pencil className="size-3.5" aria-hidden />
           </button>
@@ -128,6 +130,7 @@ export function ArchiveTree({
             onClick={() => h.onDelete(node)}
             className="rounded p-1 text-ink-faint hover:bg-danger-soft hover:text-danger"
             aria-label={t('archive.row.delete')}
+            title={t('archive.row.delete')}
           >
             <Trash2 className="size-3.5" aria-hidden />
           </button>
@@ -194,10 +197,12 @@ export function ArchiveTree({
             </button>
             <button
               type="button"
-              onClick={() => h.onSelect(node.id)}
-              onDoubleClick={() => h.onToggle(node.id)}
+              // Um clique faz as duas coisas: seleciona a pasta e abre/fecha.
+              onClick={() => {
+                h.onSelect(node.id)
+                h.onToggle(node.id)
+              }}
               className="flex min-w-0 flex-1 items-center gap-2 py-1.5 text-left"
-              title={t('archive.row.selectHint')}
             >
               <span aria-hidden>{node.icon || DEFAULT_FOLDER_ICON}</span>
               <span className="truncate font-medium text-ink">{node.label}</span>
@@ -269,8 +274,10 @@ export function ArchiveTree({
               </button>
               <button
                 type="button"
-                onClick={() => h.onSelect(root.id)}
-                onDoubleClick={() => h.onToggle(root.id)}
+                onClick={() => {
+                  h.onSelect(root.id)
+                  h.onToggle(root.id)
+                }}
                 className="flex min-w-0 flex-1 items-center gap-2 py-1.5 text-left font-semibold tracking-wide text-ink uppercase"
               >
                 <span aria-hidden>{root.icon}</span>
