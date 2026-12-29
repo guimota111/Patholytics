@@ -373,6 +373,10 @@
       "name": "Billing check (CBHPM)",
       "description": "Check whether a specimen was billed correctly: tick the structures you examined and compare with what the front desk booked."
     },
+    "earnings": {
+      "name": "My earnings",
+      "description": "Set up your Brazilian contracts (CLT, PJ, RPA, fixed or per item) and see your real net pay, the income tax settlement and what is left per slide."
+    },
     "macroscopy": {
       "name": "Macroscopy manual",
       "description": "A step-by-step grossing guide for every specimen on the bench, with text and photos, organised by system."
@@ -1759,6 +1763,223 @@
     "checkExtra": "{{n}} charges too many on the form.",
     "disclaimer": "The handbook sets the coding, not prices: fees come from the schedule in force, and payer contracts may add their own rules. Source:",
     "systemCount": "{{n}} specimens"
+  },
+  "earnings": {
+    "subtitle": "Add each place that pays you, the way your contract says. You see what reaches your account, what is still to be settled with the Brazilian tax authority, and what is left from each slide.",
+    "privacy": "Your figures stay in this browser. Nothing is sent to Patholytics.",
+    "clear": "Clear all",
+    "clearConfirm": "Delete every source and value on this screen?",
+    "addAnother": "Add another source",
+    "step1Title": "Who pays you",
+    "step1Hint": "One source per contract. Two labs are two sources, even if the same company invoices both.",
+    "example": {
+      "button": "Fill in with an example",
+      "hospital": "Hospital",
+      "lab": "Laboratory",
+      "biopsy": "Biopsy",
+      "specimen": "Surgical specimen"
+    },
+    "kinds": {
+      "clt": {
+        "name": "CLT employee",
+        "hint": "Formal employment: INSS and income tax on the payslip, 13th salary, vacation and FGTS.",
+        "note": "The 13th salary is taxed separately and for good: it stays out of the tax return. Vacation is calculated in a single month, with the extra third."
+      },
+      "servidor": {
+        "name": "Civil servant",
+        "hint": "Statutory post with its own pension scheme (public hospital, university).",
+        "note": "This pension scheme does not share the INSS ceiling: if you are also a CLT employee or a PJ, you pay both."
+      },
+      "pj": {
+        "name": "PJ (your company)",
+        "hint": "You invoice through your company and take pró-labore and profit."
+      },
+      "rpa": {
+        "name": "Self-employed, paid by a company (RPA)",
+        "hint": "No company of your own: the lab pays against a receipt and withholds INSS, income tax and ISS.",
+        "note": "The company withholds 11% INSS up to the ceiling. ISS is charged by the city."
+      },
+      "pf": {
+        "name": "Self-employed, paid by patients",
+        "hint": "Individuals pay you, and you pay carnê-leão every month.",
+        "note": "All sources paid by individuals go into the same monthly carnê-leão calculation."
+      },
+      "bolsa": {
+        "name": "Residency stipend",
+        "hint": "Exempt from income tax, with 11% INSS."
+      }
+    },
+    "pay": {
+      "fixed": "Fixed",
+      "production": "Per item",
+      "both": "Fixed + per item",
+      "guaranteed": "Per item with a guaranteed minimum"
+    },
+    "source": {
+      "name": "Source name",
+      "namePlaceholder": "Hospital or lab name",
+      "remove": "Remove source",
+      "payModel": "How you are paid",
+      "fixed": "Fixed amount per month",
+      "floor": "Guaranteed minimum per month",
+      "fixedHint": "Gross, before any deduction.",
+      "slidesMonth": "Slides per month",
+      "slidesMonthHint": "Optional. Shows what the fixed pay yields per slide.",
+      "extraSlides": "Other slides per month",
+      "extraSlidesHint": "Slides you read that are not paid per item.",
+      "more": "Months, extras, deductions and payslip values",
+      "start": "Paid from",
+      "end": "Until",
+      "hours": "Hours per week",
+      "hoursHint": "Optional. Shows earnings per hour.",
+      "extras": "Other taxable pay",
+      "extrasHint": "Per month: overtime, night shift, bonuses.",
+      "insalubrity": "Hazard pay (insalubridade)",
+      "insalubrityHint": "Based on the minimum wage.",
+      "none": "None",
+      "benefits": "Untaxed benefits",
+      "benefitsHint": "Per month: meal or food vouchers, childcare.",
+      "otherDiscounts": "Other deductions",
+      "otherDiscountsHint": "Per month: health plan, union, transport voucher.",
+      "rppsRate": "Pension contribution",
+      "rppsRateHint": "The rate on your payslip. Many states and cities charge 14%.",
+      "rppsCapped": "I contribute only up to the INSS ceiling (joined after the complementary pension)",
+      "iss": "ISS withheld",
+      "issHint": "2% to 5%, depending on the city. Leave empty if none.",
+      "expenses": "Deductible expenses (livro-caixa)",
+      "expensesHint": "Per month, only those the work requires and with receipts.",
+      "pfInss": "INSS you pay",
+      "pfInssOptions": {
+        "full": "20% of what I receive, up to the ceiling",
+        "minimum": "11% of the minimum wage (simplified plan)",
+        "none": "I don't pay"
+      },
+      "thirteenth": "I get a 13th salary",
+      "vacation": "I get paid vacation with the extra third",
+      "dependentsHere": "My dependents and the alimony I pay are already deducted here",
+      "actualTitle": "Have your payslip at hand?",
+      "actualHint": "Copy the deductions from an ordinary month and they replace the calculation.",
+      "actualInss": "INSS withheld",
+      "actualPension": "Pension withheld",
+      "actualIrrf": "Income tax withheld",
+      "grossMonth": "Gross per month",
+      "netMonth": "Left per month",
+      "perSlide": "Per slide"
+    },
+    "items": {
+      "hint": "List what the contract pays per unit: biopsy, specimen, immuno, frozen section, shift. If you get a percentage, enter the full price and your share.",
+      "label": "What is paid",
+      "labelPlaceholder": "Biopsy, specimen, immuno, shift…",
+      "qty": "Per month",
+      "value": "Price each",
+      "share": "Your share",
+      "slides": "Slides in each",
+      "add": "Add item",
+      "remove": "Remove item"
+    },
+    "company": {
+      "title": "Your company",
+      "hint": "All the PJ contracts above go in here. If in doubt, your accountant has these details.",
+      "regime": "Tax regime",
+      "regimes": {
+        "simples": "Simples Nacional",
+        "presumido": "Lucro presumido",
+        "custom": "I know the total rate"
+      },
+      "perMonth": "Per month.",
+      "proLabore": "Pró-labore per month",
+      "proLaboreHint": "Pays 11% INSS and income tax. The rest comes out as profit, exempt up to R$ 50,000 a month.",
+      "accountant": "Accountant",
+      "otherCosts": "Other company costs",
+      "otherCostsHint": "Per month: company CRM fee, digital certificate, charges. With partners, only your share.",
+      "revenue12": "Company revenue over 12 months",
+      "revenue12Hint": "Only if higher than the contracts here, for instance when there are partners. It sets your bracket.",
+      "payroll": "Staff salaries per month",
+      "payrollHint": "Counts towards fator R along with pró-labore. Enter the cost itself under other costs.",
+      "iss": "ISS",
+      "issHint": "2% to 5%, depending on the city.",
+      "issFixed": "Fixed ISS per month",
+      "issFixedHint": "If your city charges a fixed amount per physician, enter it here and set the ISS % to zero.",
+      "customRate": "Total tax on the invoice",
+      "customRateHint": "What the accountant or the group's company takes, all added up.",
+      "hospital": "I use the reduced base for hospital and diagnostic services (8% and 12%)",
+      "dependentsHere": "My dependents and the alimony I pay are already deducted from the pró-labore",
+      "simplesSummary": "Anexo {{annex}}, with a fator R of {{fator}}. The company pays {{rate}} tax on its invoices.",
+      "rateSummary": "The company pays {{rate}} tax on its invoices.",
+      "dividends": "Profit for you over the year: {{value}}.",
+      "invoice": "If the client withholds 6.15% on the invoice, that is {{value}} a year. It is an advance: the accountant takes it off the company's tax, so your net does not change.",
+      "fatorRGain": "With a pró-labore of {{proLabore}}, the company moves to Anexo III and about {{gain}} more is left per year. Check with your accountant before changing it.",
+      "fatorRLoss": "Raising the pró-labore to {{proLabore}} would move the company to Anexo III, but the extra INSS and income tax would cost about {{gain}} a year. The current setup leaves you more.",
+      "negative": "Revenue does not cover tax, costs and pró-labore. Check the values.",
+      "overLimit": "Revenue is over R$ 4.8 million a year, the Simples limit."
+    },
+    "person": {
+      "title": "Your tax return",
+      "hint": "What you can deduct over the year. If nothing is filled in, the simplified deduction applies. The model with less tax is chosen for you.",
+      "dependents": "Dependents",
+      "health": "Health costs per year",
+      "healthHint": "Physicians, health plan, dentist, psychologist. No limit.",
+      "education": "Education per year",
+      "educationHint": "School, university, postgraduate. Up to R$ 3,561.50 per person.",
+      "pgbl": "PGBL per year",
+      "pgblHint": "Deducts up to 12% of taxable income.",
+      "alimony": "Alimony per month",
+      "alimonyHint": "Only if set by a court or public deed.",
+      "inssDeclared": "I have told each source about my other jobs",
+      "inssDeclaredHint": "With the multiple-employment declaration, sources stop withholding INSS above the ceiling."
+    },
+    "result": {
+      "empty": "Add a source and fill in the amount to see the result.",
+      "netTitle": "What you really keep",
+      "perMonth": "per month",
+      "netHint": "{{value}} a year, or {{pct}} of gross, including 13th salary, vacation and the income tax and INSS settlement.",
+      "gross": "Gross per year",
+      "inss": "INSS and pension",
+      "incomeTax": "Income tax",
+      "companyTax": "Company taxes",
+      "iss": "ISS",
+      "costs": "Costs and other deductions",
+      "net": "Net per year",
+      "fgts": "Not included: {{value}} of FGTS deposited over the year.",
+      "owesTitle": "Income tax: still to pay",
+      "refundTitle": "Income tax: coming back to you",
+      "evenTitle": "Income tax: settled",
+      "paid": "Income tax already withheld",
+      "due": "Income tax due for the year",
+      "owesMany": "Each source withholds tax as if it were the only one. The tax return adds the incomes together and the rate goes up. Set aside {{value}} a month so it is no surprise.",
+      "owesOne": "What was withheld each month does not cover the tax for the year. Set aside {{value}} a month.",
+      "refundHint": "More was withheld than you owe. The difference comes back as a refund on the tax return.",
+      "evenHint": "What was withheld over the year is what you owe.",
+      "modelFull": "Best model: full, with {{value}} of deductions.",
+      "modelSimplified": "Best model: simplified, with a {{value}} deduction.",
+      "minimumTax": "Includes {{value}} of the minimum tax on income over R$ 600,000 a year.",
+      "inssTitle": "INSS above the ceiling: recoverable",
+      "inssHint": "This does not come back through the tax return. Request it on e-CAC, under PER/DCOMP Web, within 5 years. Since it can come back, it was not deducted from the income tax here. To stop overpaying, give each source the multiple-employment declaration."
+    },
+    "table": {
+      "title": "Source by source",
+      "hint": "Average per month you are paid, with 13th salary and vacation spread out. The settlement splits the year's income tax between sources and returns overpaid INSS.",
+      "source": "Source",
+      "gross": "Gross",
+      "withheld": "Deductions",
+      "cash": "Reaches your account",
+      "adjustment": "Settlement",
+      "net": "You keep",
+      "kept": "% of gross",
+      "perSlide": "Per slide",
+      "perHour": "Per hour"
+    },
+    "units": {
+      "title": "What is left from each case",
+      "hint": "The contract price and what stays with you after every deduction and the yearly settlement.",
+      "item": "Item",
+      "source": "Source",
+      "gross": "Contract pays",
+      "net": "You keep",
+      "perSlide": "Per slide",
+      "unnamed": "Item {{n}}"
+    },
+    "disclaimer": "Estimate using the {{year}} tables from Receita Federal, INSS and Simples Nacional. Assumes equal amounts every month and a single company. It does not replace an accountant or the tax return."
   },
   "macroscopy": {
     "wipTitle": "Under construction.",

@@ -27,6 +27,7 @@ const BreastMapperPage = lazy(() => import('@/pages/tools/BreastMapper'))
 const ReportArchivePage = lazy(() => import('@/pages/tools/ReportArchive'))
 const ArchiveContributorsPage = lazy(() => import('@/pages/tools/ArchiveContributors'))
 const BillingPage = lazy(() => import('@/pages/tools/Billing'))
+const EarningsPage = lazy(() => import('@/pages/tools/Earnings'))
 const MacroscopyManualPage = lazy(() => import('@/pages/tools/MacroscopyManual'))
 const MacroscopySystemPage = lazy(() => import('@/pages/tools/MacroscopySystem'))
 const MacroscopyProtocolPage = lazy(() => import('@/pages/tools/MacroscopyProtocol'))
@@ -104,6 +105,7 @@ export default function App() {
             <Route path="/tools/archive" element={<ReportArchivePage />} />
             <Route path="/tools/archive/colaboradores" element={<ArchiveContributorsPage />} />
             <Route path="/tools/billing" element={<BillingPage />} />
+            <Route path="/tools/ganhos" element={<EarningsPage />} />
             <Route path="/tools/macroscopia" element={<MacroscopyManualPage />} />
             <Route path="/tools/macroscopia/:systemId" element={<MacroscopySystemPage />} />
             <Route path="/tools/macroscopia/:systemId/:protocolId" element={<MacroscopyProtocolPage />} />
