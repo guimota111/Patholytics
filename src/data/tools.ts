@@ -18,6 +18,7 @@ import {
   ScanEye,
   Snowflake,
   TestTubes,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -173,6 +174,14 @@ export const TOOLS: Tool[] = [
     category: 'workflow',
     status: 'available',
     path: '/tools/billing',
+  },
+  {
+    id: 'earnings',
+    i18nKey: 'earnings',
+    icon: Wallet,
+    category: 'workflow',
+    status: 'available',
+    path: '/tools/ganhos',
   },
   {
     id: 'report-archive',

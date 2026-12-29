@@ -373,6 +373,10 @@
       "name": "Ajuste de cobrança (CBHPM)",
       "description": "Confira se a peça foi faturada certo: marque as estruturas que você examinou e compare com o que a recepção lançou."
     },
+    "earnings": {
+      "name": "Meus ganhos",
+      "description": "Monte seus contratos (CLT, PJ, RPA, fixo ou por produção) e veja o líquido de verdade, o acerto do imposto de renda e quanto sobra por lâmina."
+    },
     "macroscopy": {
       "name": "Manual de macroscopia",
       "description": "Roteiro passo a passo de cada peça na bancada, com texto e foto, organizado por sistema."
@@ -1759,6 +1763,223 @@
     "checkExtra": "{{n}} cobranças a mais na guia.",
     "disclaimer": "A cartilha indica a codificação, não fixa valores em reais: porte e UCO vêm do referencial vigente no site da SBP, e contratos com operadoras podem ter regras próprias. Fonte:",
     "systemCount": "{{n}} peças"
+  },
+  "earnings": {
+    "subtitle": "Cadastre cada lugar que te paga, do jeito que está no contrato. A conta mostra o que cai na conta, o que ainda falta acertar com a Receita e quanto sobra de cada lâmina.",
+    "privacy": "Seus valores ficam só neste navegador. Nada é enviado ao Patholytics.",
+    "clear": "Limpar tudo",
+    "clearConfirm": "Apagar todas as fontes e valores desta tela?",
+    "addAnother": "Adicionar outra fonte",
+    "step1Title": "Quem te paga",
+    "step1Hint": "Uma fonte para cada contrato. Dois laboratórios são duas fontes, mesmo que as notas saiam da mesma empresa.",
+    "example": {
+      "button": "Preencher com um exemplo",
+      "hospital": "Hospital",
+      "lab": "Laboratório",
+      "biopsy": "Biópsia",
+      "specimen": "Peça cirúrgica"
+    },
+    "kinds": {
+      "clt": {
+        "name": "CLT",
+        "hint": "Carteira assinada: INSS e IR no holerite, 13º, férias e FGTS.",
+        "note": "O 13º tem conta de IR separada e definitiva: não entra na declaração. As férias são calculadas em um mês só, com o terço."
+      },
+      "servidor": {
+        "name": "Concursado",
+        "hint": "Estatutário, com previdência própria (hospital público, universidade).",
+        "note": "A previdência própria não divide o teto com o INSS: quem também é CLT ou PJ paga as duas."
+      },
+      "pj": {
+        "name": "PJ",
+        "hint": "Você emite nota pela sua empresa e tira pró-labore e lucro."
+      },
+      "rpa": {
+        "name": "Autônomo para empresa (RPA)",
+        "hint": "Sem CNPJ: o laboratório paga por recibo e desconta INSS, IR e ISS.",
+        "note": "A empresa desconta 11% de INSS até o teto. Quem cobra ISS é a prefeitura."
+      },
+      "pf": {
+        "name": "Autônomo para pacientes",
+        "hint": "Recebe de pessoa física e paga o carnê-leão todo mês.",
+        "note": "Todas as fontes de pessoa física entram na mesma conta do carnê-leão do mês."
+      },
+      "bolsa": {
+        "name": "Bolsa de residência",
+        "hint": "Isenta de IR, com 11% de INSS."
+      }
+    },
+    "pay": {
+      "fixed": "Fixo",
+      "production": "Por produção",
+      "both": "Fixo + produção",
+      "guaranteed": "Produção com mínimo garantido"
+    },
+    "source": {
+      "name": "Nome da fonte",
+      "namePlaceholder": "Nome do hospital ou laboratório",
+      "remove": "Remover fonte",
+      "payModel": "Forma de pagamento",
+      "fixed": "Valor fixo por mês",
+      "floor": "Mínimo garantido por mês",
+      "fixedHint": "Bruto, antes de qualquer desconto.",
+      "slidesMonth": "Lâminas por mês",
+      "slidesMonthHint": "Opcional. Mostra quanto o fixo rende por lâmina.",
+      "extraSlides": "Outras lâminas por mês",
+      "extraSlidesHint": "As que você lê e não são pagas por item.",
+      "more": "Meses, adicionais, descontos e valores do holerite",
+      "start": "Recebe desde",
+      "end": "Até",
+      "hours": "Horas por semana",
+      "hoursHint": "Opcional. Mostra o ganho por hora.",
+      "extras": "Outros valores tributados",
+      "extrasHint": "Por mês: hora extra, adicional noturno, gratificação.",
+      "insalubrity": "Insalubridade",
+      "insalubrityHint": "Sobre o salário mínimo.",
+      "none": "Não recebo",
+      "benefits": "Benefícios sem imposto",
+      "benefitsHint": "Por mês: vale-refeição, alimentação, auxílio-creche.",
+      "otherDiscounts": "Outros descontos",
+      "otherDiscountsHint": "Por mês: plano de saúde, sindicato, vale-transporte.",
+      "rppsRate": "Previdência própria",
+      "rppsRateHint": "Alíquota do seu contracheque. Muitos estados e municípios cobram 14%.",
+      "rppsCapped": "Contribuo só até o teto do INSS (entrei depois da previdência complementar)",
+      "iss": "ISS descontado",
+      "issHint": "De 2% a 5%, conforme a cidade. Deixe vazio se não descontam.",
+      "expenses": "Despesas do livro-caixa",
+      "expensesHint": "Por mês, só as necessárias ao trabalho e com comprovante.",
+      "pfInss": "INSS que você paga",
+      "pfInssOptions": {
+        "full": "20% do que recebo, até o teto",
+        "minimum": "11% do salário mínimo (plano simplificado)",
+        "none": "Não pago"
+      },
+      "thirteenth": "Recebo 13º",
+      "vacation": "Recebo férias com 1/3",
+      "dependentsHere": "Meus dependentes e a pensão que pago já são descontados aqui",
+      "actualTitle": "Tem o holerite na mão?",
+      "actualHint": "Copie os descontos de um mês comum e eles passam a valer no lugar do cálculo.",
+      "actualInss": "INSS descontado",
+      "actualPension": "Previdência descontada",
+      "actualIrrf": "IR retido",
+      "grossMonth": "Bruto por mês",
+      "netMonth": "Sobra por mês",
+      "perSlide": "Por lâmina"
+    },
+    "items": {
+      "hint": "Liste o que o contrato paga por unidade: biópsia, peça, imuno, congelação, plantão. Se você recebe uma porcentagem, ponha o valor cheio e a sua parte.",
+      "label": "O que é pago",
+      "labelPlaceholder": "Biópsia, peça, imuno, plantão…",
+      "qty": "Por mês",
+      "value": "Valor de cada",
+      "share": "Sua parte",
+      "slides": "Lâminas em cada",
+      "add": "Adicionar item",
+      "remove": "Remover item"
+    },
+    "company": {
+      "title": "Sua empresa",
+      "hint": "Os contratos PJ acima entram todos aqui. Na dúvida, estes dados estão com o seu contador.",
+      "regime": "Regime de tributação",
+      "regimes": {
+        "simples": "Simples Nacional",
+        "presumido": "Lucro presumido",
+        "custom": "Sei a alíquota total"
+      },
+      "perMonth": "Por mês.",
+      "proLabore": "Pró-labore por mês",
+      "proLaboreHint": "Paga 11% de INSS e IR. O resto sai como lucro, isento até R$ 50 mil no mês.",
+      "accountant": "Contador",
+      "otherCosts": "Outros custos da empresa",
+      "otherCostsHint": "Por mês: anuidade do CRM da empresa, certificado, taxas. Se há sócios, só a sua parte.",
+      "revenue12": "Faturamento da empresa em 12 meses",
+      "revenue12Hint": "Só se for maior que os contratos daqui, por exemplo quando há sócios. Define a sua faixa.",
+      "payroll": "Salários de funcionários por mês",
+      "payrollHint": "Entra no fator R junto com o pró-labore. O custo você põe em outros custos.",
+      "iss": "ISS",
+      "issHint": "De 2% a 5%, conforme a cidade.",
+      "issFixed": "ISS fixo por mês",
+      "issFixedHint": "Se a cidade cobra valor fixo por médico, preencha aqui e zere o ISS em %.",
+      "customRate": "Imposto total sobre a nota",
+      "customRateHint": "O que o contador ou a empresa do grupo desconta, tudo somado.",
+      "hospital": "Uso a presunção reduzida de serviços hospitalares e de diagnóstico (8% e 12%)",
+      "dependentsHere": "Meus dependentes e a pensão que pago já são descontados no pró-labore",
+      "simplesSummary": "Anexo {{annex}}, com fator R de {{fator}}. A empresa paga {{rate}} de imposto sobre as notas.",
+      "rateSummary": "A empresa paga {{rate}} de imposto sobre as notas.",
+      "dividends": "Lucro para você no ano: {{value}}.",
+      "invoice": "Se o cliente reter 6,15% na nota, são {{value}} no ano. Isso é adiantamento: o contador abate do imposto da empresa, então não muda o seu líquido.",
+      "fatorRGain": "Com pró-labore de {{proLabore}}, a empresa passa para o Anexo III e sobram cerca de {{gain}} a mais por ano. Confirme com o contador antes de mudar.",
+      "fatorRLoss": "Subir o pró-labore para {{proLabore}} levaria a empresa ao Anexo III, mas o INSS e o IR a mais custariam cerca de {{gain}} por ano. Do jeito que está rende mais.",
+      "negative": "O faturamento não cobre imposto, custos e pró-labore. Confira os valores.",
+      "overLimit": "O faturamento passa de R$ 4,8 milhões por ano, o limite do Simples."
+    },
+    "person": {
+      "title": "Sua declaração",
+      "hint": "O que você pode abater no ano. Se nada for preenchido, vale o desconto simplificado. A conta escolhe sozinha o modelo que dá menos imposto.",
+      "dependents": "Dependentes",
+      "health": "Saúde no ano",
+      "healthHint": "Médico, plano, dentista, psicólogo. Sem limite.",
+      "education": "Educação no ano",
+      "educationHint": "Escola, faculdade, pós. Até R$ 3.561,50 por pessoa.",
+      "pgbl": "PGBL no ano",
+      "pgblHint": "Abate até 12% da renda tributável.",
+      "alimony": "Pensão alimentícia por mês",
+      "alimonyHint": "Só a definida pela Justiça ou em escritura.",
+      "inssDeclared": "Já avisei cada fonte que tenho outro vínculo",
+      "inssDeclaredHint": "Com a declaração de múltiplos vínculos, as fontes param de descontar INSS acima do teto."
+    },
+    "result": {
+      "empty": "Adicione uma fonte e preencha o valor para ver a conta.",
+      "netTitle": "Sobra de verdade",
+      "perMonth": "por mês",
+      "netHint": "{{value}} no ano, ou {{pct}} do bruto, já com 13º, férias e o acerto do IR e do INSS.",
+      "gross": "Bruto no ano",
+      "inss": "INSS e previdência",
+      "incomeTax": "Imposto de renda",
+      "companyTax": "Impostos da empresa",
+      "iss": "ISS",
+      "costs": "Custos e outros descontos",
+      "net": "Líquido no ano",
+      "fgts": "Fora da conta: {{value}} de FGTS depositados no ano.",
+      "owesTitle": "IR: ainda falta pagar",
+      "refundTitle": "IR: volta para você",
+      "evenTitle": "IR: conta fechada",
+      "paid": "IR já descontado no ano",
+      "due": "IR que você deve no ano",
+      "owesMany": "Cada fonte desconta o IR como se fosse a única. Na declaração as rendas se somam e a alíquota sobe. Guarde {{value}} por mês para não levar susto.",
+      "owesOne": "O que foi descontado no mês não cobre o imposto do ano. Guarde {{value}} por mês.",
+      "refundHint": "Foi descontado mais do que você deve. A diferença volta na restituição da declaração.",
+      "evenHint": "O que foi descontado no ano é o que você deve.",
+      "modelFull": "Melhor modelo: completo, com {{value}} de deduções.",
+      "modelSimplified": "Melhor modelo: simplificado, com {{value}} de desconto.",
+      "minimumTax": "Inclui {{value}} do imposto mínimo para renda acima de R$ 600 mil no ano.",
+      "inssTitle": "INSS acima do teto: dá para recuperar",
+      "inssHint": "Este valor não volta sozinho na declaração do IR. Peça no e-CAC, em PER/DCOMP Web, em até 5 anos. Como ele pode voltar, não foi abatido na conta do IR. Para parar de pagar a mais, entregue a cada fonte a declaração de múltiplos vínculos."
+    },
+    "table": {
+      "title": "Fonte por fonte",
+      "hint": "Média por mês em que você recebe, com 13º e férias diluídos. O acerto divide o IR do ano entre as fontes e devolve o INSS pago a mais.",
+      "source": "Fonte",
+      "gross": "Bruto",
+      "withheld": "Descontos",
+      "cash": "Cai na conta",
+      "adjustment": "Acerto",
+      "net": "Sobra",
+      "kept": "% do bruto",
+      "perSlide": "Por lâmina",
+      "perHour": "Por hora"
+    },
+    "units": {
+      "title": "Quanto sobra de cada exame",
+      "hint": "O valor do contrato e o que fica com você depois de todos os descontos e do acerto do ano.",
+      "item": "Item",
+      "source": "Fonte",
+      "gross": "Contrato paga",
+      "net": "Fica com você",
+      "perSlide": "Por lâmina",
+      "unnamed": "Item {{n}}"
+    },
+    "disclaimer": "Estimativa com as tabelas de {{year}} da Receita Federal, do INSS e do Simples Nacional. Considera valores iguais todo mês e uma única empresa. Não substitui o contador nem a declaração."
   },
   "macroscopy": {
     "wipTitle": "Em construção.",

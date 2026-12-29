@@ -37,7 +37,10 @@ Until `.env` is filled in, the app runs and the landing page renders; the auth
 screens show a setup notice instead of a broken sign-in form.
 
 Scripts: `npm run dev`, `npm run build`, `npm run preview`, `npm run lint`,
-`npm run typecheck`.
+`npm run typecheck`, `npm test` (the tax engine behind *Meus ganhos*).
+
+The tax tables live in `src/tools/earnings/tables.ts`, one entry per calendar
+year. INSS brackets change every January.
 
 No lockfile is committed yet, so the first `npm install` resolves the ranges in
 `package.json` and writes one. Commit the `package-lock.json` it produces to pin
